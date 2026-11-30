@@ -1200,6 +1200,18 @@
   .hat-durum{font-size:13.5px;margin:4px 0 2px;color:var(--text-primary);line-height:1.5;}
   .hat-durum .ibtn{margin-left:4px;}
   .hat-iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  /* Aşama 6 (1 Ara): Diğer sekmesindeki eski kartlarda telefonda dokunulamayacak
+     kadar küçük düğmeler (ret ✗ 16px, Başvurdum 16px, devamı 15px). Görünüm
+     aynı kalır, yalnızca dokunma alanı büyür. */
+  .add-row button{min-height:40px;}
+  @media (max-width:640px){
+    .add-row input,.add-row button{min-height:44px;}
+    .app-ret{min-height:36px;padding:0 12px;font-size:10.5px;}
+    .d-ac{padding:12px 0 2px;margin-top:0;}
+    .slp-chip{min-height:36px;padding:0 12px;}
+    .qz-o{min-height:44px;}
+    .statrow .stat{flex:1 1 0;padding:9px 2px 7px;}   /* 3 sayaç tek satır; 130px tabanı 2+1 kırıyordu */
+  }
   .hat-oniz{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface-0);border:1px solid var(--line);font-size:13px;line-height:1.5;}
 
   .og-ey{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
