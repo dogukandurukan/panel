@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,yemekCoz:typeof yemekCoz!=="undefined"?yemekCoz:null};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -52,4 +52,10 @@ test('öneri',()=>{
   const r4=S.oneriHesap({ar,recete:60,liste,son:[{kg:60,rep:10},{kg:60,rep:10},{kg:60,rep:10}]});assert.equal(r4.kg,60);assert.match(r4.neden,/artış önerilmez/);
   const r5=S.oneriHesap({ar,recete:60,liste,bugun:[{kg:60,rep:5}]});assert.equal(r5.kg,57.5);
   const r6=S.oneriHesap({ar,recete:60,liste,bugun:[{kg:60,rep:8,g:'temiz'}]});assert.equal(r6.kg,60);assert.equal(r6.tekrar,8);
+});
+test('öğün kalemleri: belirsiz miktar boş kalır',()=>{
+  const l=S.ogunParcala('150g ızgara tavuk + 2 dilim ekmek, salata ve 1 yk zeytinyağı');
+  assert.deepEqual(l,[{miktar:'150g',ad:'ızgara tavuk'},{miktar:'2 dilim',ad:'ekmek'},{miktar:'',ad:'salata'},{miktar:'1 yk',ad:'zeytinyağı'}]);
+  assert.deepEqual(S.ogunParcala('Menemen (3 yumurta, 1 yk zeytinyağı)'),[{miktar:'',ad:'Menemen (3 yumurta, 1 yk zeytinyağı)'}]);
+  assert.deepEqual(S.ogunParcala(''),[]);
 });
