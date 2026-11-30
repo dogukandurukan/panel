@@ -59,4 +59,30 @@ bildirim test edilemez, uygulama içi akışlar edilir.
 ## Durum
 
 - [x] 0. Envanter + plan (bu dosya)
-- [ ] 1 … 7
+- [x] 1. `6e2571b` Alt menü Bugün/Antrenman/Beslenme/Diğer (`BOLUMLER`, `ALT_SEKME.diger`),
+  Sıradaki adım (`adimAdaylari`, `renderAdim1`), kompakt kartlar (`renderKompakt`),
+  Günün programı `<details id="gunProg">` içinde; HUD → kömür/mint/mavi (`--water`).
+  Su modeli `d:suLog:GG` + `suGoc` (eski `d:water:GG` yazılmaya devam). `ogunDurum`.
+- [x] 2. `cc3d17e` `HAREKET_BILGI` (ekipman türü, talimat, alternatifler), `sess.v[i]`
+  varyasyon → `d:varGecmis`, Nasıl yapılır?, `sessHareketAtla`, A1/A2 `d:a1a2`.
+- [x] 3. `002347c` `d:ekipman` + Ekipman kartı (Antrenman sekmesi), plaka/dambıl/makine
+  gösterimi, set geri bildirimi `g` (temiz/cokzor/form/agri), `progIsle` artış kapısı
+  (`artisIzni`: son set açıkça Temiz), `oneriHesap` + Öneriyi kullan.
+  Saf hesaplar `/* SAF-BAŞ */…/* SAF-SON */` bloğunda; test: `node --test tests/js/*.test.mjs` (8/8).
+- [x] 4. `38dfa99` Öğün Yedim/Düzenle/Atladım, kalem editörü (`ogunEditHTML`), favori
+  `d:ogunFav`, serbest metin önizleme (`ogunParcala`), su kartı (`#kSu`, `d:suAyar`),
+  Geçmiş kartı (`renderGecmis`, Diğer ▸ Geçmiş).
+- [ ] 5. Hatırlatmalar: Diğer'e "Hatırlatmalar" alt sekmesi + ayar kartı (`d:hatAyar`:
+  antrenman öncesi dk, akşam özeti saati, sessiz saat, günlük üst sınır). `yokPlanUret`
+  bu ayarları gist planına yazsın; `push_feed.py` sessiz saat + üst sınır + akşam
+  eksik kayıt özeti (öğün/su/antrenman; KAYDEDİLMİŞ öğün tekrar bildirilmez —
+  panel gist'e günün durum özetini yazmalı). Python testleri `tests/test_push_*.py`.
+  LAN önizlemede push denenemez: rapor "cihazda denenmedi" demeli.
+- [ ] 6. Kariyer + diğer kartların yeni temaya uyumu (iki temada gez); TR 5/DE 3/NL 1/UK 1
+  kotası, cover letter PDF, durum, gizle değişmeden çalışıyor mu bak. Algoritmaya dokunma.
+- [ ] 7. Doğrulama: 7 günü gez (Date mock), 375px + masaüstü, iki tema, brif §7 akışları;
+  localhost test verisini temizle (d:sess, d:wtlog, d:prog, d:vol, d:varGecmis, d:a1a2,
+  d:ekipman, d:suLog, d:meals, d:ogunFav — yalnızca localhost'ta, gist'e dokunmadan).
+
+Bilinen küçük işler: Alışkanlık 'Su hedefi' hâlâ program bardak hedefine bakıyor
+(`waterGoalFor`), kullanıcı hedefini okumuyor. `.wglass` CSS artık kullanılmıyor.
