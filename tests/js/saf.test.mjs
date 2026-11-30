@@ -59,3 +59,18 @@ test('öğün kalemleri: belirsiz miktar boş kalır',()=>{
   assert.deepEqual(S.ogunParcala('Menemen (3 yumurta, 1 yk zeytinyağı)'),[{miktar:'',ad:'Menemen (3 yumurta, 1 yk zeytinyağı)'}]);
   assert.deepEqual(S.ogunParcala(''),[]);
 });
+
+const H=new Function(html.slice(a,b)+';return {hatAyarNormal,eksikKayitlar,HAT_OZET_SAAT};')();
+test('hatırlatma ayarı: varsayılan ve kırpma (push_feed.ayar_normal aynası)',()=>{
+  assert.deepEqual(H.hatAyarNormal(null),{antOnceDk:0,aksam:'',sessizBas:'',sessizSon:'',ust:0});
+  const x=H.hatAyarNormal({antOnceDk:'999',aksam:'19:13',ust:-3,sessizBas:'23:00',sessizSon:'23:00'});
+  assert.equal(x.antOnceDk,120);assert.equal(x.aksam,'');assert.equal(x.ust,0);assert.equal(x.sessizBas,'');
+  const y=H.hatAyarNormal({aksam:'21:30',sessizBas:'23:00',sessizSon:'07:30',ust:'5'});
+  assert.equal(y.aksam,'21:30');assert.equal(y.sessizSon,'07:30');assert.equal(y.ust,5);
+});
+test('akşam özeti: kaydedilmiş öğün listelenmez',()=>{
+  const oz={tarih:'2026-12-02',ogun:[['Kahvaltı',540,'yedi'],['Öğle',780,''],['Ara',960,'atla'],['Gece',1350,'']],su:[1500,3000],ant:{plan:1}};
+  assert.deepEqual(H.eksikKayitlar(oz,'2026-12-02',1260),['1 öğün (Öğle)','su 1,5 / 3 L','antrenman']);
+  assert.deepEqual(H.eksikKayitlar(oz,'2026-12-03',1260),['bugün panelde kayıt yok']);
+  assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[3000,3000],ant:{plan:1,bitti:1}},'x',1260),[]);
+});

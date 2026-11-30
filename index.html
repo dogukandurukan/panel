@@ -1195,6 +1195,12 @@
   .ek-mk{margin-top:12px;}
   .ek-mk summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13.5px;color:var(--text-secondary);}
   .ek-not{font-size:12px;color:var(--text-secondary);margin:8px 0 0;}
+  /* Hatırlatmalar (1 Ara) */
+  .ek-satir select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface-0);color:var(--text-primary);padding:0 10px;font:15px var(--sans);width:100%;}
+  .hat-durum{font-size:13.5px;margin:4px 0 2px;color:var(--text-primary);line-height:1.5;}
+  .hat-durum .ibtn{margin-left:4px;}
+  .hat-iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hat-oniz{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface-0);border:1px solid var(--line);font-size:13px;line-height:1.5;}
 
   .og-ey{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
   .og-d{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);flex:1;min-width:70px;}
@@ -1528,6 +1534,10 @@
 <section class="card" data-k="haftalik" data-ad="Haftalık Değerlendirme" id="kHaftalik"><div class="card-head"><div><p class="kicker">Değerlendirme · Son 7 gün</p><h2 class="card-title">Haftalık Değerlendirme</h2></div><div class="meta" id="hdMeta">—</div></div>
     <div id="hdBox"></div></section>
   </section>
+  <section class="grup" aria-label="Hatırlatmalar"><h2 class="bolum-bas">Hatırlatmalar</h2>
+  <section class="card" data-k="hatirlatma" data-ad="Hatırlatmalar" id="kHatirlatma"><div class="card-head"><div><p class="kicker">Telefon · Bildirim</p><h2 class="card-title">Hatırlatmalar</h2></div><div class="meta" id="hatMeta">—</div></div>
+    <div id="hatBox"></div></section>
+  </section>
   <section class="grup" aria-label="Para"><h2 class="bolum-bas">Para</h2>
   <section class="card" data-k="para" data-ad="Harcama &amp; Kazanç"><div class="card-head"><div><p class="kicker">Bütçe</p><h2 class="card-title">Harcama &amp; Kazanç</h2></div>
     <div class="meta"><span class="mnav"><button class="ibtn" id="mPrev" title="Önceki ay">◀</button><span id="mLabel">—</span><button class="ibtn" id="mNext" title="Sonraki ay">▶</button></span><br><button class="ibtn" id="mExport" style="margin-top:5px">Excel'e aktar</button></div></div>
@@ -1778,6 +1788,30 @@ function ogunParcala(metin){
   return out.map(x=>x.trim()).filter(Boolean).map(x=>{
     const m=/^(\d+(?:[.,]\d+)?\s*(?:g|gr|gram|ml|adet|dilim|kase|yk|tk|çk|bardak|kutu|avuç|ölçek|porsiyon|paket|top|kaşık)?)\s+(.+)$/i.exec(x);
     return m?{miktar:m[1].trim(),ad:m[2].trim()}:{miktar:'',ad:x};});
+}
+/* Hatırlatma ayarı (1 Ara). push_feed.ayar_normal ile AYNI kurallar —
+   biri değişirse öbürü de. Varsayılan = eski davranış (özet kapalı). */
+const HAT_OZET_SAAT=['20:00','20:30','21:00','21:30','22:00','22:30'];   // push.yml özet cron'ları
+const HAT_ONCE_DK=[0,15];          // dış zamanlayıcı 12:00 + 12:15'te tetikliyor (DEVAM.md)
+function hatAyarNormal(h){
+  const a={antOnceDk:0,aksam:'',sessizBas:'',sessizSon:'',ust:0};if(!h||typeof h!=='object')return a;
+  const saat=x=>/^([01]\d|2[0-4]):[0-5]\d$/.test(String(x||''));
+  a.antOnceDk=Math.max(0,Math.min(120,Math.round(sf(h.antOnceDk))));
+  if(HAT_OZET_SAAT.indexOf(h.aksam)>-1)a.aksam=h.aksam;
+  if(saat(h.sessizBas)&&saat(h.sessizSon)&&h.sessizBas!==h.sessizSon){a.sessizBas=h.sessizBas;a.sessizSon=h.sessizSon;}
+  a.ust=Math.max(0,Math.min(30,Math.round(sf(h.ust))));
+  return a;
+}
+/* Akşam özetinin satırları (push_feed.eksik_kayitlar'ın aynası; kartta önizleme).
+   Kaydedilmiş (yendi/atlandı) öğün ve saati gelmemiş öğün eksik sayılmaz. */
+function eksikKayitlar(oz,tarih,suAn){
+  if(!oz||oz.tarih!==tarih)return ['bugün panelde kayıt yok'];
+  const out=[],og=(oz.ogun||[]).filter(o=>o&&o[2]!=='yedi'&&o[2]!=='atla'&&!(typeof o[1]==='number'&&o[1]>suAn)).map(o=>String(o[0]));
+  if(og.length)out.push(og.length+' öğün ('+og.join(', ')+')');
+  const su=oz.su||[],L=x=>String(Math.round(x/100)/10).replace('.',',');
+  if(su.length>1&&sf(su[1])>0&&sf(su[0])<sf(su[1]))out.push('su '+L(sf(su[0]))+' / '+L(sf(su[1]))+' L');
+  const a=oz.ant||{};if(a.plan&&!a.bitti&&!a.atla)out.push('antrenman');
+  return out;
 }
 /* SAF-SON */
 
@@ -2096,7 +2130,63 @@ const yokSlotlari=()=>schedBugun().map((is,i)=>YOK[is]?i:-1).filter(i=>i>-1);
    İki kart aynı gerçeği göstersin, kullanıcı iki yerde işaretlemek zorunda kalmasın. */
 const yokCevap=i=>yok[i]||(schedDone[i]?{a:'ok',t:''}:null);
 
-async function loadYok(){yok=await sGet('d:yok:'+todayKey())||{};pushCfg=await sGet('d:push')||null;renderYok();}
+async function loadYok(){yok=await sGet('d:yok:'+todayKey())||{};pushCfg=await sGet('d:push')||null;hatAyar=await sGet('d:hatAyar')||{};renderYok();renderHat();}
+
+/* ===== HATIRLATMALAR (1 Ara, Aşama 5) =====
+   d:hatAyar (senkronlu): antOnceDk, aksam, sessizBas/Son, ust. Bildirimi
+   panel değil push_feed.py gönderir; ayar ona iki yoldan gider: senkron
+   verisi (d:hatAyar) ve panel-push.json 'ayar' alanı. Akşam özeti için panel
+   günün kayıt durumunu d:gunOzet'e yazar (gunOzetYaz) — kaydedilmiş öğün
+   özette yer almaz. Seçenekler yalnızca gerçekten tetiklenebilen saatler:
+   özet saatleri push.yml cron'ları, antrenman öncesi 15 dk dış zamanlayıcının
+   12:00 tetiği (DEVAM.md). */
+let hatAyar={},gunOzetSon='';
+function renderHat(){
+  const el=document.getElementById('hatBox');if(!el)return;
+  const a=hatAyarNormal(hatAyar),kurulu=!!(pushCfg&&pushCfg.kuruldu);
+  const sec=(id,l,v)=>'<select id="'+id+'">'+l.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
+  let oz=null;try{oz=JSON.parse(localStorage.getItem('d:gunOzet')||'null');}catch(e){}
+  const eks=a.aksam?eksikKayitlar(oz,todayKey(),hhmm(a.aksam)):[];
+  el.innerHTML=
+    '<p class="hat-durum">'+(kurulu?'Telefon bildirimi <b>kurulu</b>. Ayarlar bir sonraki bildirimde geçerli.':
+      'Telefon bildirimi <b>kurulu değil</b>. Ayarlar kaydedilir ama bildirim gitmez.')+
+      (kurulu?'':' <button class="ibtn" id="hatKur">Kurulum: Yoklama kartı</button>')+'</p>'+
+    '<div class="ek-satir"><label for="hatOnce">Antrenman hatırlatması</label>'+sec('hatOnce',HAT_ONCE_DK.map(d=>[d,d?d+' dk önce':'Tam saatinde']),a.antOnceDk)+'</div>'+
+    '<p class="ek-not">Dış zamanlayıcı 08:00, 08:15, 12:00 ve 12:15\'te tetikliyor; önce-saatinde tetik yoksa (Çarşamba 08:00 kürek) bildirim yine tam saatinde gider.</p>'+
+    '<div class="ek-satir"><label for="hatAksam">Akşam eksik kayıt özeti</label>'+sec('hatAksam',[['','Kapalı']].concat(HAT_OZET_SAAT.map(x=>[x,x])),a.aksam)+'</div>'+
+    '<div class="hat-iki"><div class="ek-satir"><label for="hatSb">Sessiz saat başı</label><input id="hatSb" type="time" value="'+esc(a.sessizBas)+'"></div>'+
+      '<div class="ek-satir"><label for="hatSs">Sessiz saat sonu</label><input id="hatSs" type="time" value="'+esc(a.sessizSon)+'"></div></div>'+
+    '<div class="ek-satir"><label for="hatUst">Günlük en fazla bildirim · 0 = sınır yok</label><input id="hatUst" inputmode="numeric" value="'+(a.ust||'')+'" placeholder="0"></div>'+
+    '<button class="btn-ana" id="hatKaydet" style="width:100%;margin-top:12px">Hatırlatmaları kaydet</button>'+
+    (a.aksam?'<div class="hat-oniz"><b>'+esc(a.aksam)+' özeti şu an gitseydi:</b> '+(eks.length?esc(eks.join(' · ')):'eksik kayıt yok, bildirim gitmez')+'</div>':'')+
+    '<p class="ek-not">Sessiz saatte ve sınır dolunca hiçbir yoklama ya da özet gönderilmez. Yendi ya da Atladım işaretli öğün özete girmez. Borsa bildirimi bu ayarlardan bağımsız.</p>';
+  const k=document.getElementById('hatKur');if(k)k.onclick=()=>kartaGit(document.querySelector('[data-k="yoklama"]'));
+  document.getElementById('hatKaydet').onclick=async()=>{
+    const sb=document.getElementById('hatSb').value,ss=document.getElementById('hatSs').value;
+    if(!!sb!==!!ss){toastGoster('Sessiz saat için başlangıç ve bitişin ikisi de gerekli.');return;}
+    hatAyar=hatAyarNormal({antOnceDk:document.getElementById('hatOnce').value,aksam:document.getElementById('hatAksam').value,
+      sessizBas:sb,sessizSon:ss,ust:document.getElementById('hatUst').value});
+    await sSet('d:hatAyar',hatAyar);gunOzetYaz();renderHat();toastGoster('Hatırlatma ayarı kaydedildi.');
+    pushPlanTazele();
+  };
+  const m=document.getElementById('hatMeta');
+  if(m)m.textContent=(kurulu?'kurulu':'kurulu değil')+(a.aksam?' · özet '+a.aksam:'');
+}
+/* Günün kayıt durumu → d:gunOzet (senkronla gist'e gider, push_feed okur).
+   Yalnızca değiştiğinde yazılır; init bitmeden yazılmaz (yarım veri). */
+let gunOzetHazir=false;
+function gunOzetYaz(){
+  if(!gunOzetHazir)return;
+  try{
+    const si=antSlotIdx(),ex=gununEx(),tk=todayKey();
+    const oz={tarih:tk,
+      ogun:meals.map(m=>[ogunAd(m),ogunDk(m),ogunYendi(m)?'yedi':ogunAtlandi(m)?'atla':'']),
+      su:[suIcilenMl(),suHedefMl()],
+      ant:{plan:ex.some(e=>setHedef(e[1]))&&!muafMi(tk)?1:0,bitti:sess.bitti?1:0,atla:si>-1&&yok[si]&&yok[si].a==='skip'?1:0}};
+    const j=JSON.stringify(oz);if(j===gunOzetSon)return;
+    gunOzetSon=j;sSet('d:gunOzet',oz).then(()=>{if(hatAyarNormal(hatAyar).aksam)renderHat();});
+  }catch(e){}
+}
 
 /* ===== TELEFON BİLDİRİMİ (Web Push) =====
    Tarayıcı bildirimi yalnızca panel açıkken çalışıyordu. Gerçek bildirim için
@@ -2175,7 +2265,7 @@ async function pushGisteYaz(sub,acikAnahtar){
   });
   const govde={files:{}};
   govde.files[PUSH_FILE]={content:JSON.stringify(
-    {v:1,vapidPublic:acikAnahtar,updated:Date.now(),plan:yokPlanUret(),subs:subs},null,1)};
+    {v:1,vapidPublic:acikAnahtar,updated:Date.now(),plan:yokPlanUret(),ayar:hatAyarNormal(hatAyar),subs:subs},null,1)};
   await ghApi('/gists/'+syncCfg.gistId,{method:'PATCH',body:JSON.stringify(govde)});
   return subs.length;
 }
@@ -2191,9 +2281,9 @@ async function pushPlanTazele(){
     const f=g.files&&g.files[PUSH_FILE];
     if(!f||!f.content)return;                 // kurulum yapılmamış; yazacak bir şey yok
     const d=JSON.parse(f.content);
-    const plan=yokPlanUret();
-    if(JSON.stringify(d.plan||null)===JSON.stringify(plan))return;
-    d.plan=plan;d.updated=Date.now();
+    const plan=yokPlanUret(),ayar=hatAyarNormal(hatAyar);
+    if(JSON.stringify(d.plan||null)===JSON.stringify(plan)&&JSON.stringify(d.ayar||null)===JSON.stringify(ayar))return;
+    d.plan=plan;d.ayar=ayar;d.updated=Date.now();   // d.gonderim (push_feed günlüğü) korunur
     const govde={files:{}};govde.files[PUSH_FILE]={content:JSON.stringify(d,null,1)};
     await ghApi('/gists/'+syncCfg.gistId,{method:'PATCH',body:JSON.stringify(govde)});
   }catch(e){}                                  // sessiz: bildirim kurulumu bozulmasın
@@ -5812,6 +5902,7 @@ const ALT_SEKME={
          ['yapilacak','Yapılacak',['[data-k="tasks"]']],['harcama','Harcama',['[data-k="harcadik"]']],
          ['yoklama','Yoklama',['[data-k="yoklama"]']]],
   diger:[['kariyer','Kariyer',['.grup[aria-label="Kariyer"]']],['gecmis','Geçmiş',['.grup[aria-label="İlerleme"]']],
+         ['hatirlatma','Hatırlatmalar',['.grup[aria-label="Hatırlatmalar"]']],
          ['saglik','Sağlık',['.grup[aria-label="Sağlık"]']],['para','Para',['.grup[aria-label="Para"]']],
          ['ogrenme','Öğrenme',['.grup[aria-label="Öğrenme"]']],['gelen','Gelen',['.grup[aria-label="Gelen kutusu"]']],
          ['piyasa','Piyasa',['.grup[aria-label="Piyasalar"]']],['gundem','Gündem',['.grup[aria-label="Gündem"]']],
@@ -8088,7 +8179,7 @@ async function initSync(){
      2. Panel zaten açıkken -> service worker mesaj atar (aynı URL'e gidince
         hashchange tetiklenmediği için hash'e güvenilemez).
    Sadece 'spor' ve 'rutin' türleri hedef taşır; diğerleri paneli açar. */
-const BILDIRIM_HEDEF={antrenman:'kAntrenman',rutin:'kRutin',borsa:'kSinyal'};
+const BILDIRIM_HEDEF={antrenman:'kAntrenman',rutin:'kRutin',borsa:'kSinyal',ozet:'kAdim'};
 function bildirimeGit(hedef){
   const id=BILDIRIM_HEDEF[String(hedef||'').replace(/^#/,'')];
   if(!id)return;
@@ -8180,6 +8271,7 @@ function renderBugun(){
   if(!document.getElementById('simdiBox'))return;
   renderSimdi();renderSirada();renderKalan();renderBaglam();
   try{renderAdim1();renderKompakt();}catch(e){console.error(e);}
+  gunOzetYaz();
 }
 
 function renderSimdi(){
@@ -8878,6 +8970,7 @@ function kabukBagla(){
   jobProfile=await sGet(K.jobProfile)||null;jobsApplied=await sGet(K.jobsApplied)||[];jobsHidden=await sGet('d:jobsHidden')||{};isSekme=await sGet('d:isSekme')||'tr';await linkedinYukle();myApps=await sGet(K.myApps)||[];retler=await sGet('d:retler')||[];retGizli=await sGet('d:retGizli')||[];retElle=await sGet('d:retElle')||[];oneriKapali=await sGet('d:oneriKapali')||{};offGunler=await sGet('d:off')||{};antSec=await sGet('d:antSec')||{};
   document.getElementById('placeName').textContent=PLACE.name;
   renderTasks();await loadSched();await loadYok();await loadMorning();await renderRun();await loadWorkout();renderWtLog();await loadMeals();await loadWater();await takviyeYukle();await adimYukle();await loadSleep();await loadBW();await loadMoney();await renderBugunHarcama();await renderHaftalik();await renderOneri();loadHabits();await initSync();
+  gunOzetHazir=true;gunOzetYaz();renderHat();
   renderFacts();renderFilm();renderArtist();renderBook();renderHistory();kulturYukle();renderKult();renderGerman();renderNews();renderTR();renderRetler();renderWatch();renderSinyal();renderUS();renderWorldIdx();renderGold();renderWorld();renderMktSummary();renderFinNote();
   ['watchList','usList','idxList'].forEach(stkTiklaBagla);
   loadFX(false);loadBorsaJson();loadBasvuru();loadGmailJson();loadFactsJson();loadAgents(false);loadWx();loadJobsJson();
