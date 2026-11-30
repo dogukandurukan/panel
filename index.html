@@ -1156,6 +1156,18 @@
     .kompakt{grid-template-columns:minmax(0,1fr);gap:10px;}
     .tabbtn{font-size:11px;}
   }
+
+  .ss-var{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;}
+  .vchip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--text-secondary);font:500 13px var(--sans);cursor:pointer;}
+  .vchip.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);}
+  .ss-rol{font-family:var(--mono);font-size:10.5px;padding:1px 5px;border-radius:4px;background:var(--accent);color:var(--on-accent);}
+  .ss-nasil{margin-top:12px;border-top:1px solid var(--line2);padding-top:6px;}
+  .ss-nasil summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;color:var(--text-secondary);}
+  .ss-nasil ol{margin:4px 0 6px;padding-left:20px;font-size:14px;line-height:1.5;}
+  .ss-nasil p{margin:0;font-size:12.5px;color:var(--text-secondary);}
+  .a12-btn{display:block;margin:-2px 0 6px 36px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--text-secondary);font:500 12.5px var(--sans);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;}
+  .a12-btn.on{color:var(--accent);}
+  .ex.atl .ex-n{text-decoration:line-through;color:var(--text-secondary);}
   @media (prefers-reduced-motion:reduce){.kp-bar i,.gunprog>summary::after{transition:none;}}
   /* HUD -> kömür / mint / mavi (mockup yönü). Almanak değişmedi. */
   html[data-theme="hud"]{
@@ -2377,7 +2389,8 @@ async function renderRun(){const km=await sGet('d:runkm:'+todayKey())||'';runKmT
 /* workout (today) */
 let exDone={},wtlog={};
 async function loadWorkout(){exDone=await sGet('d:ex:'+todayKey())||{};wtlog=await sGet('d:wtlog')||{};
-  prog=await sGet(PROG_KEY)||{};vol=await sGet(VOL_KEY)||{};await volGeriDoldur();await loadSess();
+  prog=await sGet(PROG_KEY)||{};vol=await sGet(VOL_KEY)||{};varGecmis=await sGet('d:varGecmis')||{};a1a2=await sGet('d:a1a2')||{};
+  await volGeriDoldur();await loadSess();
   document.getElementById('wkTitle').textContent=DAYNAMES[dow];
   document.getElementById('wkSub').textContent=gunBugun().title;renderEx();}
 function prevWeight(name){let best=null;const tk=todayKey();for(const dk in wtlog){if(dk>=tk)continue;const v=wtlog[dk]&&wtlog[dk][name];if(v!==undefined&&v!==''&&v!=null){if(!best||dk>best.date)best={date:dk,kg:v};}}return best;}
@@ -2573,6 +2586,134 @@ function restTick(){
   }
 }
 
+
+/* ===== HAREKET BİLGİSİ: varyasyon, ekipman, "Nasıl yapılır?" (30 Kas) =====
+   Program adı DEĞİŞMEZ (d:wtlog, d:prog onunla anahtarlı). Alternatif hareket
+   seçilirse aynı program yerini tamamlar (d:ex tiki, tonaj) ama kilosu ayrı
+   tutulur: d:varGecmis {programAdı:{varyasyon:{tarih:kg}}} — makinedeki 60 kg
+   barbell'daki 60 kg değil, çift ilerlemeyi karıştırmasın. Seçim o günün
+   seansında: sess.v[i]. Set kaydında da 'v' alanı var.
+   ekip: bb barbell · db dumbbell · mk makine/kablo kademesi · vc vücut ağırlığı
+   (+ek yük). Plaka hesabı (Aşama 3) bunu okuyor.
+   Talimatlar kısa ve genel; tıbbi tavsiye değil, ağrı varsa durmak her zaman doğru. */
+const HAREKET_BILGI=[
+ [/^bench press|^flat bench/i,'bb',['Kürek kemiklerini geri-aşağı topla, ayaklar yere bassın.','Barı göğüs ortasına kontrollü indir, dirsekler gövdeye ~45°.','Göğüsten it; kalça bankta kalsın.'],['DB bench press','Machine chest press','Smith bench press']],
+ [/^machine chest press/i,'mk',['Tutamaçlar göğüs hizasında olacak şekilde koltuğu ayarla.','Omuzları geride tutarak it, kilitlemeden dön.','Dönüşü 2-3 sn kontrol et.'],['Bench press','DB bench press']],
+ [/^db bench press/i,'db',['Dambılları göğüs hizasında başlat, kürekler toplu.','Dirsekler ~45°, kontrollü indir.','Üstte dambılları çarpıştırmadan it.'],[]],
+ [/^incline db press/i,'db',['Bank 30-45°.','Dambılları üst göğse indir, dirsekler hafif içeride.','Omuzlar kulaktan uzak, kontrollü it.'],['Incline bench press (BB)','Incline machine press','Incline Smith press']],
+ [/^incline bench press|^incline smith/i,'bb',['Bank 30-45°.','Barı üst göğse indir.','Kürekler toplu, kontrollü it.'],[]],
+ [/^incline machine press/i,'mk',['Koltuğu tutamaç üst göğüs hizasına gelecek şekilde ayarla.','Kontrollü it, dönüşte gerilimi bırakma.'],[]],
+ [/^barbell row/i,'bb',['Kalçadan menteşelen, sırt düz, gövde ~45°.','Barı göbek altına çek, dirsekler arkaya.','Gövdeyi sallamadan indir.'],['Chest-supported row','Seated cable row','One-arm DB row']],
+ [/^chest-supported row/i,'db',['Göğsü eğik banka daya.','Dambılları kalçaya doğru çek, kürekleri sık.','Kontrollü indir.'],[]],
+ [/^one-arm db row/i,'db',['Bir el ve diz bankta, sırt düz.','Dambılı kalçaya doğru çek.','Gövdeyi döndürmeden indir.'],[]],
+ [/^seated cable row/i,'mk',['Göğüs dik, dizler hafif bükük.','Tutamağı karna çek, kürekleri sık.','Öne eğilmeden kontrollü bırak.'],['Chest-supported row','One-arm DB row']],
+ [/^lat pulldown/i,'mk',['Uyluk pedini sabitle, gövde hafif geride.','Barı köprücük kemiğine çek, dirsekler aşağı.','Yukarıda kolları tam aç.'],['Barfiks','Assisted pull-up makinesi','Tek kol kablo pulldown']],
+ [/^barfiks/i,'vc',['Omuz genişliğinin biraz dışı tutuş.','Göğsü bara doğru çek, sallanma yok.','Aşağıda kolları tam aç.'],['Lat pulldown','Assisted pull-up makinesi']],
+ [/^assisted pull-up/i,'mk',['Destek ağırlığı arttıkça hareket kolaylaşır.','Göğsü bara çek, kontrollü in.'],[]],
+ [/^overhead press/i,'bb',['Ayakta, karın ve kalça sıkı.','Barı/dambılları köprücükten başın üstüne it.','Belini geriye bükme.'],['Seated DB press','Machine shoulder press']],
+ [/^seated db press/i,'db',['Bank dik, sırt destekli.','Dambılları kulak hizasından yukarı it.','Kontrollü indir.'],[]],
+ [/^machine shoulder press/i,'mk',['Tutamaçlar omuz hizasında başlasın.','Kilitlemeden it, kontrollü dön.'],[]],
+ [/^lateral raise/i,'db',['Dirsekler hafif bükük, avuçlar aşağı.','Kolları omuz hizasına kadar yana kaldır.','Sallanmadan, yavaş indir.'],['Cable lateral raise','Machine lateral raise']],
+ [/^cable lateral raise|^machine lateral raise/i,'mk',['Kolu omuz hizasına kadar yana kaldır.','Dönüşte gerilimi bırakma.'],[]],
+ [/^rear delt fly/i,'db',['Öne eğil ya da makinede göğüs pede.','Kolları yana aç, kürekleri değil arka omzu çalıştır.','Hafif kilo, kontrollü.'],['Reverse pec deck','Cable rear delt fly']],
+ [/^reverse pec deck|^cable rear delt/i,'mk',['Kolları yana aç, omuzları kaldırma.','Kontrollü dön.'],[]],
+ [/^face pull/i,'mk',['Kablo yüz hizasında, ip tutamak.','İpi alna doğru çek, elleri dışa aç.','Dirsekler omuz hizasında.'],['Rear delt fly','Band pull-apart']],
+ [/^band pull-apart/i,'vc',['Bandı göğüs hizasında tut.','Kolları yana açıp kürekleri sık.'],[]],
+ [/^barbell curl/i,'bb',['Dirsekler gövdenin yanında sabit.','Barı omuza doğru kıvır, gövdeyi sallama.','Yavaş indir.'],['DB curl','Cable curl','EZ bar curl']],
+ [/^ez bar curl/i,'bb',['Dirsekler sabit, eğik tutuş.','Kontrollü kıvır ve indir.'],[]],
+ [/^db curl|^hammer curl/i,'db',['Dirsekler gövdede sabit.','Dambılı kıvır (hammer: avuçlar birbirine bakar).','Yavaş indir.'],['Cable rope hammer curl']],
+ [/^cable curl|^cable rope hammer/i,'mk',['Dirsekler sabit, kablo önde.','Kıvır, dönüşte gerilimi koru.'],[]],
+ [/^overhead triceps extension/i,'db',['Dambıl/kablo başın arkasında, dirsekler yukarıyı göstersin.','Dirseklerden aç, kollar kulak yanında.','Kontrollü indir.'],['Cable overhead extension','Skull crusher']],
+ [/^cable triceps pushdown|^cable overhead extension/i,'mk',['Dirsekler gövdenin yanında sabit.','Kolu tam aç, kontrollü dön.'],['Overhead triceps extension']],
+ [/^skull crusher/i,'bb',['Yatarak, bar alına doğru iner.','Dirsekler sabit, yalnız ön kol hareket eder.'],[]],
+ [/^dips/i,'vc',['Paralel barda gövde hafif önde.','Omuz dirsek hizasına kadar in.','Kilitlemeden it.'],['Machine dips','Close-grip bench press']],
+ [/^machine dips/i,'mk',['Tutamaçları aşağı it, omuzlar aşağıda.','Kontrollü dön.'],[]],
+ [/^close-grip bench/i,'bb',['Omuz genişliği tutuş, dirsekler gövdeye yakın.','Barı alt göğse indir, it.'],[]],
+ [/squat \(eksantrik|^bulgar split squat/i,'db',['Arka ayak bankta, ön ayak bir adım önde.','Gövde dik, ön dizin üzerine çök (iniş 3 sn).','Ön topuktan it.'],['Reverse lunge','Smith split squat']],
+ [/^reverse lunge/i,'db',['Geriye adım at, iki diz ~90°.','Ön topuktan iterek dön.'],[]],
+ [/^smith split squat/i,'bb',['Smith barı omuzda, bölünmüş duruş.','Kontrollü in, ön topuktan it.'],[]],
+ [/^back squat|^front squat/i,'bb',['Ayaklar omuz genişliği, karın sıkı.','Kalça ve dizleri birlikte bük, dizler ayak ucu yönünde.','Göğüs dik, orta ayaktan it.'],['Hack squat','Goblet squat','Leg press']],
+ [/^hack squat/i,'mk',['Sırt pede yaslı, ayaklar platform ortasında.','Kontrollü in, topuktan it.'],[]],
+ [/^goblet squat/i,'db',['Dambılı göğüs önünde tut.','Gövde dik çök, topuktan it.'],[]],
+ [/^leg press/i,'mk',['Bel pedden kalkmasın.','Dizler ayak ucu yönünde, kontrollü in.','Dizleri kilitlemeden it.'],['Hack squat','Goblet squat']],
+ [/^romanian deadlift/i,'bb',['Dizler hafif bükük, sırt düz.','Kalçayı geriye iterek barı bacağa yakın indir.','Arka bacakta gerilme hissedince kalçayla dön.'],['DB Romanian deadlift','Back extension (45°)']],
+ [/^db romanian/i,'db',['Dambıllar bacak önünde, sırt düz.','Kalçadan menteşelen, kalçayla dön.'],[]],
+ [/^back extension/i,'vc',['Kalça pedin kenarında.','Sırt düz, kalçadan menteşelen.','Göğse ağırlık plakası tutarak yük eklenir.'],[]],
+ [/^leg curl/i,'mk',['Pedi aşil üstüne ayarla, diz eksenle hizada.','Topuğu kalçaya çek, kontrollü bırak.'],['Leg curl (oturarak)','Leg curl (yatarak)','Nordic curl (destekli)']],
+ [/^nordic curl/i,'vc',['Ayaklar sabit, dizler yerde.','Gövdeyi yavaşça öne bırak, ellerle destek al.'],[]],
+ [/^leg extension/i,'mk',['Diz ekseni makine ekseniyle hizada.','Bacağı aç, üstte 1 sn tut.','Kontrollü indir.'],['Sissy squat (destekli)']],
+ [/^sissy squat/i,'vc',['Bir yere tutun, dizleri öne vererek geri yaslan.','Kısa aralıkta, kontrollü.'],[]],
+ [/^hip thrust/i,'bb',['Sırt üstü bank kenarında, bar kalça kıvrımında (ped kullan).','Topuklardan it, üstte kalçayı sık.','Belini aşırı bükme.'],['Hip thrust (makine)','Kalça köprüsü','Smith hip thrust']],
+ [/^kalça köprüsü|^smith hip thrust/i,'bb',['Topuklardan it, üstte kalçayı sık.'],[]],
+ [/^step-up/i,'db',['Kutu diz hizasına yakın.','Üstteki ayağın topuğundan it, alttaki ayakla itme.','Kontrollü in.'],['Reverse lunge','Bulgar split squat']],
+ [/calf raise/i,'mk',['Ayak ucu platform kenarında.','En altta 1 sn esne, en üste kalk.','Sekme yapma.'],['Standing calf raise','Seated calf raise','Leg press calf raise']],
+ [/^leg press calf/i,'mk',['Ayak ucu platform altında, dizler hafif bükük.','Tam aralıkta it ve indir.'],[]]
+];
+const hBilgi=ad=>{const a=String(ad||'').trim();for(const r of HAREKET_BILGI)if(r[0].test(a))return r;return null;};
+const hEkip=ad=>{const b=hBilgi(ad);return b?b[1]:'';};
+/* Varyasyon listesi: programdaki 'X veya Y' parçaları + katalog alternatifleri. */
+function varyasyonlar(ad){
+  const parca=String(ad).split(/\s+(?:veya|ya da)\s+/i).map(x=>x.trim()).filter(Boolean);
+  const out=[];const ekle=x=>{if(x&&!out.some(y=>y.toLowerCase()===x.toLowerCase())&&x.toLowerCase()!==String(ad).toLowerCase())out.push(x.charAt(0).toUpperCase()+x.slice(1));};
+  if(parca.length>1)parca.slice(1).forEach(ekle);
+  parca.forEach(x=>{const b=hBilgi(x);if(b)b[3].forEach(ekle);});
+  return out.slice(0,5);
+}
+let varGecmis={};
+/* Varyasyonun son kaydı (bugün hariç) */
+function varOnceki(ad,v){const g=(varGecmis[ad]||{})[v]||{};let best=null;const tk=todayKey();
+  for(const d in g){if(d>=tk)continue;if(!best||d>best.date)best={date:d,kg:g[d]};}return best;}
+/* Son kaydın setleri: o günün d:sess'i okunup hareket adıyla eşleniyor
+   (sess.s index'le tutuluyor, program o gün farklı olabilir). Önbellekli. */
+const sonSetOnbellek={};
+async function sonSetYukle(ad,v,tarih){
+  const k=ad+'|'+(v||'')+'|'+tarih;if(sonSetOnbellek[k]!==undefined)return;
+  sonSetOnbellek[k]=null;
+  try{const se=await sGet('d:sess:'+tarih);const ex=gunProg(tarih).ex;
+    const i=ex.findIndex(e=>e[0]===ad);
+    const l=(se&&se.s&&i>-1&&se.s[i])||[];
+    sonSetOnbellek[k]=l.filter(x=>(x.v||'')===(v||''));
+  }catch(e){sonSetOnbellek[k]=[];}
+  if(sess.on)renderEx();
+}
+function sonKayitHTML(ad,v){
+  const o=v?varOnceki(ad,v):prevWeight(ad);
+  if(!o)return v?'bu varyasyon için ilk kayıt':'bu hareket için ilk kayıt';
+  const k=ad+'|'+(v||'')+'|'+o.date,l=sonSetOnbellek[k];
+  if(l===undefined)sonSetYukle(ad,v,o.date);
+  const tarih=o.date.slice(8,10)+'.'+o.date.slice(5,7);
+  if(l&&l.length)return 'son kayıt ('+tarih+'): '+l.map(x=>esc(x.kg)+'×'+esc(x.rep)).join(', ');
+  return 'son kayıt ('+tarih+'): en ağır '+esc(o.kg)+' kg';
+}
+/* A1/A2 (süperset) eşleme — isteğe bağlı. d:a1a2 {programAdı: eşAdı} iki
+   yönlü yazılır, güne değil harekete bağlı: aynı ikili haftaya taşınır. */
+let a1a2={};
+function a1a2Es(ex,i){const ad=ex[i]&&ex[i][0],es=a1a2[ad];if(!es)return null;
+  const j=ex.findIndex(e=>e[0]===es);if(j<0||Math.abs(j-i)!==1)return null;
+  return {j:j,rol:i<j?'A1':'A2'};}
+async function a1a2Degistir(ad,es){
+  if(a1a2[ad]===es){delete a1a2[ad];delete a1a2[es];}
+  else{[ad,es].forEach(x=>{const eski=a1a2[x];if(eski)delete a1a2[eski];});a1a2[ad]=es;a1a2[es]=ad;}
+  await sSet('d:a1a2',a1a2);renderEx();
+}
+async function sessVaryasyon(i,v){
+  sess.v=sess.v||{};
+  if(!v||sess.v[i]===v)delete sess.v[i];else sess.v[i]=v;
+  await saveSess();renderEx();
+}
+/* Hareketi atla: tik atılmaz, seri hesabı bunu eksik sayar (doğru olan). */
+async function sessHareketAtla(){
+  const ex=gununEx(),i=sess.i||0;
+  sess.atla=sess.atla||{};sess.atla[i]=true;
+  const sonraki=ex.findIndex((e,j)=>j>i&&setHedef(e[1])&&!exDone[j]&&!sess.atla[j]);
+  const bas=ex.findIndex((e,j)=>setHedef(e[1])&&!exDone[j]&&!sess.atla[j]);
+  const h=sonraki>-1?sonraki:bas;
+  sess.rest=null;restBip=false;
+  if(h>-1)sess.i=h;
+  await saveSess();renderEx();
+  toastGoster(ex[i][0]+' atlandı',{ad:'Geri al',f:async()=>{delete sess.atla[i];sess.i=i;await saveSess();renderEx();}});
+}
+
 async function sessBaslat(){
   sess.on=true;restBip=false;
   if(!sess.bas)sess.bas=new Date().toTimeString().slice(0,5);
@@ -2584,22 +2725,30 @@ async function sessCik(){sess.on=false;await saveSess();renderEx();}
 
 async function sessSetKaydet(kg,tekrar){
   const ex=gununEx(),i=sess.i,ad=ex[i][0];
-  const tk0=todayKey();
-  const onceki={wtVar:!!(wtlog[tk0]&&Object.prototype.hasOwnProperty.call(wtlog[tk0],ad)),wt:wtlog[tk0]&&wtlog[tk0][ad],
+  const tk0=todayKey(),v=(sess.v&&sess.v[i])||'';
+  const onceki={varJson:JSON.stringify(varGecmis[ad]||null),wtVar:!!(wtlog[tk0]&&Object.prototype.hasOwnProperty.call(wtlog[tk0],ad)),wt:wtlog[tk0]&&wtlog[tk0][ad],
     ex:!!exDone[i],progJson:prog[ad]===undefined?undefined:JSON.stringify(prog[ad]),vol:vol[tk0],rest:sess.rest||null};
   if(!sess.s[i])sess.s[i]=[];
-  sess.s[i].push({kg:kg,rep:tekrar,t:new Date().toTimeString().slice(0,5)});
-  /* Ağırlık Takibi kartı tek değer okuyor: günün en ağır setini yaz. */
-  const enAgir=Math.max.apply(null,sess.s[i].map(x=>num(x.kg)));
+  const kayit={kg:kg,rep:tekrar,t:new Date().toTimeString().slice(0,5)};if(v)kayit.v=v;
+  sess.s[i].push(kayit);
+  /* Ağırlık Takibi kartı tek değer okuyor: günün en ağır setini yaz.
+     Varyasyon setleri programın kilosuna karışmaz: d:varGecmis'e gider. */
   const tk=todayKey();
-  if(enAgir>0){if(!wtlog[tk])wtlog[tk]={};wtlog[tk][ad]=String(enAgir);await sSet('d:wtlog',wtlog);}
+  const ayni=sess.s[i].filter(x=>(x.v||'')===v);
+  const enAgir=Math.max.apply(null,ayni.map(x=>num(x.kg)));
+  if(enAgir>0&&!v){if(!wtlog[tk])wtlog[tk]={};wtlog[tk][ad]=String(enAgir);await sSet('d:wtlog',wtlog);}
+  if(enAgir>0&&v){varGecmis[ad]=varGecmis[ad]||{};varGecmis[ad][v]=varGecmis[ad][v]||{};varGecmis[ad][v][tk]=String(enAgir);await sSet('d:varGecmis',varGecmis);}
   /* Hedef set sayısı dolduysa hareketi tamamlanmış say — seri hesabı buna bakar. */
   const h=setHedef(ex[i][1]);
   if(h&&sess.s[i].length>=h.set&&!exDone[i]){exDone[i]=true;await sSet('d:ex:'+tk,exDone);renderHabits();}
   /* Hedef setler dolduysa çift ilerleme kuralını uygula; tonaj yemek hedefini besliyor. */
-  await progIsle(ad,ex[i][1],sess.s[i]);
+  if(!v)await progIsle(ad,ex[i][1],sess.s[i].filter(x=>!x.v));
   await volKaydet();
   sess.rest=Date.now()+(sess.restSn||45)*1000;restBip=false;
+  /* A1/A2: A1'in setinden sonra dinlenmeden A2'ye; A2'den sonra dinlenip A1'e. */
+  const es=a1a2Es(ex,i);
+  if(es){const hj=setHedef(ex[es.j][1]),nj=(sess.s[es.j]||[]).length;
+    if(hj&&nj<hj.set&&!(sess.atla&&sess.atla[es.j])){if(es.rol==='A1')sess.rest=null;sess.i=es.j;}}
   ssGeri={i:i,ad:ad,until:Date.now()+SS_GERI_MS,onceki:onceki,
     metin:'Set kaydedildi · '+(kg||'—')+' kg × '+(tekrar||'—')};
   setTimeout(sessGeriAlKapat,SS_GERI_MS+50);
@@ -2776,10 +2925,15 @@ function renderEx(){
   el.innerHTML=antSecHTML()+ex.map((e,i)=>{
     const done=!!exDone[i],adet=(sess.s&&sess.s[i]||[]).length;
     const r=repAralik(e[1])?progKg(e[0]):0,art=progBugun(e[0]);
-    return '<div class="ex'+(done?' done':'')+'"><div class="check '+(done?'on':'')+'" data-x="'+i+'"></div>'+
-      '<div class="ex-body"><span class="ex-n">'+esc(e[0])+'</span><span class="ex-s">'+esc(e[1])+
-      (r?' · '+r+' kg':'')+(art?' <b class="ex-up">↑</b>':'')+
-      (adet?' · '+adet+' set kayıtlı':'')+'</span></div></div>';
+    const v=sess.v&&sess.v[i],atl=sess.atla&&sess.atla[i],es=a1a2Es(ex,i);
+    const sonraki=ex[i+1],esS=sonraki?a1a2Es(ex,i+1):null;
+    const eslenebilir=(es&&es.rol==='A1')||(!es&&!esS&&setHedef(e[1])&&sonraki&&setHedef(sonraki[1]));
+    const bag=eslenebilir?'<button class="a12-btn'+(es&&es.rol==='A1'?' on':'')+'" data-a12="'+i+'" aria-pressed="'+!!(es&&es.rol==='A1')+'">'+
+      (es&&es.rol==='A1'?'A1/A2 eşli · kaldır':'A1/A2 olarak eşle')+'</button>':'';
+    return '<div class="ex'+(done?' done':'')+(atl&&!done?' atl':'')+'"><div class="check '+(done?'on':'')+'" data-x="'+i+'"></div>'+
+      '<div class="ex-body"><span class="ex-n">'+(es?'<b class="ss-rol">'+es.rol+'</b> ':'')+esc(v||e[0])+'</span><span class="ex-s">'+esc(e[1])+
+      (v?' · alternatif':(r?' · '+r+' kg':''))+(art&&!v?' <b class="ex-up">↑</b>':'')+
+      (adet?' · '+adet+' set kayıtlı':'')+(atl&&!done?' · atlandı':'')+'</span></div></div>'+bag;
   }).join('');
   /* Ağırlıklı gün değilse (kürek/koşu/dinlenme) mod açılmaz: kaydedilecek set yok. */
   if(ex.some(e=>setHedef(e[1]))){
@@ -2792,6 +2946,7 @@ function renderEx(){
   el.querySelectorAll('[data-his]').forEach(b=>b.onclick=()=>sessHis(b.dataset.his));
   el.querySelectorAll('[data-bolge]').forEach(b=>b.onclick=()=>sessBolge(b.dataset.bolge));
   el.querySelectorAll('[data-antsec]').forEach(b=>b.onclick=()=>antSecDegistir(todayKey(),b.dataset.antsec));
+  el.querySelectorAll('[data-a12]').forEach(b=>b.onclick=()=>{const j=+b.dataset.a12;a1a2Degistir(ex[j][0],ex[j+1][0]);});
   el.querySelectorAll('[data-x]').forEach(c=>c.onclick=()=>{const i=+c.dataset.x;exDone[i]=!exDone[i];sSet('d:ex:'+todayKey(),exDone);renderEx();renderHabits();});
   exYapamadimGuncelle();
   bugunTazele();
@@ -2864,6 +3019,8 @@ async function sessGeriAl(){
   if(o.wtVar){if(!wtlog[tk])wtlog[tk]={};wtlog[tk][g.ad]=o.wt;}
   else if(wtlog[tk]){delete wtlog[tk][g.ad];if(!Object.keys(wtlog[tk]).length)delete wtlog[tk];}
   await sSet('d:wtlog',wtlog);
+  if(o.varJson!==undefined&&JSON.stringify(varGecmis[g.ad]||null)!==o.varJson){
+    const vv=JSON.parse(o.varJson);if(vv)varGecmis[g.ad]=vv;else delete varGecmis[g.ad];await sSet('d:varGecmis',varGecmis);}
   if(!o.ex&&exDone[g.i]){exDone[g.i]=false;await sSet('d:ex:'+tk,exDone);}
   if(JSON.stringify(prog[g.ad])!==o.progJson){
     if(o.progJson===undefined)delete prog[g.ad];else prog[g.ad]=JSON.parse(o.progJson);
@@ -2909,22 +3066,26 @@ function renderSess(el,ex){
   const ad=e[0],h=setHedef(e[1]);
   const setler=(sess.s&&sess.s[i])||[];
   const sonSet=setler[setler.length-1];
-  const gecen=prevWeight(ad);
-  const rec=progKg(ad),ar=repAralik(e[1]),artis=progBugun(ad);
+  const v=(sess.v&&sess.v[i])||'',es=a1a2Es(ex,i);
+  const gecen=v?varOnceki(ad,v):prevWeight(ad);
+  const rec=v?0:progKg(ad),ar=repAralik(e[1]),artis=v?null:progBugun(ad);
   /* kg önerisi: bugün girilen son set > çift ilerleme reçetesi > geçmiş kayıt > boş.
      Uydurma yok; reçete de geçmiş setlerden türüyor. Öneri kutuya YAZILIR ama
      "Seti tamamla"ya basılmadan hiçbir yere kaydedilmez. */
-  const kgOner=sonSet?sonSet.kg:(rec?String(rec):(gecen?gecen.kg:''));
+  const sonAyni=[...setler].reverse().find(x=>(x.v||'')===v);
+  const kgOner=sonAyni?sonAyni.kg:(rec?String(rec):(gecen?gecen.kg:''));
   const repOner=sonSet?sonSet.rep:(ar?String(ar.lo):(h?String(h.tekrar).split('-')[0]:''));
 
   html+='<section class="ss-kart aktif" aria-labelledby="ssAd"><div class="ss-hareket"><div style="min-width:0">'+
-    '<div class="ss-k">Hareket '+(i+1)+' / '+ex.length+'</div>'+
-    '<h3 class="ss-ad" id="ssAd">'+esc(ad)+'</h3><div class="ss-hedef">hedef '+esc(e[1])+'</div></div>'+
+    '<div class="ss-k">Hareket '+(i+1)+' / '+ex.length+(es?' · <b class="ss-rol">'+es.rol+'</b> '+esc(ex[es.j][0]):'')+'</div>'+
+    '<h3 class="ss-ad" id="ssAd">'+esc(v||ad)+'</h3>'+(v?'<div class="ss-gecmis">program: '+esc(ad)+'</div>':'')+
+    '<div class="ss-hedef">hedef '+esc(e[1])+'</div></div>'+
     (h?'<div class="ss-setno">'+(setler.length<h.set?'SET '+(setler.length+1)+' / '+h.set:h.set+' / '+h.set+' ✓')+'</div>':'')+
     '</div>';
-  html+='<div class="ss-gecmis">'+(gecen
-      ? 'önceki seans: '+esc(gecen.kg)+' kg ('+gecen.date.slice(8,10)+'.'+gecen.date.slice(5,7)+')'
-      : 'bu hareket için ilk kayıt')+'</div>';
+  const vars=h?varyasyonlar(ad):[];
+  if(vars.length)html+='<div class="ss-var" role="group" aria-label="Alternatif hareket"><button class="vchip'+(!v?' on':'')+'" data-var="" aria-pressed="'+(!v)+'">Programdaki</button>'+
+    vars.map(x=>'<button class="vchip'+(v===x?' on':'')+'" data-var="'+esc(x)+'" aria-pressed="'+(v===x)+'">'+esc(x)+'</button>').join('')+'</div>';
+  html+='<div class="ss-gecmis">'+sonKayitHTML(ad,v)+'</div>';
   if(ar&&rec&&!artis)html+='<div class="ss-recete">bugün <b>'+rec+' kg</b> · '+ar.set+' seti de '+
     ar.hi+' tekrar tamamlarsan '+(rec+kgAdim(ad))+' kg\'a çıkar</div>';
   if(artis)html+='<div class="ss-artis">↑ '+artis.eski+' → <b>'+artis.kg+' kg</b> · üst ucu tutturdun, sonraki seans bu kilodan</div>';
@@ -2941,13 +3102,13 @@ function renderSess(el,ex){
     html+='<div class="ss-sayilar">'+
       '<div><label for="ssKg">Ağırlık (kg)</label><input class="ss-num" id="ssKg" type="text" inputmode="decimal" autocomplete="off" value="'+esc(kgOner)+'">'+pm('kg','Ağırlığı')+'</div>'+
       '<div><label for="ssRep">Tekrar</label><input class="ss-num" id="ssRep" type="text" inputmode="numeric" autocomplete="off" value="'+esc(repOner)+'">'+pm('rep','Tekrarı')+'</div></div>'+
-      '<button class="ss-tamamla" id="ssKaydet">'+ikon('tik')+'Seti tamamla</button>';
+      '<button class="ss-tamamla" id="ssKaydet">'+ikon('tik')+'Seti kaydet</button>';
     if(ssGeri&&ssGeri.i===i&&Date.now()<ssGeri.until)
       html+='<div class="ss-geri-al" id="ssGeriAlKutu" role="status" style="margin-top:10px"><span>'+esc(ssGeri.metin)+'</span>'+
         '<button id="ssGeriAl">Geri al</button></div>';
     html+='<div class="ss-setler" aria-label="Bu hareketin setleri">'+Array.from({length:Math.max(h.set,setler.length)},(_,k)=>{
       const st=setler[k];
-      return st?'<span class="ss-set"><b>'+esc(st.kg)+'</b> kg × <b>'+esc(st.rep)+'</b>'+
+      return st?'<span class="ss-set"'+(st.v?' title="'+esc(st.v)+'"':'')+'><b>'+esc(st.kg)+'</b> kg × <b>'+esc(st.rep)+'</b>'+(st.v?'<i>· alt.</i>':'')+
                  (st.z?'<i>· '+EFOR_AD[st.z]+'</i>':'')+'</span>'
                :'<span class="ss-set bos">'+(k+1)+'. set</span>';
     }).join('')+'</div>';
@@ -2960,6 +3121,9 @@ function renderSess(el,ex){
   }else{
     html+='<div class="ss-gecmis" style="margin-top:10px">Bu hareket set/kg ile kaydedilmiyor.</div>';
   }
+  const nb=hBilgi(v||ad)||hBilgi(ad);
+  if(nb)html+='<details class="ss-nasil"><summary>Nasıl yapılır?</summary><ol>'+nb[2].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+
+    '<p>Ağrı (yanma/yorgunluk değil) hissedersen seti bırak.</p></details>';
   html+='</section>';
 
   /* dinlenme */
@@ -2984,6 +3148,7 @@ function renderSess(el,ex){
       '<b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></span>'+ikon('ileri')+'</button>';
   }
   html+='<div class="ss-alt-bar">'+(i>0?'<button class="btn-sade" id="ssOnceki">'+ikon('geri')+'Önceki</button>':'')+
+    (h?'<button class="btn-sade" id="ssHAtla">'+ikon('atla')+'Hareketi atla</button>':'')+
     '<button class="btn-sade" id="ssBitir">Antrenmanı bitir</button></div>';
   kok.innerHTML=html;
 
@@ -3003,7 +3168,8 @@ function renderSess(el,ex){
   const g=(id,fn)=>{const x=document.getElementById(id);if(x)x.onclick=fn;};
   g('ssArti',()=>sessRestUzat(30)); g('ssAtla',sessRestAtla);
   g('ssOnceki',()=>sessGit(-1)); g('ssSonraki',()=>sessGit(1));
-  g('ssCik',sessCik); g('ssGeriAl',sessGeriAl);
+  g('ssCik',sessCik); g('ssGeriAl',sessGeriAl); g('ssHAtla',sessHareketAtla);
+  kok.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>sessVaryasyon(i,b.dataset.var));
   g('ssBitir',()=>{
     const eksik=ex.some((x,j)=>setHedef(x[1])&&!exDone[j]);
     if(eksik&&!confirm('Bazı hareketlerin setleri tamamlanmadı. Antrenmanı yine de bitir? Kayıtlı setler silinmez.'))return;
