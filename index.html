@@ -1213,6 +1213,48 @@
     .statrow .stat{flex:1 1 0;padding:9px 2px 7px;}   /* 3 sayaç tek satır; 130px tabanı 2+1 kırıyordu */
   }
   .hat-oniz{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface-0);border:1px solid var(--line);font-size:13px;line-height:1.5;}
+  /* ===== Hatırlatmalar + Kariyer — mockup düzeni (1 Ara, Aşama 5-6 oturumu) =====
+     Ayrı blok: aktif set/yemek/su ekranlarının CSS'inden bağımsız. Ölçüler
+     as-kart diliyle aynı (16px köşe, ikon + başlık + alt yazı). */
+  .ht-durum{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);margin:2px 0 12px;}
+  .ht-durum .ic{width:18px;height:18px;flex:none;} .ht-durum span{flex:1;} .ht-durum.ok{color:var(--accent);}
+  .ht-r{background:var(--surface-0);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;}
+  .ht-ust{display:flex;align-items:center;gap:10px;min-height:44px;}
+  .ht-ik{width:24px!important;height:24px!important;flex:none;color:var(--text-primary);stroke-width:1.6;}
+  .ht-m{flex:1;min-width:0;} .ht-m b{display:block;font-size:15px;font-weight:600;line-height:1.25;} .ht-m span{display:block;font-size:12.5px;color:var(--text-secondary);line-height:1.35;margin-top:2px;}
+  .ht-hap{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary);font:500 12px var(--mono);white-space:nowrap;cursor:pointer;}
+  .ht-hap.sabit{cursor:default;} .ht-hap.kapali{color:var(--text-secondary);opacity:.7;}
+  .ht-hap.sec{position:relative;} .ht-hap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+  .ht-sw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;padding:0;transition:background .2s;}
+  .ht-sw i{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--text-secondary);transition:transform .2s,background .2s;}
+  .ht-sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent);}
+  .ht-sw[aria-checked="true"] i{transform:translateX(18px);background:var(--on-accent,#fff);}
+  .ht-alt{margin:6px 0 0 34px;font-size:12.5px;color:var(--text-secondary);line-height:1.4;}
+  .ht-duz{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+  .ht-duz label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-secondary);}
+  .ht-duz input{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary);padding:0 10px;font:15px var(--sans);}
+  .ht-duz .btn-ana{grid-column:1/-1;min-height:44px;}
+  .ik-kota{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+  .ik-kota button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;padding:8px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface-0);color:var(--text-primary);cursor:pointer;font:500 12px var(--sans);text-align:center;}
+  .ik-kota button[aria-selected="true"]{border:2px solid var(--accent);padding:7px 3px;}
+  .ik-bay{font-size:22px;line-height:1.1;} .ik-ul{font-size:11.5px;line-height:1.2;color:var(--text-secondary);} .ik-kota b{font-size:18px;font-weight:700;}
+  .ik-kota i{font-style:normal;font-size:10px;color:var(--text-secondary);}
+  .ik-kart{background:var(--surface-0);border:1px solid var(--line);border-radius:16px;padding:12px 14px 6px;margin-bottom:10px;}
+  .ik-kart.applied .ik-m b{color:var(--text-secondary);}
+  .ik-ust{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;border:0;background:none;color:var(--text-primary);text-align:left;cursor:pointer;}
+  .ik-ik{width:30px!important;height:30px!important;flex:none;stroke-width:1.5;}
+  .ik-m{flex:1;min-width:0;} .ik-m b{display:block;font-size:16px;font-weight:600;line-height:1.25;}
+  .ik-m span{display:block;font-size:12.5px;color:var(--text-secondary);margin-top:2px;line-height:1.35;} .ik-m em{display:block;font-style:normal;font-size:12px;color:var(--accent);margin-top:2px;}
+  .ik-ust .ok{width:18px;height:18px;flex:none;color:var(--text-secondary);transition:transform .2s;} .ik-ust[aria-expanded="true"] .ok{transform:rotate(90deg);}
+  .ik-kart .is-detay{padding:4px 0 2px;}
+  .ik-dug{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+  .ik-dug .ic{width:18px;height:18px;flex:none;}
+  .ik-ana,.ik-ikinci{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 8px;border-radius:12px;font:600 14px var(--sans);white-space:nowrap;text-decoration:none;cursor:pointer;}
+  .ik-ana{background:var(--accent);color:var(--on-accent);border:0;}
+  .ik-ikinci{background:transparent;color:var(--text-primary);border:1px solid var(--line);}
+  .ik-link{display:flex;gap:16px;justify-content:center;}
+  .ik-link button{min-height:40px;background:none;border:0;color:var(--text-secondary);font:500 12.5px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  @media (prefers-reduced-motion:reduce){.ht-sw,.ht-sw i,.ik-ust .ok{transition:none;}}
 
   .og-ey{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
   .og-d{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);flex:1;min-width:70px;}
@@ -2153,36 +2195,80 @@ async function loadYok(){yok=await sGet('d:yok:'+todayKey())||{};pushCfg=await s
    özet saatleri push.yml cron'ları, antrenman öncesi 15 dk dış zamanlayıcının
    12:00 tetiği (DEVAM.md). */
 let hatAyar={},gunOzetSon='';
+/* Mockup düzeni (1 Ara): her ayar bir satır — ikon, başlık, alt yazı, saat hapı,
+   anahtar. Değişiklik anında kaydedilir (Kaydet düğmesi yok). Kapatılan ayarın
+   son değeri hatAyar.son'da durur; açınca geri gelir (Python/JS normalizasyonu
+   bu alanı yok sayar). */
+const HAT_IK={
+  zil:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  onay:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  ay:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+  laptop:'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>',
+  disari:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+};
+/* IK (ortak ikonlar) daha aşağıda tanımlı; ona dokunmadan kendi ikonlarımız. */
+const ikon2=(ad,c)=>HAT_IK[ad]?'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+HAT_IK[ad]+'</svg>':ikon(ad,c);
+let hatSessizAcik=false;
+function hatSporSaati(){
+  const plan=schedBugun(),i=plan.findIndex(is=>YOK[is]==='spor');
+  return i>-1?SLOTS[i][0]:'';
+}
+async function hatKaydet(yeni,mesaj){
+  const son=Object.assign({},(hatAyar&&hatAyar.son)||{});
+  const n=hatAyarNormal(yeni);
+  if(n.aksam)son.aksam=n.aksam;if(n.sessizBas){son.sessizBas=n.sessizBas;son.sessizSon=n.sessizSon;}if(n.ust)son.ust=n.ust;
+  hatAyar=Object.assign(n,{son:son});
+  await sSet('d:hatAyar',hatAyar);gunOzetYaz();renderHat();
+  if(mesaj)toastGoster(mesaj);
+  pushPlanTazele();
+}
 function renderHat(){
   const el=document.getElementById('hatBox');if(!el)return;
-  const a=hatAyarNormal(hatAyar),kurulu=!!(pushCfg&&pushCfg.kuruldu);
-  const sec=(id,l,v)=>'<select id="'+id+'">'+l.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
+  const a=hatAyarNormal(hatAyar),son=(hatAyar&&hatAyar.son)||{},kurulu=!!(pushCfg&&pushCfg.kuruldu);
+  const anahtar=(id,on,ad)=>'<button class="ht-sw" role="switch" id="'+id+'" aria-checked="'+on+'" aria-label="'+esc(ad)+'"><i></i></button>';
+  const satir=(ik,bas,alt,hap,sw,ek)=>'<div class="ht-r"><div class="ht-ust">'+ikon2(ik,'ht-ik')+'<div class="ht-m"><b>'+bas+'</b><span>'+alt+'</span></div>'+hap+sw+'</div>'+(ek||'')+'</div>';
+  const secHap=(id,liste,deger,kapali)=>'<span class="ht-hap sec'+(kapali?' kapali':'')+'">'+esc((liste.find(o=>String(o[0])===String(deger))||[,deger])[1])+'<select id="'+id+'" aria-label="Seç">'+
+    liste.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(deger)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></span>';
+  /* antrenman */
+  const spor=hatSporSaati(),onceOn=a.antOnceDk>0;
+  const gidis=spor?(onceOn?(()=>{const m=hhmm(spor)-a.antOnceDk;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');})():spor):'';
+  const r1=satir('dambil','Antrenman öncesi',onceOn?a.antOnceDk+' dk önce':'Tam saatinde',
+    '<span class="ht-hap sabit'+(spor?'':' kapali')+'">'+(spor?gidis:'bugün yok')+'</span>',anahtar('htOnce',onceOn,'Antrenmandan 15 dk önce hatırlat'));
+  /* akşam */
+  const aksamGor=a.aksam||son.aksam||'21:00';
   let oz=null;try{oz=JSON.parse(localStorage.getItem('d:gunOzet')||'null');}catch(e){}
   const eks=a.aksam?eksikKayitlar(oz,todayKey(),hhmm(a.aksam)):[];
+  const r2=satir('onay','Akşam kontrolü','Gün sonu özeti',
+    secHap('htAksam',HAT_OZET_SAAT.map(x=>[x,x]),aksamGor,!a.aksam),anahtar('htAksamSw',!!a.aksam,'Akşam kontrolü'),
+    a.aksam?'<div class="ht-alt">Yalnızca eksik kayıt varsa gider. Şu an gitseydi: '+(eks.length?esc(eks.join(' · ')):'eksik yok, gönderilmez')+'</div>':'');
+  /* sessiz */
+  const sb=a.sessizBas||son.sessizBas||'23:00',ss=a.sessizSon||son.sessizSon||'07:30';
+  const r3=satir('ay','Sessiz saat','Bildirim gelmez',
+    '<button class="ht-hap'+(a.sessizBas?'':' kapali')+'" id="htSessizHap" aria-expanded="'+hatSessizAcik+'">'+sb+'–'+ss+'</button>',
+    anahtar('htSessizSw',!!a.sessizBas,'Sessiz saatler'),
+    hatSessizAcik?'<div class="ht-duz"><label>Başlangıç<input type="time" id="htSb" value="'+sb+'"></label><label>Bitiş<input type="time" id="htSs" value="'+ss+'"></label><button class="btn-ana" id="htSessizKaydet">Uygula</button></div>':'');
+  /* üst sınır */
+  const ustGor=a.ust||son.ust||6;
+  const r4=satir('zil','Günlük üst sınır','Günde en fazla',
+    secHap('htUst',[3,4,5,6,8,10,12].map(n=>[n,String(n)]),ustGor,!a.ust),anahtar('htUstSw',!!a.ust,'Günlük üst sınır'));
   el.innerHTML=
-    '<p class="hat-durum">'+(kurulu?'Telefon bildirimi <b>kurulu</b>. Ayarlar bir sonraki bildirimde geçerli.':
-      'Telefon bildirimi <b>kurulu değil</b>. Ayarlar kaydedilir ama bildirim gitmez.')+
-      (kurulu?'':' <button class="ibtn" id="hatKur">Kurulum: Yoklama kartı</button>')+'</p>'+
-    '<div class="ek-satir"><label for="hatOnce">Antrenman hatırlatması</label>'+sec('hatOnce',HAT_ONCE_DK.map(d=>[d,d?d+' dk önce':'Tam saatinde']),a.antOnceDk)+'</div>'+
-    '<p class="ek-not">Dış zamanlayıcı 08:00, 08:15, 12:00 ve 12:15\'te tetikliyor; önce-saatinde tetik yoksa (Çarşamba 08:00 kürek) bildirim yine tam saatinde gider.</p>'+
-    '<div class="ek-satir"><label for="hatAksam">Akşam eksik kayıt özeti</label>'+sec('hatAksam',[['','Kapalı']].concat(HAT_OZET_SAAT.map(x=>[x,x])),a.aksam)+'</div>'+
-    '<div class="hat-iki"><div class="ek-satir"><label for="hatSb">Sessiz saat başı</label><input id="hatSb" type="time" value="'+esc(a.sessizBas)+'"></div>'+
-      '<div class="ek-satir"><label for="hatSs">Sessiz saat sonu</label><input id="hatSs" type="time" value="'+esc(a.sessizSon)+'"></div></div>'+
-    '<div class="ek-satir"><label for="hatUst">Günlük en fazla bildirim · 0 = sınır yok</label><input id="hatUst" inputmode="numeric" value="'+(a.ust||'')+'" placeholder="0"></div>'+
-    '<button class="btn-ana" id="hatKaydet" style="width:100%;margin-top:12px">Hatırlatmaları kaydet</button>'+
-    (a.aksam?'<div class="hat-oniz"><b>'+esc(a.aksam)+' özeti şu an gitseydi:</b> '+(eks.length?esc(eks.join(' · ')):'eksik kayıt yok, bildirim gitmez')+'</div>':'')+
-    '<p class="ek-not">Sessiz saatte ve sınır dolunca hiçbir yoklama ya da özet gönderilmez. Yendi ya da Atladım işaretli öğün özete girmez. Borsa bildirimi bu ayarlardan bağımsız.</p>';
-  const k=document.getElementById('hatKur');if(k)k.onclick=()=>kartaGit(document.querySelector('[data-k="yoklama"]'));
-  document.getElementById('hatKaydet').onclick=async()=>{
-    const sb=document.getElementById('hatSb').value,ss=document.getElementById('hatSs').value;
-    if(!!sb!==!!ss){toastGoster('Sessiz saat için başlangıç ve bitişin ikisi de gerekli.');return;}
-    hatAyar=hatAyarNormal({antOnceDk:document.getElementById('hatOnce').value,aksam:document.getElementById('hatAksam').value,
-      sessizBas:sb,sessizSon:ss,ust:document.getElementById('hatUst').value});
-    await sSet('d:hatAyar',hatAyar);gunOzetYaz();renderHat();toastGoster('Hatırlatma ayarı kaydedildi.');
-    pushPlanTazele();
-  };
-  const m=document.getElementById('hatMeta');
-  if(m)m.textContent=(kurulu?'kurulu':'kurulu değil')+(a.aksam?' · özet '+a.aksam:'');
+    '<div class="ht-durum'+(kurulu?' ok':'')+'">'+ikon2('zil')+'<span>Telefon bildirimi '+(kurulu?'kurulu':'kurulu değil — ayarlar kaydedilir, bildirim gitmez')+'</span>'+
+      (kurulu?'':'<button class="ibtn" id="hatKur">Kur</button>')+'</div>'+r1+r2+r3+r4+
+    '<p class="ek-not">Antrenman hatırlatması yalnızca dış zamanlayıcının tetiklediği dakikalarda erken gider (08:00, 08:15, 12:00, 12:15); o saatte tetik yoksa antrenman saatinde gider. Borsa bildirimi bu ayarlardan bağımsız.</p>';
+  const $=id=>document.getElementById(id);
+  const k=$('hatKur');if(k)k.onclick=()=>kartaGit(document.querySelector('[data-k="yoklama"]'));
+  $('htOnce').onclick=()=>hatKaydet(Object.assign({},a,{antOnceDk:onceOn?0:HAT_ONCE_DK[1]}),onceOn?'Antrenman saatinde sorulacak.':'Antrenmandan '+HAT_ONCE_DK[1]+' dk önce.');
+  $('htAksamSw').onclick=()=>hatKaydet(Object.assign({},a,{aksam:a.aksam?'':aksamGor}),a.aksam?'Akşam kontrolü kapandı.':'Akşam kontrolü '+aksamGor+'.');
+  $('htAksam').onchange=e=>hatKaydet(Object.assign({},a,{aksam:e.target.value}),'Akşam kontrolü '+e.target.value+'.');
+  $('htSessizSw').onclick=()=>{if(a.sessizBas){hatSessizAcik=false;hatKaydet(Object.assign({},a,{sessizBas:'',sessizSon:''}),'Sessiz saat kapandı.');}
+    else hatKaydet(Object.assign({},a,{sessizBas:sb,sessizSon:ss}),'Sessiz saat '+sb+' – '+ss+'.');};
+  $('htSessizHap').onclick=()=>{hatSessizAcik=!hatSessizAcik;renderHat();};
+  const sk=$('htSessizKaydet');if(sk)sk.onclick=()=>{const b=$('htSb').value,s=$('htSs').value;
+    if(!b||!s||b===s){toastGoster('Başlangıç ve bitiş farklı iki saat olmalı.');return;}
+    hatSessizAcik=false;hatKaydet(Object.assign({},a,{sessizBas:b,sessizSon:s}),'Sessiz saat '+b+' – '+s+'.');};
+  $('htUstSw').onclick=()=>hatKaydet(Object.assign({},a,{ust:a.ust?0:ustGor}),a.ust?'Üst sınır kalktı.':'Günde en fazla '+ustGor+' bildirim.');
+  $('htUst').onchange=e=>hatKaydet(Object.assign({},a,{ust:+e.target.value}),'Günde en fazla '+e.target.value+' bildirim.');
+  const m=$('hatMeta');if(m)m.textContent=kurulu?'kurulu':'kurulu değil';
 }
 /* Günün kayıt durumu → d:gunOzet (senkronla gist'e gider, push_feed okur).
    Yalnızca değiştiğinde yazılır; init bitmeden yazılmaz (yarım veri). */
@@ -7536,28 +7622,26 @@ function isSecimi(){
   return out;
 }
 function isSatiri(j){
+  /* Mockup düzeni (1 Ara): ilan kartı — ikon, başlık, şirket · yer, ›; altında
+     İlanı aç + Cover Letter PDF. Başvurdum / gizle küçük bağlantı satırında;
+     › ayrıntıyı (beceriler, özet) açar. Veri ve eylemler aynı. */
   const id=isId(j),d=isDurumu(j),acik=!!isAcik[id];
-  const etiket=j.bucket==='tr'?(j.label||'Türkiye'):(j.country||j.location||'');
   const yer=[j.company,j.location,IS_YER[j.workplace_type]||''].filter(Boolean).map(esc).join(' · ');
   const bec=(j.matched_skills&&j.matched_skills.length?j.matched_skills:(j.skills||[]).map(skillLabel)).slice(0,5);
   const yas=j.days==null?'':(j.days===0?'bugün':j.days+' gün önce');
-  return '<div class="is-r'+(d==='bugun'?' applied':'')+'">'+
-    '<button class="is-ozet" data-is-ac="'+esc(id)+'" aria-expanded="'+acik+'">'+
-      '<span class="is-etk'+(j.bucket==='tr'?' tr':'')+'">'+esc(etiket)+'</span>'+
-      '<span class="is-ana"><span class="is-t">'+esc(j.title)+'</span><span class="is-alt">'+yer+'</span></span>'+
-      (d==='bugun'?'<span class="job-done">✓ başvuruldu</span>':'')+
-      '<span class="ok" aria-hidden="true">▾</span></button>'+
+  return '<div class="ik-kart'+(d==='bugun'?' applied':'')+'">'+
+    '<button class="ik-ust" data-is-ac="'+esc(id)+'" aria-expanded="'+acik+'">'+ikon2('laptop','ik-ik')+
+      '<span class="ik-m"><b>'+esc(j.title)+'</b><span>'+yer+'</span>'+
+      (d==='bugun'?'<em>✓ bugün başvuruldu</em>':'')+'</span>'+ikon('ileri','ok')+'</button>'+
     '<div class="is-detay"'+(acik?'':' hidden')+'>'+
       '<div class="job-badges">'+bec.map(x=>'<span class="jb">'+esc(x)+'</span>').join('')+
         '<span class="jb loc">'+esc(j.source||'')+'</span>'+(yas?'<span class="jb">'+yas+'</span>':'')+
         (j.focus?'<span class="jb">'+esc(FOCUS_TR[j.focus]||j.focus)+'</span>':'')+'</div>'+
-      (j.summary?'<div class="job-sum">'+esc(j.summary)+'…</div>':'')+
-      '<div class="job-act">'+
-        '<a class="ibtn" href="'+esc(j.url||j.source_url||'#')+'" target="_blank" rel="noopener">İlana git ↗</a>'+
-        '<button class="ibtn" data-jcl="'+esc(id)+'">Cover Letter → PDF</button>'+
-        '<button class="ibtn" data-jap="'+esc(id)+'">'+(d==='bugun'?'Geri al':'Başvurdum ✓')+'</button>'+
-        '<button class="ibtn" data-jgz="'+esc(id)+'">Uygun değil · gizle</button>'+
-      '</div></div></div>';
+      (j.summary?'<div class="job-sum">'+esc(j.summary)+'…</div>':'')+'</div>'+
+    '<div class="ik-dug"><a class="ik-ana" href="'+esc(j.url||j.source_url||'#')+'" target="_blank" rel="noopener">'+ikon2('disari')+'İlanı aç</a>'+
+      '<button class="ik-ikinci" data-jcl="'+esc(id)+'">'+ikon('belge')+'Cover Letter PDF</button></div>'+
+    '<div class="ik-link"><button data-jap="'+esc(id)+'">'+(d==='bugun'?'Başvuruyu geri al':'Başvurdum ✓')+'</button>'+
+      '<button data-jgz="'+esc(id)+'">Uygun değil · gizle</button></div></div>';
 }
 async function isGizle(j){
   const id=isId(j);
@@ -7585,19 +7669,16 @@ function renderJobs(){
       jobs.filter(j=>{const d=isDurumu(j);return d===''||d==='bugun';}).map(isSatiri).join('');
   }else{
     const S=isSecimi();
-    const trN=S.tr.goster.length,ydN=S.de.goster.length+S.nl.goster.length+S.uk.goster.length;
-    const ydK=S.de.kota+S.nl.kota+S.uk.kota;
-    if(isSekme!=='tr'&&isSekme!=='yd')isSekme='tr';
-    html='<div class="seg-ctl" role="tablist" aria-label="İlan bölgesi">'+
-      '<button role="tab" data-is-sek="tr" aria-selected="'+(isSekme==='tr')+'">Türkiye · '+trN+'<span class="seg-k">/'+S.tr.kota+'</span></button>'+
-      '<button role="tab" data-is-sek="yd" aria-selected="'+(isSekme==='yd')+'">Yurtdışı · '+ydN+'<span class="seg-k">/'+ydK+'</span></button></div>';
+    /* 1 Ara: Türkiye / Yurtdışı ikilisi yerine dört ülke kotası (mockup).
+       Eski 'yd' seçimi Almanya'ya düşer. Seçim algoritması (isSecimi) aynı. */
+    if(isSekme==='yd')isSekme='de';
+    if(['tr','de','nl','uk'].indexOf(isSekme)<0)isSekme='tr';
+    const BAYRAK={tr:'🇹🇷',de:'🇩🇪',nl:'🇳🇱',uk:'🇬🇧'},AD={tr:'Türkiye',de:'Almanya',nl:'Hollanda',uk:'Birleşik Krallık'};
+    html='<div class="ik-kota" role="tablist" aria-label="Ülke">'+['tr','de','nl','uk'].map(b=>
+      '<button role="tab" data-is-sek="'+b+'" aria-selected="'+(isSekme===b)+'"><span class="ik-bay" aria-hidden="true">'+BAYRAK[b]+'</span>'+
+      '<span class="ik-ul">'+AD[b]+'</span><b>'+S[b].goster.length+'</b>'+(S[b].goster.length<S[b].kota?'<i>kota '+S[b].kota+'</i>':'')+'</button>').join('')+'</div>';
     const eksikSatiri=b=>S[b].eksik?'<div class="is-eksik">'+esc(IS_KOVA_AD[b])+': '+S[b].goster.length+'/'+S[b].kota+' — '+esc(S[b].eksik)+'</div>':'';
-    if(isSekme==='tr'){
-      html+=S.tr.goster.map(isSatiri).join('')+eksikSatiri('tr');
-    }else{
-      html+=['de','nl','uk'].map(b=>S[b].goster.map(isSatiri).join('')).join('')+
-        ['de','nl','uk'].map(eksikSatiri).join('');
-    }
+    html+=S[isSekme].goster.map(isSatiri).join('')+eksikSatiri(isSekme);
     const gizliN=jobs.filter(j=>jobsHidden[isId(j)]).length;
     if(gizliN)html+='<div class="gm-bulk">'+gizliN+' ilan gizli · <a href="#" id="isGizliAc">hepsini geri getir</a></div>';
   }
