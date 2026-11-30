@@ -1117,6 +1117,57 @@
   @media (prefers-reduced-motion:reduce){
     .tabpanel,.qk{animation:none!important;}
   }
+
+  /* ===================== MOBİL YENİLEME (30 Kas) =====================
+     Sıradaki adım + kompakt kartlar + katlanır Günün programı. Renkler
+     yalnız tokenlardan; --water su mavisi (iki temada ayrı). */
+  :root{--water:#2F6FA3;}
+  .adim-kart{margin-bottom:12px;}
+  .adim-k{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .adim-k i{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .adim-sat{display:flex;gap:12px;align-items:flex-start;margin-top:10px;}
+  .adim-sat>.ic{width:26px;height:26px;flex:none;color:var(--accent);margin-top:3px;}
+  .adim-bas{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;margin-top:6px;}
+  .adim-sat .adim-bas{margin-top:0;}
+  .adim-alt{color:var(--text-secondary);font-size:13.5px;margin-top:4px;line-height:1.4;overflow-wrap:anywhere;}
+  .adim-kart .eylem button{min-height:52px;font-size:15px;}
+  .adim-link{background:none;border:0;color:var(--text-secondary);font:500 13.5px var(--sans);min-height:44px;padding:0;margin-top:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  .kompakt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+  .kp{display:flex;align-items:center;gap:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-kart);padding:12px 12px 12px 14px;cursor:pointer;min-height:68px;}
+  .kp>.ic{width:22px;height:22px;flex:none;color:var(--text-secondary);}
+  .kp.su>.ic{color:var(--water);}
+  .kp-ic{flex:1;min-width:0;}
+  .kp-b{font-weight:600;font-size:14.5px;}
+  .kp-a{color:var(--text-secondary);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .kp-bar{height:6px;border-radius:3px;background:var(--line2);margin-top:7px;overflow:hidden;}
+  .kp-bar i{display:block;height:100%;background:var(--water);border-radius:3px;transition:width .3s;}
+  .k-btn{flex:none;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:600 14px var(--sans);cursor:pointer;}
+  .k-btn.su{background:transparent;color:var(--water);border-color:var(--water);}
+  .gunprog{border-top:1px solid var(--line);margin-top:6px;}
+  .gunprog>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);}
+  .gunprog>summary::-webkit-details-marker{display:none;}
+  .gunprog>summary::after{content:'▾';font-size:14px;margin-left:10px;transition:transform .2s;}
+  .gunprog[open]>summary::after{transform:rotate(180deg);}
+  .gunprog>summary>span:first-child{flex:1;}
+  .gp-ozet{font-size:11px;}
+  .gunprog[open]>.bugun-ust{margin-top:6px;}
+  @media (max-width:759px){
+    .kompakt{grid-template-columns:minmax(0,1fr);gap:10px;}
+    .tabbtn{font-size:11px;}
+  }
+  @media (prefers-reduced-motion:reduce){.kp-bar i,.gunprog>summary::after{transition:none;}}
+  /* HUD -> kömür / mint / mavi (mockup yönü). Almanak değişmedi. */
+  html[data-theme="hud"]{
+    --surface-0:#121417;--surface-1:#1B1E22;--surface-2:#24282D;
+    --text-primary:#ECEFEA;--text-secondary:#9BA39D;
+    --line:#2E3338;--line2:#24292E;--accent:#5EE6B0;--on-accent:#06130D;
+    --success:#5EE6B0;--warning:#F2B447;--danger:#FF7A85;--focus-ring:#5EE6B0;--water:#5AA9FF;
+  }
+  html[data-theme="hud"] body{background-image:none;}
+  html[data-theme="hud"] body::before{display:none;}
+  html[data-theme="hud"] .wtin,html[data-theme="hud"] .pin,html[data-theme="hud"] .mkt-in,html[data-theme="hud"] .macros input,html[data-theme="hud"] .tgt input,html[data-theme="hud"] .runbox input,html[data-theme="hud"] .slp-in,html[data-theme="hud"] .add-row input,html[data-theme="hud"] .paste,html[data-theme="hud"] .stat,html[data-theme="hud"] .recipe,html[data-theme="hud"] .job,html[data-theme="hud"] .cfgbox,html[data-theme="hud"] .msel,html[data-theme="hud"] .agent{background:var(--surface-2);}
+  html[data-theme="hud"] .msel option{background:var(--surface-2);}
 </style>
 </head>
 <body>
@@ -1134,8 +1185,9 @@
   </header>
   <nav class="tabbar" role="tablist" aria-label="Bölümler">
     <button class="tabbtn on" id="tabBtnBugun" role="tab" aria-selected="true" aria-controls="tabBugun" data-tab="bugun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Bugün</span></button>
-    <button class="tabbtn" id="tabBtnTakip" role="tab" aria-selected="false" aria-controls="tabTakip" data-tab="takip" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Takip</span></button>
-    <button class="tabbtn" id="tabBtnKesif" role="tab" aria-selected="false" aria-controls="tabKesif" data-tab="kesif" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Keşif</span></button>
+    <button class="tabbtn" id="tabBtnAntrenman" role="tab" aria-selected="false" aria-controls="tabAntrenman" data-tab="antrenman" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Antrenman</span></button>
+    <button class="tabbtn" id="tabBtnBeslenme" role="tab" aria-selected="false" aria-controls="tabBeslenme" data-tab="beslenme" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span>Beslenme</span></button>
+    <button class="tabbtn" id="tabBtnDiger" role="tab" aria-selected="false" aria-controls="tabDiger" data-tab="diger" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Diğer</span></button>
   </nav>
   <div id="syncBox" style="display:none"></div>
   <div id="kartBox" class="kart-box" hidden></div>
@@ -1155,6 +1207,9 @@
        (renderBugun). Altında günün tamamı: eski sabit şeridin kartları. -->
   <section class="tabpanel" id="tabBugun" role="tabpanel" aria-labelledby="tabBtnBugun" data-tab="bugun">
   <div id="oneriBox" class="oneri" hidden></div>
+  <section class="card adim-kart" data-k="adim1" data-ad="Sıradaki Adım" id="kAdim" aria-live="polite"><div id="adimBox1"></div></section>
+  <div class="kompakt" id="kompaktBox"></div>
+  <details class="gunprog" id="gunProg"><summary><span>Günün programı</span><span class="gp-ozet" id="gpOzet"></span></summary>
   <div class="bugun-ust">
     <section class="card simdi" data-k="simdi" data-ad="Şimdi" id="kSimdi" aria-live="polite"><div id="simdiBox"></div></section>
     <section class="card" data-k="sirada" data-ad="Sıradaki"><div class="card-head"><div><p class="kicker">Sıradaki</p></div><div class="meta"><button class="ibtn" id="siradaTumu">Tümü →</button></div></div><div id="siradaBox"></div></section>
@@ -1182,30 +1237,13 @@
         <section class="card" data-k="yoklama" data-ad="Yoklama"><div class="card-head"><div><p class="kicker">Yoklama</p><h2 class="card-title" id="yokTitle">Şu An Ne Yapıyorsun?</h2></div><div class="meta" id="yokMeta">0/0</div></div>
       <div id="yokBody"></div></section>
   </div>
+  </details>
   </section>
 
   <!-- TAKİP: kayıt tutulan her şey, mantıksal gruplar hâlinde. Gruplar
        yalnızca sunum; kartların id'leri ve render'ları değişmedi. -->
-  <section class="tabpanel" id="tabTakip" role="tabpanel" aria-labelledby="tabBtnTakip" data-tab="takip" hidden>
-  <section class="grup" aria-label="Sağlık"><h2 class="bolum-bas">Sağlık</h2>
-  <div class="grid" id="gridSaglik">
-<section class="card" data-k="kilo" data-ad="Kilo Takibi"><div class="card-head"><div><p class="kicker">Vücut Ağırlığı · Bugün</p><h2 class="card-title">Kilo Takibi</h2></div><div class="meta" id="bwMeta">&mdash;</div></div>
-      <div id="bwBox"></div></section>
-<section class="card" data-k="adim" data-ad="Adımlar"><div class="card-head"><div><p class="kicker">Sağlık · iPhone'dan</p><h2 class="card-title">Adımlar</h2></div><div class="meta" id="adimMeta">—</div></div>
-      <div id="adimBox"><div class="loading">Yükleniyor…</div></div>
-      <button class="katla" data-kat="adimKurulum">iPhone Kestirmesi kurulumu<span class="ok">▾</span></button>
-      <div id="adimKurulum" hidden></div></section>
-<section class="card" data-k="uyku" data-ad="Uyku Takibi"><div class="card-head"><div><p class="kicker">Uyku &middot; D&uuml;n gece</p><h2 class="card-title">Uyku Takibi</h2></div><div class="meta" id="slpMeta">&mdash;</div></div>
-      <div id="sleepBox"></div></section>
-<section class="card" data-k="yemek" data-ad="Bugünün Yemekleri"><div class="card-head"><div><p class="kicker">Beslenme · Bugün</p><h2 class="card-title">Bugünün Yemekleri</h2></div><div class="meta"><button class="ibtn" id="tgtAc">hedefi düzenle ↓</button></div></div>
-      <div class="tgt" id="tgt" hidden></div><div id="bars"></div><div style="height:6px"></div><div id="mealList"></div>
-      <div id="waterBox"></div></section>
-<section class="card" data-k="takviye" data-ad="Takviyeler"><div class="card-head"><div><p class="kicker">Sağlık · Bugün</p><h2 class="card-title">Takviyeler</h2></div><div class="meta" id="suppMeta">—</div></div>
-      <div id="suppBox"><div class="loading">Yükleniyor…</div></div>
-      <button class="katla" data-kat="suppDuzen">Listeyi düzenle<span class="ok">▾</span></button>
-      <div id="suppDuzen" hidden></div></section>
-  </div>
-  </section>
+  <!-- ANTRENMAN (30 Kas, mobil yenileme): eski Takip ▸ Performans grubu. -->
+  <section class="tabpanel" id="tabAntrenman" role="tabpanel" aria-labelledby="tabBtnAntrenman" data-tab="antrenman" hidden>
   <section class="grup" aria-label="Performans"><h2 class="bolum-bas">Performans</h2>
   <div class="grid" id="gridPerf">
 <section class="card" data-k="rutin" data-ad="Sabah Rutini + Koşu" id="kRutin"><div class="card-head"><div><p class="kicker">Sabah · Her gün</p><h2 class="card-title">Sabah Rutini + Koşu</h2></div><div class="meta" id="morningCount">0/0</div></div>
@@ -1219,6 +1257,37 @@
 <section class="card" data-k="agirlik" data-ad="Kaldırılan Ağırlık"><div class="card-head"><div><p class="kicker">Antrenman · Kayıt</p><h2 class="card-title">Kaldırılan Ağırlık</h2></div><div class="meta"><button class="ibtn" id="wtBugun" style="padding:6px 10px">Bugün</button><button class="ibtn" id="wtIlerleme" style="padding:6px 10px">İlerleme</button><button class="ibtn" id="wtExport" style="padding:6px 10px">Excel'e aktar</button></div></div>
     <div class="wtitle" id="wtSub">—</div>
     <div id="wtList"></div></section>
+  </div>
+  </section>
+  </section>
+
+  <!-- BESLENME: eski Sağlık grubundaki yemek + takviye kartları; su ayrı kart. -->
+  <section class="tabpanel" id="tabBeslenme" role="tabpanel" aria-labelledby="tabBtnBeslenme" data-tab="beslenme" hidden>
+  <section class="grup" aria-label="Beslenme"><h2 class="bolum-bas">Beslenme</h2>
+  <div class="grid" id="gridBeslenme">
+<section class="card" data-k="yemek" data-ad="Bugünün Yemekleri"><div class="card-head"><div><p class="kicker">Beslenme · Bugün</p><h2 class="card-title">Bugünün Yemekleri</h2></div><div class="meta"><button class="ibtn" id="tgtAc">hedefi düzenle ↓</button></div></div>
+      <div class="tgt" id="tgt" hidden></div><div id="bars"></div><div style="height:6px"></div><div id="mealList"></div>
+      <div id="waterBox"></div></section>
+<section class="card" data-k="takviye" data-ad="Takviyeler"><div class="card-head"><div><p class="kicker">Sağlık · Bugün</p><h2 class="card-title">Takviyeler</h2></div><div class="meta" id="suppMeta">—</div></div>
+      <div id="suppBox"><div class="loading">Yükleniyor…</div></div>
+      <button class="katla" data-kat="suppDuzen">Listeyi düzenle<span class="ok">▾</span></button>
+      <div id="suppDuzen" hidden></div></section>
+  </div>
+  </section>
+  </section>
+
+  <!-- DİĞER: eski Takip (Sağlık/İlerleme/Para/Öğrenme) + Keşif grupları, alt sekmelerle. -->
+  <section class="tabpanel" id="tabDiger" role="tabpanel" aria-labelledby="tabBtnDiger" data-tab="diger" hidden>
+  <section class="grup" aria-label="Sağlık"><h2 class="bolum-bas">Sağlık</h2>
+  <div class="grid" id="gridSaglik">
+<section class="card" data-k="kilo" data-ad="Kilo Takibi"><div class="card-head"><div><p class="kicker">Vücut Ağırlığı · Bugün</p><h2 class="card-title">Kilo Takibi</h2></div><div class="meta" id="bwMeta">&mdash;</div></div>
+      <div id="bwBox"></div></section>
+<section class="card" data-k="adim" data-ad="Adımlar"><div class="card-head"><div><p class="kicker">Sağlık · iPhone'dan</p><h2 class="card-title">Adımlar</h2></div><div class="meta" id="adimMeta">—</div></div>
+      <div id="adimBox"><div class="loading">Yükleniyor…</div></div>
+      <button class="katla" data-kat="adimKurulum">iPhone Kestirmesi kurulumu<span class="ok">▾</span></button>
+      <div id="adimKurulum" hidden></div></section>
+<section class="card" data-k="uyku" data-ad="Uyku Takibi"><div class="card-head"><div><p class="kicker">Uyku &middot; D&uuml;n gece</p><h2 class="card-title">Uyku Takibi</h2></div><div class="meta" id="slpMeta">&mdash;</div></div>
+      <div id="sleepBox"></div></section>
   </div>
   </section>
   <section class="grup" aria-label="İlerleme"><h2 class="bolum-bas">İlerleme</h2>
@@ -1253,10 +1322,7 @@
       <div class="tcol"><div class="wtitle">Gramer</div><div id="gramList"></div></div>
     </div></section>
   </section>
-  </section>
 
-  <!-- KEŞİF: okunan, bir şey istemeyen içerik; görsel önceliği düşük. -->
-  <section class="tabpanel" id="tabKesif" role="tabpanel" aria-labelledby="tabBtnKesif" data-tab="kesif" hidden>
   <section class="grup" aria-label="Kariyer"><h2 class="bolum-bas">Kariyer</h2>
   <section class="card" data-k="isler" data-ad="Günün İşleri"><div class="card-head"><div><p class="kicker">Kariyer · Günlük</p><h2 class="card-title">Günün İşleri</h2></div>
     <div class="meta"><span id="jobsTime">—</span><br><button class="ibtn" id="jobsCfg" style="margin-top:5px">⚙ Profil</button></div></div>
@@ -3297,7 +3363,44 @@ function renderTakviye(){
 const WATER_GLASS_ML=250;
 function waterTargetL(){return new Date().getDay()===6?3.5:3;}
 let waterCount=0;
-async function loadWater(){waterCount=await sGet(K.water+':'+todayKey())||0;renderWater();}
+/* ===== SU GÜNLÜĞÜ (30 Kas) =====
+   Eskiden d:water:GG = 250 ml bardak SAYISI. Şişe ve özel miktar gelince sayı
+   yetmedi: artık d:suLog:GG = [{t:ms, ml}] olay günlüğü. Göç idempotent:
+   günlük YOKSA ve eski sayı varsa tek kayıt (250×n, g:1) olarak taşınır.
+   Eski anahtar SİLİNMEZ ve yazılmaya devam eder (yaklaşık bardak sayısı) —
+   alışkanlık serisi ve geçmiş günler onu okuyor.
+   Hedef ve şişe hacmi kullanıcıdan: d:suAyar {hedefMl, siseMl}. Hedef
+   girilmemişse programın varsayılanı (3 L, Cmt 3,5 L); şişe girilmemişse
+   "+Şişe" düğmesi hacim sorar, uydurmaz. */
+let suLog=[],suAyar={};
+const suIcilenMl=()=>suLog.reduce((a,x)=>a+num(x.ml),0);
+const suHedefMl=()=>num(suAyar.hedefMl)>0?num(suAyar.hedefMl):Math.round(waterTargetL()*1000);
+const mlYaz=ml=>ml>=1000||ml===0?(Math.round(ml/10)/100).toLocaleString('tr-TR')+' L':Math.round(ml)+' ml';
+function suGoc(log,eskiSayi){
+  if(Array.isArray(log))return {log:log,goc:false};
+  const n=Math.max(0,Math.round(num(eskiSayi)));
+  return {log:n?[{t:0,ml:n*WATER_GLASS_ML,g:1}]:[],goc:n>0};
+}
+async function loadWater(){
+  suAyar=await sGet('d:suAyar')||{};
+  const tk=todayKey(),r=suGoc(await sGet('d:suLog:'+tk),await sGet(K.water+':'+tk));
+  suLog=r.log;if(r.goc)await sSet('d:suLog:'+tk,suLog);
+  waterCount=Math.floor(suIcilenMl()/WATER_GLASS_ML);
+  renderWater();}
+async function suKaydet(){
+  const tk=todayKey();
+  await sSet('d:suLog:'+tk,suLog);
+  waterCount=Math.floor(suIcilenMl()/WATER_GLASS_ML);
+  await sSet(K.water+':'+tk,waterCount);           // eski okuyucular için
+  renderWater();renderHabits();bugunTazele();
+}
+/* Tek ekleme yolu. Kayıttan hemen sonra 5 sn "Geri al". */
+async function suEkle(ml){
+  ml=Math.round(num(ml));if(!(ml>0))return;
+  const k={t:Date.now(),ml:ml};suLog.push(k);await suKaydet();
+  toastGoster('+'+mlYaz(ml)+' su · '+mlYaz(suIcilenMl()),{ad:'Geri al',f:()=>suSil(k.t)});
+}
+async function suSil(t){const i=suLog.findIndex(x=>x.t===t);if(i<0)return;suLog.splice(i,1);await suKaydet();toastGoster('Su kaydı geri alındı.');}
 function renderWater(){
   const el=document.getElementById('waterBox');if(!el)return;
   const hedefL=waterTargetL(), toplam=Math.ceil(hedefL*1000/WATER_GLASS_ML);
@@ -3312,10 +3415,14 @@ function renderWater(){
   });
   bugunTazele();
 }
-/* Tek yazma yolu: kart da Hızlı Kayıt da buradan geçer. */
+/* Bardak ızgarası ve Hızlı Kayıt hâlâ "n bardak" diyor: toplamı n×250'ye
+   getirir. Artışta tek kayıt eklenir; azalışta son kayıtlar geri alınır. */
 async function suAyarla(n){
-  waterCount=Math.max(0,Math.round(num(n)));
-  await sSet(K.water+':'+todayKey(),waterCount);renderWater();renderHabits();
+  const hedef=Math.max(0,Math.round(num(n)))*WATER_GLASS_ML;let ic=suIcilenMl();
+  if(hedef>ic)suLog.push({t:Date.now(),ml:hedef-ic});
+  else{while(suLog.length&&ic>hedef){const x=suLog.pop();ic-=num(x.ml);}
+    if(ic<hedef)suLog.push({t:Date.now(),ml:hedef-ic});}
+  await suKaydet();
 }
 
 /* ===== UYKU TAKIBI =====
@@ -3713,10 +3820,26 @@ function renderMeals(){const el=document.getElementById('mealList');el.innerHTML
   el.querySelectorAll('[data-mc]').forEach(inp=>inp.oninput=()=>{const i=+inp.dataset.mc;meals[i].c=inp.value;elleYap(i);saveMeals();renderBars();});
   meals.forEach((m,i)=>mealNot(i));}
 
+/* Öğün tüketim durumu (30 Kas): 'yedi' | 'atla' | ''. Porsiyon alanı makro
+   hesabının okuduğu yer olarak kalıyor: Yedim porsiyon 0'sa 100 yapar,
+   Atladım 0 yapar. Eski kayıtlarda durum yok — ogunYendi porsiyona bakar. */
+let ogunDuzenleAc=null;   // Beslenme ekranı (Aşama 4) bağlar
+async function ogunDurum(i,d){
+  const m=meals[i];if(!m)return;
+  const once={durum:m.durum,portion:m.portion};
+  m.durum=(m.durum===d)?'':d;
+  if(m.durum==='yedi'&&!num(m.portion))m.portion=100;
+  if(m.durum==='atla')m.portion=0;
+  if(!m.durum&&d==='yedi')m.portion=0;
+  await saveMeals();renderMeals();renderBars();bugunTazele();
+  if(m.durum)toastGoster(ogunAd(m)+': '+(m.durum==='yedi'?'yendi':'atlandı'),{ad:'Geri al',f:async()=>{
+    m.durum=once.durum;m.portion=once.portion;await saveMeals();renderMeals();renderBars();bugunTazele();}});
+}
 /* Porsiyon işaretinin tek yazma yolu (—=0, ½=50, ✓=100). */
 async function ogunPorsiyon(i,p){
   if(!meals[i])return;
   meals[i].portion=Math.max(0,Math.min(100,num(p)));
+  meals[i].durum=meals[i].portion>0?'yedi':(meals[i].durum==='atla'?'atla':'');
   await saveMeals();renderMeals();renderBars();bugunTazele();
 }
 /* Ogunun alt satiri: otomatik mi, elle mi, ne taninmadi. */
@@ -4686,7 +4809,7 @@ function stockRow(s,piyasa,sira){const neg=/^-/.test(s.chg);const cls=neg?'down'
    offsetHeight'ı 0, o yüzden gizli sekmede dizme atlanır (kartlar CSS grid
    varsayılanıyla duruyor, bozulmuyor) ve sekme açılınca yeniden dizilir. */
 /* 16 Eyl: iki sekmenin iki büyük gridi, bölüm içi grup gridlerine bölündü. */
-const GRIDLER=['gridSaglik','gridPerf','gridPiyasa','gridKultur'];
+const GRIDLER=['gridSaglik','gridPerf','gridBeslenme','gridPiyasa','gridKultur'];
 /* Eski kayıtlı sıra (d:kartlar.sira.gridSpor / gridDunya) SİLİNMİYOR ve
    yeniden yazılmıyor: yeni gridin kendi kaydı yoksa kartlar eski iki listenin
    birleşik sırasına göre diziliyor. Kullanıcı ↑↓'ya basınca yeni grid id'siyle
@@ -4874,9 +4997,12 @@ function renderKartlar(){
    yapmalıyım". d:tab hâlâ yazılıyor (cihaza özel, SYNC_SKIP) ama açılışta
    okunmuyor; eski 'spor'/'dunya' değerleri zararsız kalıyor. */
 let aktifTab='bugun';
-const BOLUMLER={bugun:['tabBugun','tabBtnBugun'],takip:['tabTakip','tabBtnTakip'],kesif:['tabKesif','tabBtnKesif']};
+/* 30 Kas: mobil yenileme — Bugün / Antrenman / Beslenme / Diğer. Eski
+   takip/kesif/spor/dunya değerleri (d:tab, bildirim bağlantıları) Diğer'e düşer. */
+const BOLUMLER={bugun:['tabBugun','tabBtnBugun'],antrenman:['tabAntrenman','tabBtnAntrenman'],
+  beslenme:['tabBeslenme','tabBtnBeslenme'],diger:['tabDiger','tabBtnDiger']};
 function tabGec(ad,kaydet,kaydir){
-  if(ad==='spor')ad='takip';else if(ad==='dunya')ad='kesif';
+  if(ad==='spor'||ad==='dunya'||ad==='takip'||ad==='kesif')ad='diger';
   if(!BOLUMLER[ad])ad='bugun';
   const degisti=aktifTab!==ad;
   aktifTab=ad;
@@ -4901,10 +5027,9 @@ const ALT_SEKME={
   bugun:[['kalan','Kalan',['[data-k="kalan"]']],['plan','Program',['[data-k="prog"]']],
          ['yapilacak','Yapılacak',['[data-k="tasks"]']],['harcama','Harcama',['[data-k="harcadik"]']],
          ['yoklama','Yoklama',['[data-k="yoklama"]']]],
-  takip:[['spor','Antrenman',['.grup[aria-label="Performans"]']],['ilerleme','İlerleme',['.grup[aria-label="İlerleme"]']],
+  diger:[['kariyer','Kariyer',['.grup[aria-label="Kariyer"]']],['gecmis','Geçmiş',['.grup[aria-label="İlerleme"]']],
          ['saglik','Sağlık',['.grup[aria-label="Sağlık"]']],['para','Para',['.grup[aria-label="Para"]']],
-         ['ogrenme','Öğrenme',['.grup[aria-label="Öğrenme"]']]],
-  kesif:[['kariyer','Kariyer',['.grup[aria-label="Kariyer"]']],['gelen','Gelen',['.grup[aria-label="Gelen kutusu"]']],
+         ['ogrenme','Öğrenme',['.grup[aria-label="Öğrenme"]']],['gelen','Gelen',['.grup[aria-label="Gelen kutusu"]']],
          ['piyasa','Piyasa',['.grup[aria-label="Piyasalar"]']],['gundem','Gündem',['.grup[aria-label="Gündem"]']],
          ['kultur','Kültür',['.grup[aria-label="Kültür"]']]]
 };
@@ -4918,8 +5043,8 @@ function altSekmeKur(){
     nav.className='altbar';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Alt bölümler');
     nav.innerHTML=ALT_SEKME[tab].map(a=>'<button class="altbtn" role="tab" data-alt="'+a[0]+'">'+esc(a[1])+'</button>').join('');
     /* Takip/Keşif'te en üste; Bugün'de 'Günün tamamı' başlığının yerine */
-    const yer=tab==='bugun'?p.querySelector(':scope > .bolum-bas'):p.firstChild;
-    p.insertBefore(nav,yer);if(tab==='bugun'&&yer)yer.hidden=true;
+    const yer=tab==='bugun'?p.querySelector('.gunprog > .bolum-bas'):p.firstChild;
+    (yer&&yer.parentNode||p).insertBefore(nav,yer);if(tab==='bugun'&&yer)yer.hidden=true;
     const btns=[...nav.querySelectorAll('.altbtn')];
     btns.forEach((b,i)=>{
       b.onclick=()=>{altSekmeGec(tab,b.dataset.alt,true);
@@ -4957,6 +5082,7 @@ function tabAc(el){
   const p=el&&el.closest('.tabpanel');
   if(!p)return;
   if(p.hasAttribute('hidden'))tabGec(p.dataset.tab,true);
+  const kat=el.closest('details');if(kat&&!kat.open)kat.open=true;   // Bugün ▸ Günün programı kapalı olabilir
   const liste=ALT_SEKME[p.dataset.tab];if(!liste)return;
   const a=liste.find(x=>x[2].some(sel=>el.closest(sel)));
   if(a&&a[2].some(sel=>{const h=el.closest(sel);return h&&h.classList.contains('alt-gizli');}))altSekmeGec(p.dataset.tab,a[0],true);
@@ -6972,7 +7098,7 @@ function localSnapshot(){
    d:jobProfile (is basvurulari ve CV profili), d:theme, d:tab, besleme
    onbellekleri (borsa/haber/hava — zaten kendini tazeliyor). */
 const RESET_VERSION='2026-08-31-temiz';
-const RESET_ONEK=['d:supp:','d:morning:','d:runkm:','d:ex:','d:sess:','d:meals:','d:water:',
+const RESET_ONEK=['d:supp:','d:morning:','d:runkm:','d:ex:','d:sess:','d:meals:','d:water:','d:suLog:',
                   'd:dequiz:','d:yok:','d:sched:','d:schedOvr:'];
 const RESET_TEK=['d:prog','d:vol','d:volFill','d:deWrong','d:tasks','d:water',
                  'd:sleepLog','d:wtlog','d:bw','d:oneri','d:oneriKapali','d:off'];
@@ -7268,6 +7394,7 @@ function bugunTazele(){
 function renderBugun(){
   if(!document.getElementById('simdiBox'))return;
   renderSimdi();renderSirada();renderKalan();renderBaglam();
+  try{renderAdim1();renderKompakt();}catch(e){console.error(e);}
 }
 
 function renderSimdi(){
@@ -7386,6 +7513,15 @@ function renderKalan(){
    Her satır gerçek bir boşluğa bağlı; hiçbiri yoksa kutu hidden. */
 function renderBaglam(){
   const el=document.getElementById('baglamBox');if(!el)return;
+  const liste=baglamAdaylari().slice(0,3);
+  el.hidden=!liste.length;
+  el.innerHTML=liste.map((o,i)=>'<div class="bg-row'+(o.ana?' ana':'')+'">'+ikon(o.ik)+
+    '<span class="bt">'+esc(o.m)+(o.alt?'<small>'+esc(o.alt)+'</small>':'')+'</span>'+
+    '<button data-bg="'+i+'">'+esc(o.d)+'</button></div>').join('');
+  el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>liste[+b.dataset.bg].f());
+}
+/* Bağlam adayları: Sıradaki adım kartı da aynı listeden seçiyor (30 Kas). */
+function baglamAdaylari(){
   const tk=todayKey(),saat=new Date().getHours(),muaf=muafMi(tk),out=[];
   try{
     const ex=gununEx(),agir=ex.some(e=>setHedef(e[1])),si=antSlotIdx();
@@ -7415,12 +7551,127 @@ function renderBaglam(){
     const bugunGider=(mCur===thisMonth()?mData:[]).some(r=>r.d===tk&&r.k==='out');
     if(saat>=20&&mCur===thisMonth()&&!bugunGider)out.push({ik:'kart',m:'Bugün harcama kaydı yok',d:'Harcama ekle',f:()=>qkAc('harcama')});
   }catch(e){}
-  const liste=out.slice(0,3);
-  el.hidden=!liste.length;
-  el.innerHTML=liste.map((o,i)=>'<div class="bg-row'+(o.ana?' ana':'')+'">'+ikon(o.ik)+
-    '<span class="bt">'+esc(o.m)+(o.alt?'<small>'+esc(o.alt)+'</small>':'')+'</span>'+
-    '<button data-bg="'+i+'">'+esc(o.d)+'</button></div>').join('');
-  el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>liste[+b.dataset.bg].f());
+  return out;
+}
+
+
+/* ===== BUGÜN: SIRADAKİ ADIM + KOMPAKT KARTLAR (30 Kas, mobil yenileme) =====
+   Telefonda açılışta tek soru: "şimdi ne yapayım?". Sıradaki adım kartı TEK
+   eylem gösterir; aday sırası: yarım antrenman > antrenman zamanı > vakti
+   gelmiş işaretsiz öğün > yoklamada bekleyen dilim > su temposu > diğer
+   bağlam (uyku, kilo, takviye...). Hepsi mevcut kayıtlardan türüyor; yeni
+   veri üretmiyor. Günün tamamı (Şimdi, Sıradaki, Kalan, Program...) altta
+   kapalı "Günün programı" bölümünde duruyor — hiçbir kart kaybolmadı. */
+const ogunDk=m=>{const r=/(\d{1,2}):(\d{2})/.exec(m&&m.slot||'');return r?(+r[1])*60+(+r[2]):null;};
+const ogunAd=m=>String(m&&m.slot||'').replace(/\s*~?\d{1,2}:\d{2}.*/,'').trim()||'Öğün';
+/* Öğün durumu: tüketim kaydı (m.durum) varsa o; yoksa eski porsiyon alanı. */
+const ogunYendi=m=>m.durum==='yedi'||(m.durum!=='atla'&&num(m.portion)>0);
+const ogunAtlandi=m=>m.durum==='atla';
+const ogunAcik=m=>!ogunYendi(m)&&!ogunAtlandi(m);
+/* Vakti gelmiş açık öğün: saati −15 dk geçmiş, +3 saati geçmemiş EN SON öğün
+   (gece 23'te sabah kahvaltısını sormak anlamsız). Yoksa sıradaki açık öğün. */
+function siradakiOgun(){
+  const n=nowMin();let vakti=-1,sonraki=-1;
+  meals.forEach((m,i)=>{if(!ogunAcik(m))return;const d=ogunDk(m);
+    if(d!=null&&n>=d-15){if(n<d+180)vakti=i;}else if(sonraki<0)sonraki=i;});
+  return {vakti:vakti,sonraki:sonraki,i:vakti>-1?vakti:sonraki};
+}
+/* Su temposu 08:00-22:00 arasında doğrusal: geride sayılmak için en az bir
+   bardak (250 ml) açık olmalı — dakikalık sapma alarm üretmesin. */
+function suTempo(){
+  const hedef=suHedefMl(),ic=suIcilenMl(),n=nowMin();
+  const oran=Math.max(0,Math.min(1,(n-480)/(840)));
+  return {hedef:hedef,ic:ic,beklenen:Math.round(hedef*oran),geride:ic+250<=Math.round(hedef*oran)};
+}
+function adimAdaylari(){
+  const out=[],tk=todayKey(),muaf=muafMi(tk);
+  /* 1-2: antrenman */
+  try{
+    const ex=gununEx(),agir=ex.some(e=>setHedef(e[1])),si=antSlotIdx();
+    const atlandi=si>-1&&yok[si]&&yok[si].a==='skip';
+    const biten=Object.values(exDone).filter(Boolean).length;
+    if(agir&&!muaf&&!atlandi&&!sess.bitti){
+      if(sess.on||sess.bas)out.push({k:'ant',ik:'dambil',bas:'Antrenmanı sürdür',alt:gunBugun().title+' · '+biten+'/'+ex.length+' hareket',
+        d:'Sürdür',f:()=>sessBaslat()});
+      else if(si>-1&&nowMin()>=hhmm(SLOTS[si][0])-30&&nowMin()<hhmm(SLOTS[si][1])+120)out.push({k:'ant',ik:'dambil',bas:'Antrenman zamanı',
+        alt:gunBugun().title+' · '+ex.length+' hareket',d:'Başlat',f:()=>sessBaslat(),
+        d2:'Atla',f2:()=>exYapamadim()});
+    }
+  }catch(e){}
+  /* 3: vakti gelmiş öğün */
+  try{
+    const so=siradakiOgun();
+    if(so.vakti>-1){const m=meals[so.vakti];
+      out.push({k:'ogun',ik:'catal',bas:ogunAd(m)+' zamanı',alt:String(m.text||'').slice(0,90),
+        d:'Yedim',f:()=>ogunDurum(so.vakti,'yedi'),d2:'Atladım',f2:()=>ogunDurum(so.vakti,'atla'),
+        d3:'Düzenle',f3:()=>{tabGec('beslenme',true,true);ogunDuzenleAc&&ogunDuzenleAc(so.vakti);}});}
+  }catch(e){}
+  /* 4: yoklamada bekleyen şu anki dilim (spor hariç — yukarıda) */
+  try{
+    const plan=schedBugun(),act=activeSlot();
+    if(act>-1&&plan[act]&&YOK[plan[act]]&&YOK[plan[act]]!=='spor'&&dilimDurum(act)==='bekliyor'){
+      const g=dilimGorunum(act,plan);
+      out.push({k:'dilim',ik:'tik',bas:g.ad,alt:g.t0+' – '+g.t1,d:'Tamamladım',f:()=>yokCevapla(act,'ok'),
+        d2:'Atladım',f2:()=>yokCevapla(act,'skip')});
+    }
+  }catch(e){}
+  /* 5: su temposu */
+  try{const t=suTempo();
+    if(t.geride)out.push({k:'su',ik:'damla',bas:'Su temposunun gerisindesin',
+      alt:mlYaz(t.ic)+' / '+mlYaz(t.hedef)+' · bu saate kadar ~'+mlYaz(t.beklenen),d:'+250 ml',f:()=>suEkle(250)});}catch(e){}
+  /* 6: diğer bağlam (antrenman/öğün dışındakiler) */
+  try{baglamAdaylari().filter(o=>o.ik!=='dambil'&&o.ik!=='catal').forEach(o=>
+    out.push({k:'bg',ik:o.ik,bas:o.m,alt:o.alt||'',d:o.d,f:o.f}));}catch(e){}
+  return out;
+}
+function renderAdim1(){
+  const el=document.getElementById('adimBox1');if(!el)return;
+  const a=adimAdaylari()[0];
+  if(!a){
+    const plan=schedBugun(),sonraki=plan.findIndex((is,i)=>is&&nowMin()<hhmm(SLOTS[i][0]));
+    el.innerHTML='<div class="adim-k"><i></i>Sıradaki adım</div><div class="adim-bas">Şu an bekleyen bir şey yok</div>'+
+      (sonraki>-1?'<div class="adim-alt">Sonra: '+esc(dilimGorunum(sonraki,plan).t0)+' · '+esc(dilimGorunum(sonraki,plan).ad)+'</div>':'');
+    return;
+  }
+  el.innerHTML='<div class="adim-k"><i></i>Sıradaki adım</div>'+
+    '<div class="adim-sat">'+ikon(a.ik)+'<div style="min-width:0"><div class="adim-bas">'+esc(a.bas)+'</div>'+
+    (a.alt?'<div class="adim-alt">'+esc(a.alt)+'</div>':'')+'</div></div>'+
+    '<div class="eylem"><button class="btn-ana" id="adimAna">'+esc(a.d)+'</button>'+
+    (a.d2?'<button class="btn-ikincil" id="adimIki">'+esc(a.d2)+'</button>':'')+
+    '</div>'+(a.d3?'<button class="adim-link" id="adimUc">'+esc(a.d3)+' →</button>':'');
+  const b=(id,fn)=>{const x=document.getElementById(id);if(x&&fn)x.onclick=()=>{x.disabled=true;Promise.resolve(fn()).finally(()=>bugunTazele());};};
+  b('adimAna',a.f);b('adimIki',a.f2);b('adimUc',a.f3);
+}
+function renderKompakt(){
+  const el=document.getElementById('kompaktBox');if(!el)return;
+  const tk=todayKey(),muaf=muafMi(tk),ex=gununEx(),agir=ex.some(e=>setHedef(e[1]));
+  const biten=Object.values(exDone).filter(Boolean).length;
+  /* antrenman */
+  let aDurum,aBtn='';
+  if(muaf)aDurum='Bugün muaf';
+  else if(!agir)aDurum=gunBugun().title;
+  else if(sess.bitti)aDurum='Bitti · '+sess.bitti+' · '+biten+'/'+ex.length;
+  else if(sess.on||sess.bas){aDurum='Sürüyor · '+biten+'/'+ex.length+' hareket';aBtn='<button class="k-btn" data-kp="antSur">Sürdür</button>';}
+  else{aDurum=ex.length+' hareket';aBtn='<button class="k-btn" data-kp="antBas">Başlat</button>';}
+  /* öğün */
+  const yen=meals.filter(ogunYendi).length,so=siradakiOgun(),om=so.i>-1?meals[so.i]:null;
+  const oAlt=om?(ogunAd(om)+(ogunDk(om)!=null?' · '+String(om.slot).match(/\d{1,2}:\d{2}/)[0]:'')):(meals.some(ogunAcik)?meals.filter(ogunAcik).length+' öğün işaretlenmedi':'Hepsi işaretlendi');
+  /* su */
+  const t=suTempo(),yuzde=t.hedef?Math.min(100,Math.round(t.ic*100/t.hedef)):0;
+  el.innerHTML=
+    '<div class="kp" data-git="antrenman">'+ikon('dambil')+'<div class="kp-ic"><div class="kp-b">Antrenman</div><div class="kp-a">'+esc(aDurum)+'</div></div>'+aBtn+'</div>'+
+    '<div class="kp" data-git="beslenme">'+ikon('catal')+'<div class="kp-ic"><div class="kp-b">Öğün · '+yen+'/'+meals.length+'</div><div class="kp-a">'+esc(oAlt)+'</div></div>'+
+      (om?'<button class="k-btn" data-kp="yedim">Yedim</button>':'')+'</div>'+
+    '<div class="kp su" data-git="beslenme">'+ikon('damla')+'<div class="kp-ic"><div class="kp-b">Su · '+mlYaz(t.ic)+' / '+mlYaz(t.hedef)+'</div>'+
+      '<div class="kp-bar" role="img" aria-label="Su hedefinin yüzde '+yuzde+'"><i style="width:'+yuzde+'%"></i></div></div>'+
+      '<button class="k-btn su" data-kp="su">+250 ml</button></div>';
+  el.querySelectorAll('[data-git]').forEach(k=>k.onclick=ev=>{if(ev.target.closest('button'))return;tabGec(k.dataset.git,true,true);});
+  const g=(ad,fn)=>{const x=el.querySelector('[data-kp="'+ad+'"]');if(x)x.onclick=fn;};
+  g('antBas',()=>sessBaslat());g('antSur',()=>sessBaslat());
+  g('yedim',()=>ogunDurum(so.i,'yedi'));
+  g('su',()=>suEkle(250));
+  const oz=document.getElementById('gpOzet');
+  if(oz){const sl=yokSlotlari(),c=sl.filter(i=>yokCevap(i)).length;oz.textContent=sl.length?c+' / '+sl.length+' iş':'';}
 }
 
 /* ===== TOAST ===== */
