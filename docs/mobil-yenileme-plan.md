@@ -72,17 +72,34 @@ bildirim test edilemez, uygulama içi akışlar edilir.
 - [x] 4. `38dfa99` Öğün Yedim/Düzenle/Atladım, kalem editörü (`ogunEditHTML`), favori
   `d:ogunFav`, serbest metin önizleme (`ogunParcala`), su kartı (`#kSu`, `d:suAyar`),
   Geçmiş kartı (`renderGecmis`, Diğer ▸ Geçmiş).
-- [ ] 5. Hatırlatmalar: Diğer'e "Hatırlatmalar" alt sekmesi + ayar kartı (`d:hatAyar`:
-  antrenman öncesi dk, akşam özeti saati, sessiz saat, günlük üst sınır). `yokPlanUret`
-  bu ayarları gist planına yazsın; `push_feed.py` sessiz saat + üst sınır + akşam
-  eksik kayıt özeti (öğün/su/antrenman; KAYDEDİLMİŞ öğün tekrar bildirilmez —
-  panel gist'e günün durum özetini yazmalı). Python testleri `tests/test_push_*.py`.
-  LAN önizlemede push denenemez: rapor "cihazda denenmedi" demeli.
-- [ ] 6. Kariyer + diğer kartların yeni temaya uyumu (iki temada gez); TR 5/DE 3/NL 1/UK 1
-  kotası, cover letter PDF, durum, gizle değişmeden çalışıyor mu bak. Algoritmaya dokunma.
-- [ ] 7. Doğrulama: 7 günü gez (Date mock), 375px + masaüstü, iki tema, brif §7 akışları;
-  localhost test verisini temizle (d:sess, d:wtlog, d:prog, d:vol, d:varGecmis, d:a1a2,
-  d:ekipman, d:suLog, d:meals, d:ogunFav — yalnızca localhost'ta, gist'e dokunmadan).
+- [x] 5. `1c372fb` Diğer ▸ Hatırlatmalar (`renderHat`, `d:hatAyar`: antOnceDk 0/15,
+  aksam `HAT_OZET_SAAT` 20:00-22:30, sessizBas/Son, ust). Panel günün kayıt durumunu
+  `d:gunOzet` {tarih, ogun:[[ad,dk,durum]], su:[ml,hedef], ant:{plan,bitti,atla}} olarak
+  yazar (`gunOzetYaz`, yalnızca değişince); ayar panel-push.json `ayar` alanına da gider
+  (`pushPlanTazele`, `d.gonderim` korunur). `push_feed.py`: `deger()` senkron
+  sarmalayıcısını çözer (ÖNCEDEN `cevaplanmis`/`oneri_satiri` `{v,t}`'yi okuyup hiç
+  tutmuyordu), `engel()` sessiz saat + üst sınır + günlük tekrar, gönderim günlüğü
+  panel-push.json `gonderim` {tarih, liste}, akşam özeti `ozet_gonder` (push.yml'de
+  dakika 1/31 cron'ları; kaydedilmiş öğün listelenmez). Test: `tests/test_push_hatirlatma.py`.
+  **Cihazda denenmedi** (LAN'da push yok). Gönderim günlüğü PANEL_GIST_TOKEN'ın gist
+  YAZMA izni ister; yoksa log'a düşer, sınır/tekrar kontrolü o gün tutmaz.
+  Antrenman "15 dk önce" yalnızca dış zamanlayıcının tetiklediği dakikalarda çalışır
+  (12:00 → 12:15 antrenmanı); önce-saatinde tetik yoksa dilim saatinde gider.
+- [x] 6. `b80f687` Diğer kartları iki temada 375px'te tarandı (taşma yok); telefonda
+  küçük dokunma alanları büyütüldü, İş Başvuruları sayaçları tek satır. Kariyer davranışı
+  doğrulandı (gizle/geri al, Başvurdum, ret ✗, PDF'de uzun tire yok). NOT: etkin kota
+  feed'den gelir (`jobs_feed.QUOTA` = 3/3/3/3, 23 Eyl isteği); panelin `IS_KOTA`
+  5/3/1/1'i yalnızca eski feed için yedek. Dokunulmadı.
+- [x] 7. Doğrulama: iframe + Date mock ile 30 Kas-6 Ara, 12:20 ve 20:30, iki tema,
+  4 sekme: konsol hatası yok, 375px ve 1280px'te taşma yok. Akışlar: başlat, set kaydı +
+  geri al, dinlenme, Temiz, varyasyon, Nasıl yapılır, hareketi atla, duraklat → Sürdür,
+  yenilemede kaybolmama (seans açık ve kapalı), bitir (onaylı), Atla (yoklama skip),
+  A1/A2, plaka (kurulamaz → en yakın), Öneriyi kullan, öğün Yedim/geri al/Atladım/
+  Düzenle/serbest önizleme/favori, su +250/geri al/özel, Geçmiş 3 filtre. Bulunan hata
+  düzeltildi: atlanan antrenman kompakt kartta "Başlat" gösteriyordu. localhost:8897 ve
+  :8899 test verisi silindi (senkron kapalıydı, gist'e dokunulmadı).
+  Aşama 5-7, aynı anda gelen `c78a2bd` + `19ab46b` (yeni set/yemek/su/Geçmiş
+  ekranları) üstüne rebase edildi ve 7 gün + akışlar yeni ekranlarla tekrar koşuldu.
 
 Bilinen küçük işler: Alışkanlık 'Su hedefi' hâlâ program bardak hedefine bakıyor
 (`waterGoalFor`), kullanıcı hedefini okumuyor. `.wglass` CSS artık kullanılmıyor.

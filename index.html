@@ -8541,6 +8541,9 @@ function renderKompakt(){
   if(muaf)aDurum='Bugün muaf';
   else if(!agir)aDurum=gunBugun().title;
   else if(sess.bitti)aDurum='Bitti · '+sess.bitti+' · '+biten+'/'+ex.length;
+  /* Yoklamada atlandıysa (Atla / Bugün yapamadım) Başlat önerilmez — 1 Ara'ya
+     kadar atlanan gün "7 hareket · Başlat" diye kalıyordu. */
+  else if(!(sess.on||sess.bas)&&(()=>{const si=antSlotIdx();return si>-1&&yok[si]&&yok[si].a==='skip';})())aDurum='Atlandı · '+ex.length+' hareket';
   else if(sess.on||sess.bas){aDurum='Sürüyor · '+biten+'/'+ex.length+' hareket';aBtn='<button class="k-btn" data-kp="antSur">Sürdür</button>';}
   else{aDurum=ex.length+' hareket';aBtn='<button class="k-btn" data-kp="antBas">Başlat</button>';}
   /* öğün */
