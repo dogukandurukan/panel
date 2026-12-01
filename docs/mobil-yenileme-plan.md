@@ -100,6 +100,10 @@ bildirim test edilemez, uygulama içi akışlar edilir.
   :8899 test verisi silindi (senkron kapalıydı, gist'e dokunulmadı).
   Aşama 5-7, aynı anda gelen `c78a2bd` + `19ab46b` (yeni set/yemek/su/Geçmiş
   ekranları) üstüne rebase edildi ve 7 gün + akışlar yeni ekranlarla tekrar koşuldu.
+  Son tur (40f2a51 üstünde, Hatırlatmalar/Kariyer mockup düzeni dahil): 7 gün × 12:20/20:30
+  × iki tema × 4 sekme + Diğer'in 10 alt sekmesi, 375px ve 1280px — hata ve taşma yok.
+  İki düzeltme: A1/A2'de set kaydı ekranı eşe geçirince Geri al görünmüyordu (artık
+  toast'ta); akşam özetinde 250 ml JS'te 0,3 L, Python'da 0,2 L yazılıyordu (ikisi de 0,25 L).
 
 Bilinen küçük işler: Alışkanlık 'Su hedefi' hâlâ program bardak hedefine bakıyor
 (`waterGoalFor`), kullanıcı hedefini okumuyor. `.wglass` CSS artık kullanılmıyor.

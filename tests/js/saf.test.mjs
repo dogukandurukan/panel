@@ -73,4 +73,5 @@ test('akşam özeti: kaydedilmiş öğün listelenmez',()=>{
   assert.deepEqual(H.eksikKayitlar(oz,'2026-12-02',1260),['1 öğün (Öğle)','su 1,5 / 3 L','antrenman']);
   assert.deepEqual(H.eksikKayitlar(oz,'2026-12-03',1260),['bugün panelde kayıt yok']);
   assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[3000,3000],ant:{plan:1,bitti:1}},'x',1260),[]);
+  assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[250,3500]},'x',1260),['su 0,25 / 3,5 L']);
 });

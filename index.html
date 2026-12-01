@@ -1862,7 +1862,7 @@ function eksikKayitlar(oz,tarih,suAn){
   if(!oz||oz.tarih!==tarih)return ['bugün panelde kayıt yok'];
   const out=[],og=(oz.ogun||[]).filter(o=>o&&o[2]!=='yedi'&&o[2]!=='atla'&&!(typeof o[1]==='number'&&o[1]>suAn)).map(o=>String(o[0]));
   if(og.length)out.push(og.length+' öğün ('+og.join(', ')+')');
-  const su=oz.su||[],L=x=>String(Math.round(x/100)/10).replace('.',',');
+  const su=oz.su||[],L=x=>String(Math.round(x/10)/100).replace('.',',');
   if(su.length>1&&sf(su[1])>0&&sf(su[0])<sf(su[1]))out.push('su '+L(sf(su[0]))+' / '+L(sf(su[1]))+' L');
   const a=oz.ant||{};if(a.plan&&!a.bitti&&!a.atla)out.push('antrenman');
   return out;
@@ -3372,6 +3372,9 @@ async function sessSetKaydet(kg,tekrar){
     metin:'Set kaydedildi · '+(kg||'—')+' kg × '+(tekrar||'—')};
   setTimeout(sessGeriAlKapat,SS_GERI_MS+50);
   await saveSess();renderEx();renderWtLog();renderBars();
+  /* A1/A2'de ekran eşe geçince set ekranındaki Geri al kutusu (yalnızca aynı
+     harekette çizilir) görünmüyordu; geri alma toast'ta sunulur (1 Ara). */
+  if(sess.i!==i)toastGoster(ssGeri.metin+' · sıra: '+ex[sess.i][0],{ad:'Geri al',f:sessGeriAl});
 }
 
 /* ===== EFOR ETİKETİ (kolay / zordu) =====

@@ -400,7 +400,7 @@ def eksik_kayitlar(oz, gun_anahtari, su_an, spor_var):
         try:
             ml, hedef = float(su[0]), float(su[1])
             if hedef > 0 and ml < hedef:
-                f = lambda x: (f"{x / 1000:.1f}".rstrip("0").rstrip(".")).replace(".", ",")
+                f = lambda x: (f"{x / 1000:.2f}".rstrip("0").rstrip(".")).replace(".", ",")
                 out.append(f"su {f(ml)} / {f(hedef)} L")
         except (TypeError, ValueError):
             pass

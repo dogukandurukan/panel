@@ -117,6 +117,10 @@ class EksikTest(unittest.TestCase):
         self.assertIn("su 1,5 / 3 L", s)
         self.assertIn("antrenman", s)
 
+    def test_su_kucuk_miktar(self):
+        oz = {"tarih": GUN, "su": [250, 3500]}
+        self.assertEqual(PF.eksik_kayitlar(oz, GUN, 21 * 60, False), ["su 0,25 / 3,5 L"])
+
     def test_hepsi_tamam_bos(self):
         oz = {"tarih": GUN, "ogun": [["Öğle", 780, "yedi"]], "su": [3000, 3000],
               "ant": {"plan": 1, "bitti": 1}}
