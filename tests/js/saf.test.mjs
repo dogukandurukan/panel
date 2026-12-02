@@ -1,0 +1,77 @@
+// index.html içindeki SAF-BAŞ / SAF-SON bloğunu sınar. Bağımlılıksız: node --test tests/js
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
+assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala};')();
+const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
+
+test('su göçü idempotent',()=>{
+  assert.deepEqual(S.suGoc(null,4),{log:[{t:0,ml:1000,g:1}],goc:true});
+  assert.deepEqual(S.suGoc(null,0),{log:[],goc:false});
+  const l=[{t:5,ml:500}];assert.equal(S.suGoc(l,4).log,l);assert.equal(S.suGoc(l,4).goc,false);
+});
+test('plaka: tam kurulabilen',()=>{
+  assert.deepEqual(S.plakaHesap(60,20,P).taraf,[20]);
+  assert.deepEqual(S.plakaHesap(62.5,20,P).taraf,[20,1.25]);
+  assert.deepEqual(S.plakaHesap(20,20,P).taraf,[]);
+  assert.deepEqual(S.plakaHesap(172.5,20,P).taraf,[25,20,15,10,5,1.25]);
+});
+test('plaka: eldekiyle kurulamaz -> en yakın alt/üst',()=>{
+  const r=S.plakaHesap(61,20,P);assert.equal(r.hata,'kurulamaz');assert.equal(r.alt,60);assert.equal(r.ust,62.5);
+  const t=S.plakaHesap(200,20,P);assert.equal(t.hata,'kurulamaz');assert.equal(t.alt,177.5);assert.equal(t.ust,null);
+  assert.equal(S.plakaHesap(15,20,P).hata,'hafif');
+  assert.equal(S.plakaHesap(60,0,P).hata,'bar');
+});
+test('plaka: tek parça plaka bir tarafa yetmez',()=>{
+  const r=S.plakaHesap(40,20,{10:1});assert.equal(r.hata,'kurulamaz');
+});
+test('ulaşılabilir + kademe',()=>{
+  const l=S.ulasilabilir('bb',{bar:20,plakalar:{10:2,5:2}});assert.deepEqual(l,[20,30,40,50]);
+  assert.deepEqual(S.ulasilabilir('db',{dambil:[10,12.5,10,15]}),[10,12.5,15]);
+  assert.deepEqual(S.ulasilabilir('mk',{makineAdim:5,makineMax:20}),[5,10,15,20]);
+  assert.deepEqual(S.ulasilabilir('mk',{makineAdim:5,makine:{'Leg press':[40,20,60]}},'Leg press'),[20,40,60]);
+  assert.equal(S.ulasilabilir('bb',{}),null);
+  assert.equal(S.kgKademe([20,30,40],30,1,2.5),40);assert.equal(S.kgKademe([20,30,40],30,-1,2.5),20);
+  assert.equal(S.kgKademe(null,30,1,2.5),32.5);
+});
+test('artış izni: verilmeyen geri bildirim temiz sayılmaz',()=>{
+  assert.equal(S.artisIzni([{rep:8},{rep:8}]).ok,false);
+  assert.equal(S.artisIzni([{rep:8,g:'temiz'},{rep:8,g:'temiz'}]).ok,true);
+  assert.equal(S.artisIzni([{rep:8},{rep:8,g:'temiz'}]).ok,true);
+  assert.equal(S.artisIzni([{rep:8,g:'form'},{rep:8,g:'temiz'}]).ok,false);
+});
+test('öneri',()=>{
+  const ar={set:3,lo:6,hi:10},liste=[50,52.5,55,57.5,60,62.5];
+  assert.equal(S.oneriHesap({ar,recete:0,liste}),null);
+  const r1=S.oneriHesap({ar,recete:60,liste,artis:{eski:57.5}});assert.equal(r1.kg,60);
+  const r2=S.oneriHesap({ar,recete:60,liste,son:[{kg:60,rep:8,g:'agri'}]});assert.equal(r2.kg,52.5);assert.match(r2.neden,/ağrı/);
+  const r3=S.oneriHesap({ar,recete:60,liste,son:[{kg:60,rep:8,g:'form'}]});assert.equal(r3.kg,57.5);
+  const r4=S.oneriHesap({ar,recete:60,liste,son:[{kg:60,rep:10},{kg:60,rep:10},{kg:60,rep:10}]});assert.equal(r4.kg,60);assert.match(r4.neden,/artış önerilmez/);
+  const r5=S.oneriHesap({ar,recete:60,liste,bugun:[{kg:60,rep:5}]});assert.equal(r5.kg,57.5);
+  const r6=S.oneriHesap({ar,recete:60,liste,bugun:[{kg:60,rep:8,g:'temiz'}]});assert.equal(r6.kg,60);assert.equal(r6.tekrar,8);
+});
+test('öğün kalemleri: belirsiz miktar boş kalır',()=>{
+  const l=S.ogunParcala('150g ızgara tavuk + 2 dilim ekmek, salata ve 1 yk zeytinyağı');
+  assert.deepEqual(l,[{miktar:'150g',ad:'ızgara tavuk'},{miktar:'2 dilim',ad:'ekmek'},{miktar:'',ad:'salata'},{miktar:'1 yk',ad:'zeytinyağı'}]);
+  assert.deepEqual(S.ogunParcala('Menemen (3 yumurta, 1 yk zeytinyağı)'),[{miktar:'',ad:'Menemen (3 yumurta, 1 yk zeytinyağı)'}]);
+  assert.deepEqual(S.ogunParcala(''),[]);
+});
+
+const H=new Function(html.slice(a,b)+';return {hatAyarNormal,eksikKayitlar,HAT_OZET_SAAT};')();
+test('hatırlatma ayarı: varsayılan ve kırpma (push_feed.ayar_normal aynası)',()=>{
+  assert.deepEqual(H.hatAyarNormal(null),{antOnceDk:0,aksam:'',sessizBas:'',sessizSon:'',ust:0});
+  const x=H.hatAyarNormal({antOnceDk:'999',aksam:'19:13',ust:-3,sessizBas:'23:00',sessizSon:'23:00'});
+  assert.equal(x.antOnceDk,120);assert.equal(x.aksam,'');assert.equal(x.ust,0);assert.equal(x.sessizBas,'');
+  const y=H.hatAyarNormal({aksam:'21:30',sessizBas:'23:00',sessizSon:'07:30',ust:'5'});
+  assert.equal(y.aksam,'21:30');assert.equal(y.sessizSon,'07:30');assert.equal(y.ust,5);
+});
+test('akşam özeti: kaydedilmiş öğün listelenmez',()=>{
+  const oz={tarih:'2026-12-02',ogun:[['Kahvaltı',540,'yedi'],['Öğle',780,''],['Ara',960,'atla'],['Gece',1350,'']],su:[1500,3000],ant:{plan:1}};
+  assert.deepEqual(H.eksikKayitlar(oz,'2026-12-02',1260),['1 öğün (Öğle)','su 1,5 / 3 L','antrenman']);
+  assert.deepEqual(H.eksikKayitlar(oz,'2026-12-03',1260),['bugün panelde kayıt yok']);
+  assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[3000,3000],ant:{plan:1,bitti:1}},'x',1260),[]);
+  assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[250,3500]},'x',1260),['su 0,25 / 3,5 L']);
+});
