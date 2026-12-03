@@ -3760,7 +3760,10 @@ function renderSess(el,ex){
       (v?'<button class="vchip" data-var="">Programdakine dön</button>':'')+'</div></details>';
     /* kg / tekrar seçicileri (telefonda yerel tekerlek) */
     const adim=kgAdim(ad),k0=num(kgOner)||0;
-    let kl=kgListe&&kgListe.length?kgListe.slice():(()=>{const l=[];const bas=Math.max(0,k0-adim*12);for(let x=bas;x<=k0+adim*12+1e-9;x+=adim)l.push(Math.round(x*100)/100);return l;})();
+    /* Ekipman listesi yoksa: 0'dan türün makul tavanına kadar (3 Ara). Eskiden
+       k0±12 kademeydi; geçmişi olmayan harekette liste 30 kg'da bitiyordu. */
+    const TAVAN={bb:200,mk:200,db:60,vc:60};
+    let kl=kgListe&&kgListe.length?kgListe.slice():(()=>{const l=[];const ust=Math.max(TAVAN[ekTur]||100,k0+adim*12);for(let x=0;x<=ust+1e-9;x+=adim)l.push(Math.round(x*100)/100);return l;})();
     if(k0&&!kl.some(x=>Math.abs(x-k0)<1e-6)){kl.push(k0);kl.sort((a,b)=>a-b);}
     const birim=ekTur==='db'?' kg / el':' kg';
     const r0=num(repOner)||0,rl=[];for(let x=1;x<=30;x++)rl.push(x);
@@ -4638,7 +4641,17 @@ function mealBoy(t){
   const h=t.scrollHeight;
   if(h>0)t.style.height=h+'px';
 }
-function mealBoyHepsi(){document.querySelectorAll('.meal-text').forEach(mealBoy);}
+/* 3 Ara: sekme açılışını yavaşlatıyordu (masaüstünde ilk açılış ~370 ms). Her
+   kutu için yaz-oku sırası sayfayı baştan ölçtürüyordu; kutular da çoğunlukla
+   kapalı <details> ya da gizli sekmedeydi (ölçülemez, boşuna). Artık yalnızca
+   görünür kutular, önce hepsi yazılıp sonra hepsi okunarak (tek ölçüm). */
+function mealBoyHepsi(){
+  const l=[...document.querySelectorAll('.meal-text')].filter(t=>t.isConnected&&!t.closest('details:not([open]),[hidden],.alt-gizli'));
+  if(!l.length)return;
+  l.forEach(t=>{t.style.height='auto';});
+  const h=l.map(t=>t.scrollHeight);
+  l.forEach((t,i)=>{if(h[i]>0)t.style.height=h[i]+'px';});
+}
 
 function renderMeals(){const el=document.getElementById('mealList');el.innerHTML='';
   meals.forEach((m,i)=>{const rc=recipeFor(m.text);const open=!!openRec[i];const d=document.createElement('div');d.className='meal';
@@ -5802,6 +5815,12 @@ function gridDizBir(gid){
   const kartlar=gridKart[gid].filter(k=>!k.hidden);
   /* Grup gridleri 2-3 kartlık: sütun sayısı kart sayısını geçmesin. */
   const n=Math.max(1,Math.min(gridSutun(),kartlar.length));
+  /* 3 Ara: telefonda (tek sütun) kartlar zaten sırayla tek sütundaysa yeniden
+     sökülüp takılmaz — her sekme geçişinde bütün sekmeyi yeniden çizdiriyordu. */
+  if(n===1&&g.children.length===1&&g.firstChild.className==='gcol'){
+    const c=g.firstChild.children;
+    if(c.length===gridKart[gid].length&&gridKart[gid].every((k,i)=>c[i]===k))return;
+  }
   g.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';
   g.innerHTML='';
   const kol=[];
