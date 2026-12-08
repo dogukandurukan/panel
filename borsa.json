@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 03:12",
+  "updated": "2026-12-08 09:00",
   "sinyaller": [
     {
       "code": "ALARK",
@@ -433,7 +433,7 @@
         "rsiTxt": "nötr",
         "rsi": 32.5,
         "volat": 1.8,
-        "volRatio": 0.8
+        "volRatio": 0.81
       },
       "teknik": {
         "durum": "notr",
@@ -465,7 +465,7 @@
         "rsiTxt": "nötr",
         "rsi": 31.8,
         "volat": 10.2,
-        "volRatio": 0.84
+        "volRatio": 0.85
       },
       "teknik": {
         "durum": "notr",
@@ -497,7 +497,7 @@
         "rsiTxt": "nötr",
         "rsi": 48.6,
         "volat": 2.7,
-        "volRatio": 0.65
+        "volRatio": 0.68
       },
       "teknik": {
         "durum": "notr",
@@ -529,7 +529,7 @@
         "rsiTxt": "nötr",
         "rsi": 43.1,
         "volat": 5.3,
-        "volRatio": 2.16
+        "volRatio": 2.17
       },
       "teknik": {
         "durum": "notr",
@@ -552,19 +552,19 @@
   "world_idx": [
     {
       "code": "XU100.IS",
-      "price": "10,922.50",
-      "chg": "+0.32%",
-      "avg1w": "11,000.76",
-      "avg1m": "11,292.34",
+      "price": "10,692.40",
+      "chg": "-2.11%",
+      "avg1w": "10,950.26",
+      "avg1m": "11,254.71",
       "name": "BIST 100",
-      "hist": [13458.1, 13410.5, 13687.9, 13703.1, 13798.8, 13779.4, 13811.6, 13704.5, 14110.1, 14132.2, 14172.3, 14132.1, 14128.0, 14459.0, 14396.5, 14514.8, 14501.5, 14473.4, 14610.9, 14575.5, 14641.6, 14334.1, 14229.0, 14050.6, 13932.5, 14012.4, 14151.6, 14405.3, 14505.5, 14393.9, 14467.3, 14235.8, 13892.3, 13122.6, 13509.8, 13284.4, 13337.7, 13198.8, 13251.9, 12888.3, 12899.4, 12592.8, 12290.6, 11947.2, 12249.0, 12270.2, 12443.9, 12374.3, 12122.9, 12213.6, 12266.0, 12150.7, 12250.7, 12118.3, 12070.2, 11721.7, 11430.1, 11797.7, 11577.1, 11220.4, 11117.0, 11152.0, 11151.0, 11165.4, 10759.6, 10961.7, 11023.6, 11478.1, 11333.3, 11482.6, 11712.7, 11661.9, 11666.4, 11811.2, 11842.8, 11841.8, 11661.0, 11477.4, 11400.1, 11131.3, 11104.4, 10965.9, 10655.7, 10743.1, 10977.0, 10944.9, 11140.6, 11107.6, 10888.2, 10922.5],
-      "histD": ["07-31", "08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04"],
+      "hist": [13410.5, 13687.9, 13703.1, 13798.8, 13779.4, 13811.6, 13704.5, 14110.1, 14132.2, 14172.3, 14132.1, 14128.0, 14459.0, 14396.5, 14514.8, 14501.5, 14473.4, 14610.9, 14575.5, 14641.6, 14334.1, 14229.0, 14050.6, 13932.5, 14012.4, 14151.6, 14405.3, 14505.5, 14393.9, 14467.3, 14235.8, 13892.3, 13122.6, 13509.8, 13284.4, 13337.7, 13198.8, 13251.9, 12888.3, 12899.4, 12592.8, 12290.6, 11947.2, 12249.0, 12270.2, 12443.9, 12374.3, 12122.9, 12213.6, 12266.0, 12150.7, 12250.7, 12118.3, 12070.2, 11721.7, 11430.1, 11797.7, 11577.1, 11220.4, 11117.0, 11152.0, 11151.0, 11165.4, 10759.6, 10961.7, 11023.6, 11478.1, 11333.3, 11482.6, 11712.7, 11661.9, 11666.4, 11811.2, 11842.8, 11841.8, 11661.0, 11477.4, 11400.1, 11131.3, 11104.4, 10965.9, 10655.7, 10743.1, 10977.0, 10944.9, 11140.6, 11107.6, 10888.2, 10922.5, 10692.4],
+      "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 39.9,
+        "rsi": 35.4,
         "volat": 1.5,
-        "volRatio": 0.62
+        "volRatio": 0.8
       },
       "teknik": {
         "durum": "notr",
@@ -573,7 +573,7 @@
         "olaylar": [],
         "kisa": [],
         "trend": "düşüş",
-        "rsi": 39.9,
+        "rsi": 35.4,
         "destek": 10655.7,
         "direnc": 11842.8,
         "senaryo": {
@@ -597,7 +597,7 @@
         "rsiTxt": "nötr",
         "rsi": 41.7,
         "volat": 1.9,
-        "volRatio": 0.62
+        "volRatio": 0.98
       },
       "teknik": {
         "durum": "notr",
@@ -630,7 +630,7 @@
         "rsiTxt": "nötr",
         "rsi": 41.6,
         "volat": 2.7,
-        "volRatio": 0.85
+        "volRatio": 0.92
       },
       "teknik": {
         "durum": "notr",
@@ -651,19 +651,19 @@
     },
     {
       "code": "^GDAXI",
-      "price": "25,917.05",
-      "chg": "+0.40%",
-      "avg1w": "25,692.69",
-      "avg1m": "25,783.04",
+      "price": "25,799.36",
+      "chg": "-0.45%",
+      "avg1w": "25,777.83",
+      "avg1m": "25,782.04",
       "name": "DAX",
-      "hist": [26001.31, 26202.35, 26126.3, 26140.13, 26319.45, 26323.88, 26391.42, 26331.07, 26299.74, 26440.31, 26338.61, 26128.36, 26091.33, 25983.04, 26136.56, 26106.6, 26266.14, 26285.96, 26367.24, 26569.99, 26258.11, 25970.11, 25839.33, 26003.32, 26046.4, 26006.53, 26007.63, 25576.45, 25361.15, 25568.56, 25440.81, 25402.28, 25537.75, 25716.71, 25304.06, 25575.01, 25578.85, 25410.63, 25266.53, 25408.64, 25374.42, 25399.21, 25199.19, 24939.35, 25231.2, 25254.21, 25449.19, 25104.36, 24806.97, 25087.27, 25277.68, 25259.9, 25298.61, 25382.62, 25622.61, 25319.77, 25304.42, 25645.04, 25371.75, 25181.65, 25410.84, 25590.77, 25704.02, 26039.68, 25818.21, 25981.09, 25864.62, 26437.67, 26325.01, 25820.36, 26267.19, 26347.45, 26662.77, 26771.88, 26749.95, 26598.64, 26045.37, 25736.24, 25463.81, 24802.78, 25337.27, 25017.81, 24702.13, 25215.52, 25441.24, 25373.68, 25558.8, 25801.24, 25812.68, 25917.05],
-      "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04"],
+      "hist": [26202.35, 26126.3, 26140.13, 26319.45, 26323.88, 26391.42, 26331.07, 26299.74, 26440.31, 26338.61, 26128.36, 26091.33, 25983.04, 26136.56, 26106.6, 26266.14, 26285.96, 26367.24, 26569.99, 26258.11, 25970.11, 25839.33, 26003.32, 26046.4, 26006.53, 26007.63, 25576.45, 25361.15, 25568.56, 25440.81, 25402.28, 25537.75, 25716.71, 25304.06, 25575.01, 25578.85, 25410.63, 25266.53, 25408.64, 25374.42, 25399.21, 25199.19, 24939.35, 25231.2, 25254.21, 25449.19, 25104.36, 24806.97, 25087.27, 25277.68, 25259.9, 25298.61, 25382.62, 25622.61, 25319.77, 25304.42, 25645.04, 25371.75, 25181.65, 25410.84, 25590.77, 25704.02, 26039.68, 25818.21, 25981.09, 25864.62, 26437.67, 26325.01, 25820.36, 26267.19, 26347.45, 26662.77, 26771.88, 26749.95, 26598.64, 26045.37, 25736.24, 25463.81, 24802.78, 25337.27, 25017.81, 24702.13, 25215.52, 25441.24, 25373.68, 25558.8, 25801.24, 25812.68, 25917.05, 25799.36],
+      "histD": ["08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07"],
       "ind": {
         "ma": "MA20 & MA50 üstünde (yukarı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 53.9,
-        "volat": 1.5,
-        "volRatio": 0.84
+        "rsi": 52.0,
+        "volat": 1.4,
+        "volRatio": 0.79
       },
       "teknik": {
         "durum": "notr",
@@ -672,7 +672,7 @@
         "olaylar": [],
         "kisa": [],
         "trend": "yükseliş",
-        "rsi": 53.9,
+        "rsi": 52.0,
         "destek": 24702.13,
         "direnc": 26771.88,
         "senaryo": {
@@ -684,54 +684,46 @@
     },
     {
       "code": "BZ=F",
-      "price": "89.26",
-      "chg": "-2.59%",
-      "avg1w": "92.79",
-      "avg1m": "93.30",
+      "price": "89.75",
+      "chg": "-0.16%",
+      "avg1w": "91.91",
+      "avg1m": "92.92",
       "name": "Brent",
-      "hist": [90.12, 83.77, 79.36, 79.45, 82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.26],
-      "histD": ["07-31", "08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07"],
+      "hist": [83.77, 79.36, 79.45, 82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 89.75],
+      "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 36.2,
+        "rsi": 36.9,
         "volat": 1.9,
-        "volRatio": 0.0
+        "volRatio": 0.07
       },
       "teknik": {
-        "durum": "olasi_satis",
-        "ad": "olası satış",
-        "puan": -2,
-        "olaylar": [
-          "son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
-        ],
-        "kisa": [
-          "dip kırılımı"
-        ],
+        "durum": "notr",
+        "ad": "nötr",
+        "puan": -1,
+        "olaylar": [],
+        "kisa": [],
         "trend": "düşüş",
-        "rsi": 36.2,
-        "destek": 89.26,
-        "direnc": 89.37,
+        "rsi": 36.9,
+        "destek": 89.37,
+        "direnc": 95.84,
         "senaryo": {
-          "yukari": "89.37 üstünde kapanış yükselişi teyit eder",
-          "asagi": "89.26 altında kapanış zayıflık işareti"
+          "yukari": "95.84 üstünde kapanış yükselişi teyit eder",
+          "asagi": "89.37 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend düşüş · son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
+        "ozet": "Trend düşüş"
       }
     }
   ],
   "gold": {
-    "price": "6,244.52",
-    "chg": "+0.70%"
+    "price": "6,247.32",
+    "chg": "+0.71%"
   },
   "news": [
     {
       "t": "🟢 OYAK Çimento'nun 1997'den bu yana temettü ve bedelsiz...  (Hisse.net)",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTTEtbll0WThRRVZGWE41UTVyRHdwVUg5M3dnenBmZEd2Vm9pQ1NiR2MzekRtT2JTSVNzSzZWTUNhSXhydUhqQ3NFcXQwQUFkY0JDSDNiZ2RhSGVzVHVhanNUQV8zU0RiNWwzdnVHenJJR3ZhVVdna3FjRTgyMU9EMXkzLTFfZjFZVml3bklWT3V2cWcwVDNUQUdja2x4ZHhBOUHSAaIBQVVfeXFMTU0xLW5ZdFk4UUVWRlhONVE1ckR3cFVIOTN3Z3pwZmRHdlZvaUNTYkdjM3pEbU9iU0lTc0s2Vk1DYUl4cnVIakNzRXF0MEFBZGNCQ0gzYmdkYUhlc1R1YWpzVEFfM1NEYjVsM3Z1R3pySUd2YVVXZ2txY0U4MjFPRDF5My0xX2YxWVZpd25JVk91dnFnMFQzVEFHY2tseGR4QTlB?oc=5"
-    },
-    {
-      "t": "🟢 Oyak Çimento pazartesi günü nakit temettü ödemesi yapacak, pay başına kaç Lira ödenecek  (Para Ajansı)",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVm96Nlh5a1BYR0M0cUwwLTEtMU1hQXVZNFlpNkVyY0dzUWFFTXdOZzNZdGRtZWJLWkIxZHIxcEJfN1NUbEYyLXZtYU96YWV3Rm9SMXJjZ01TcnluaTc1UWQ4Q3FyUGRnMnpjSlpfQlNuMUFkbHNkZXczMXNoeWc3MDFaLUVIT240SjF6d3AyMFBuUHdVb2wzOXRQdzZNMFpncTVaMjNXRWQ4Qmd1ZkN1NGR6MFQ1ZXdiN2ZBNVFyZEFTM2NSeVVQWUdhemV0QQ?oc=5"
     },
     {
       "t": "⚪ TOASO Hisse Senedi Fiyatı ve Grafiği - Tofaş Türk Otomobil Fabrikası A.Ş.  (Sanayi Gazetesi)",
@@ -748,20 +740,20 @@
       "link": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🌍 Arrest of wildlife reserve head sparks debate over conservation in Kenya  (Guardian World)",
-      "link": "https://www.theguardian.com/environment/2026/dec/04/justin-heath-ol-pejeta-conservancy-kenya-arrested-rhino-deaths-aoe"
+      "t": "🌍 ‘My goal is to get to Saudi Arabia’: the east Africans trapped in Yemen  (Guardian World)",
+      "link": "https://www.theguardian.com/world/2026/dec/08/my-goal-is-to-get-to-saudi-arabia-the-east-africans-trapped-in-yemen"
     },
     {
-      "t": "🌍 More than 100 states pledge to uphold rules of war at Jordan conference  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference?traffic_source=rss"
+      "t": "🌍 ICE officer kicked in head as their suspect escapes  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/8/ice-officer-kicked-in-head-as-their-suspect-escapes?traffic_source=rss"
     },
     {
-      "t": "🌍 A Palestinian journalist started an online TV show with Gaza's children  (NPR World)",
-      "link": "https://www.npr.org/2026/12/07/nx-s1-6034586/a-palestinian-journalist-started-an-online-tv-show-with-gazas-children"
+      "t": "🌍 As Germany's far-right AfD prepares to govern its first state, resistance is growing  (NPR World)",
+      "link": "https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund"
     },
     {
-      "t": "🌍 Vatican lights up Christmas tree and unveils Nativity scene in St Peter's Square  (Euronews)",
-      "link": "https://www.euronews.com/video/2026/12/07/vatican-lights-up-christmas-tree-and-unveils-nativity-scene-in-st-peters-square"
+      "t": "🌍 Trump to use $300mn TikTok settlement to fund construction of triumphal arch in Washington  (Euronews)",
+      "link": "https://www.euronews.com/2026/12/08/trump-to-use-300mn-tiktok-settlement-to-fund-construction-of-triumphal-arch-in-washington"
     },
     {
       "t": "🌍 Will Balochistan militancy harm Pakistan's foreign investment push?  (DW)",
@@ -770,24 +762,24 @@
   ],
   "tr": [
     {
-      "t": "🇹🇷 İran Dışişleri Bakanı Abbas Arakçi: Ne savaş ne barış durumu sürdürülemez  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/iran-disisleri-bakani-abbas-arakci-ne-savas-ne-baris-durumu-surdurulemez-965756.html"
+      "t": "🇹🇷 Michael Jackson'ın ikonik Thriller ceketi açık artırma rekoru kırarak 13,3 milyon dolara satıldı  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/michael-jacksonin-ikonik-thriller-ceketi-acik-artirma-rekoru-kirarak-133-milyon-dolara-satildi-965779.html"
     },
     {
       "t": "🇹🇷 Bütçe görüşmelerinin ilk gününde neler yaşandı, hangi mesajlar öne çıktı?  (BBC Türkçe)",
       "link": "https://www.bbc.com/turkce/articles/cqvg20j88lrno?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Terkos Gölü'nden acı haber  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/3-kisi-terkos-golu-nde-kayboldu-3933129"
+      "t": "🇹🇷 Bekir Bozdağ hayatını kaybetti  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/son-dakika-bekir-bozdag-hayatini-kaybetti-3933157"
     },
     {
-      "t": "🇹🇷 Terkos Gölü’nde tekne alabora oldu. Balık tutmaya giden 3 kişiden birinin cansız bedeni bulundu  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/terkos-golunde-tekne-alabora-oldu-balik-tutmaya-giden-3-kisiden-birinin-cansiz-bedeni-bulundu-1754415"
+      "t": "🇹🇷 Siyasilerden Bekir Bozdağ için taziye mesajları. \"Vakur duruşu her daim saygıyla anılacak\"  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/siyasilerden-bekir-bozdag-icin-taziye-mesajlari-vakur-durusu-her-daim-saygiyla-anilacak-1754434"
     },
     {
-      "t": "🇹🇷 Birçok ilde eğitime kar molası  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/turkiye/bircok-ilde-egitime-kar-molasi-965754.html"
+      "t": "🇹🇷 Diyarbakır'da FETÖ operasyonunda 4 tutuklama  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/turkiye/diyarbakirda-feto-operasyonunda-4-tutuklama-965778.html"
     },
     {
       "t": "🇹🇷 Eisenkot'un 'kumarı' İsrail'in yeni başbakanı olmasını sağlayabilir mi?  (BBC Türkçe)",
@@ -797,23 +789,22 @@
   "_teshis": {
     "dunya": [
       "BBC World: 33 öğe / 2 alındı / 0 elendi | ilk: Eisenkot in talks to broaden coalition ahead of vote that wo",
-      "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Arrest of wildlife reserve head sparks debate over conservat",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: More than 100 states pledge to uphold rules of war at Jordan",
-      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: A Palestinian journalist started an online TV show with Gaza",
-      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Vatican lights up Christmas tree and unveils Nativity scene ",
+      "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: ‘My goal is to get to Saudi Arabia’: the east Africans trapp",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: ICE officer kicked in head as their suspect escapes",
+      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: As Germany's far-right AfD prepares to govern its first stat",
+      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Trump to use $300mn TikTok settlement to fund construction o",
       "DW: 11 öğe / 2 alındı / 0 elendi | ilk: Will Balochistan militancy harm Pakistan's foreign investmen",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
       "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
-      "TRT Haber: 50 öğe / 2 alındı / 1 elendi | ilk: Üç aylar perşembe başlıyor, ilk gecesinde Regaip Kandili idr",
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Michael Jackson'ın ikonik Thriller ceketi açık artırma rekor",
       "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Bütçe görüşmelerinin ilk gününde neler yaşandı, hangi mesajl",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Terkos Gölü'nden acı haber",
-      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Terkos Gölü’nde tekne alabora oldu. Balık tutmaya giden 3 ki",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Bekir Bozdağ hayatını kaybetti",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Siyasilerden Bekir Bozdağ için taziye mesajları. \"Vakur duru",
       "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
     ],
-    "hisse": "4 başlık geldi, 0 elendi",
+    "hisse": "3 başlık geldi, 0 elendi",
     "hisse_ham": [
       "OYAK Çimento'nun 1997'den bu yana temettü ve bedelsiz...",
-      "Oyak Çimento pazartesi günü nakit temettü ödemesi yapacak, pay başına ",
       "TOASO Hisse Senedi Fiyatı ve Grafiği - Tofaş Türk Otomobil Fabrikası A",
       "Astor Enerji'nin patronu Feridun Geçgel Forbes listesinde zirveden dib"
     ]
