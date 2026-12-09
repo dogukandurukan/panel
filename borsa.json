@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 01:09",
+  "updated": "2026-12-09 09:00",
   "sinyaller": [
     {
       "code": "ISCTR",
@@ -405,7 +405,7 @@
         "rsiTxt": "nötr",
         "rsi": 55.4,
         "volat": 1.2,
-        "volRatio": 0.9
+        "volRatio": 0.92
       },
       "teknik": {
         "durum": "notr",
@@ -437,7 +437,7 @@
         "rsiTxt": "nötr",
         "rsi": 42.3,
         "volat": 2.1,
-        "volRatio": 0.97
+        "volRatio": 1.0
       },
       "teknik": {
         "durum": "notr",
@@ -533,7 +533,7 @@
         "rsiTxt": "nötr",
         "rsi": 42.2,
         "volat": 5.3,
-        "volRatio": 1.18
+        "volRatio": 1.2
       },
       "teknik": {
         "durum": "notr",
@@ -556,19 +556,19 @@
   "world_idx": [
     {
       "code": "XU100.IS",
-      "price": "10,692.40",
-      "chg": "-2.11%",
-      "avg1w": "10,950.26",
-      "avg1m": "11,254.71",
+      "price": "10,665.30",
+      "chg": "-0.25%",
+      "avg1w": "10,855.20",
+      "avg1m": "11,204.83",
       "name": "BIST 100",
-      "hist": [13410.5, 13687.9, 13703.1, 13798.8, 13779.4, 13811.6, 13704.5, 14110.1, 14132.2, 14172.3, 14132.1, 14128.0, 14459.0, 14396.5, 14514.8, 14501.5, 14473.4, 14610.9, 14575.5, 14641.6, 14334.1, 14229.0, 14050.6, 13932.5, 14012.4, 14151.6, 14405.3, 14505.5, 14393.9, 14467.3, 14235.8, 13892.3, 13122.6, 13509.8, 13284.4, 13337.7, 13198.8, 13251.9, 12888.3, 12899.4, 12592.8, 12290.6, 11947.2, 12249.0, 12270.2, 12443.9, 12374.3, 12122.9, 12213.6, 12266.0, 12150.7, 12250.7, 12118.3, 12070.2, 11721.7, 11430.1, 11797.7, 11577.1, 11220.4, 11117.0, 11152.0, 11151.0, 11165.4, 10759.6, 10961.7, 11023.6, 11478.1, 11333.3, 11482.6, 11712.7, 11661.9, 11666.4, 11811.2, 11842.8, 11841.8, 11661.0, 11477.4, 11400.1, 11131.3, 11104.4, 10965.9, 10655.7, 10743.1, 10977.0, 10944.9, 11140.6, 11107.6, 10888.2, 10922.5, 10692.4],
-      "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07"],
+      "hist": [13687.9, 13703.1, 13798.8, 13779.4, 13811.6, 13704.5, 14110.1, 14132.2, 14172.3, 14132.1, 14128.0, 14459.0, 14396.5, 14514.8, 14501.5, 14473.4, 14610.9, 14575.5, 14641.6, 14334.1, 14229.0, 14050.6, 13932.5, 14012.4, 14151.6, 14405.3, 14505.5, 14393.9, 14467.3, 14235.8, 13892.3, 13122.6, 13509.8, 13284.4, 13337.7, 13198.8, 13251.9, 12888.3, 12899.4, 12592.8, 12290.6, 11947.2, 12249.0, 12270.2, 12443.9, 12374.3, 12122.9, 12213.6, 12266.0, 12150.7, 12250.7, 12118.3, 12070.2, 11721.7, 11430.1, 11797.7, 11577.1, 11220.4, 11117.0, 11152.0, 11151.0, 11165.4, 10759.6, 10961.7, 11023.6, 11478.1, 11333.3, 11482.6, 11712.7, 11661.9, 11666.4, 11811.2, 11842.8, 11841.8, 11661.0, 11477.4, 11400.1, 11131.3, 11104.4, 10965.9, 10655.7, 10743.1, 10977.0, 10944.9, 11140.6, 11107.6, 10888.2, 10922.5, 10692.4, 10665.3],
+      "histD": ["08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 35.4,
+        "rsi": 34.9,
         "volat": 1.5,
-        "volRatio": 0.8
+        "volRatio": 1.03
       },
       "teknik": {
         "durum": "notr",
@@ -577,7 +577,7 @@
         "olaylar": [],
         "kisa": [],
         "trend": "düşüş",
-        "rsi": 35.4,
+        "rsi": 34.9,
         "destek": 10655.7,
         "direnc": 11842.8,
         "senaryo": {
@@ -601,7 +601,7 @@
         "rsiTxt": "nötr",
         "rsi": 43.6,
         "volat": 1.9,
-        "volRatio": 0.6
+        "volRatio": 0.96
       },
       "teknik": {
         "durum": "notr",
@@ -625,7 +625,7 @@
       "price": "24,026.11",
       "chg": "+0.84%",
       "avg1w": "24,300.19",
-      "avg1m": "24,398.62",
+      "avg1m": "24,398.63",
       "name": "Nasdaq",
       "hist": [25913.9, 26584.99, 26363.44, 26348.35, 26690.62, 26605.36, 26445.45, 26588.49, 26803.03, 26729.16, 26644.91, 26289.71, 26331.09, 26067.17, 26180.46, 25980.19, 26151.3, 26130.2, 26541.35, 26402.42, 26370.89, 26099.77, 26217.83, 26584.06, 26506.99, 26421.41, 26253.34, 26081.72, 26333.04, 26186.41, 25981.57, 25978.43, 26418.3, 26522.54, 27122.09, 27244.28, 26936.04, 26939.37, 27068.72, 26820.38, 26797.54, 26861.06, 26871.6, 27190.86, 27477.31, 27599.79, 27538.69, 27193.34, 27366.17, 27245.9, 27204.38, 26692.87, 26713.03, 26140.03, 26430.89, 26424.82, 26702.86, 26008.86, 25955.34, 26169.38, 26477.81, 26549.85, 26184.72, 25437.0, 25164.31, 25372.01, 25736.51, 24315.0, 24579.43, 25253.14, 25065.87, 25466.19, 25366.09, 25136.27, 24509.76, 24328.38, 24429.88, 23879.2, 22617.73, 24089.56, 23733.54, 23585.8, 24129.5, 24479.21, 24800.05, 24689.01, 24773.02, 24186.78, 23826.04, 24026.11],
       "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08"],
@@ -634,7 +634,7 @@
         "rsiTxt": "nötr",
         "rsi": 43.7,
         "volat": 2.7,
-        "volRatio": 0.8
+        "volRatio": 0.9
       },
       "teknik": {
         "durum": "notr",
@@ -666,7 +666,8 @@
         "ma": "MA20 & MA50 üstünde (yukarı eğilim)",
         "rsiTxt": "nötr",
         "rsi": 51.3,
-        "volat": 1.3
+        "volat": 1.3,
+        "volRatio": 0.78
       },
       "teknik": {
         "durum": "notr",
@@ -687,43 +688,51 @@
     },
     {
       "code": "BZ=F",
-      "price": "90.68",
-      "chg": "+0.88%",
-      "avg1w": "92.09",
-      "avg1m": "92.97",
+      "price": "88.41",
+      "chg": "-2.58%",
+      "avg1w": "90.72",
+      "avg1m": "92.77",
       "name": "Brent",
-      "hist": [83.77, 79.36, 79.45, 82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.68],
-      "histD": ["08-03", "08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08"],
+      "hist": [79.36, 79.45, 82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 88.41],
+      "histD": ["08-04", "08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 39.2,
-        "volat": 1.9,
-        "volRatio": 1.04
+        "rsi": 35.7,
+        "volat": 2.0,
+        "volRatio": 0.06
       },
       "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": -1,
-        "olaylar": [],
-        "kisa": [],
+        "durum": "olasi_satis",
+        "ad": "olası satış",
+        "puan": -2,
+        "olaylar": [
+          "son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
+        ],
+        "kisa": [
+          "dip kırılımı"
+        ],
         "trend": "düşüş",
-        "rsi": 39.2,
-        "destek": 89.37,
-        "direnc": 95.84,
+        "rsi": 35.7,
+        "destek": 88.41,
+        "direnc": 89.37,
         "senaryo": {
-          "yukari": "95.84 üstünde kapanış yükselişi teyit eder",
-          "asagi": "89.37 altında kapanış zayıflık işareti"
+          "yukari": "89.37 üstünde kapanış yükselişi teyit eder",
+          "asagi": "88.41 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend düşüş"
+        "ozet": "Trend düşüş · son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
       }
     }
   ],
   "gold": {
-    "price": "6,210.38",
-    "chg": "+0.11%"
+    "price": "6,208.16",
+    "chg": "-0.32%"
   },
   "news": [
+    {
+      "t": "🟢 Borsada en fazla yatırımcısı olan şirketler değişiyor. İşte ASELS, TUPRS, THYAO, SASA ve diğerleri…  (SuperHaber)",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM0F1T3VfNnRBV2NuOGk3UTNZbjlubTc0cXBGWm5YZTJyRm1JN0RvUUxEQUJXTlZvT0VRbFRnVE1kbE1hM3I5bHRpdGFUUWFHcm44a0R2M2ktbkZKcldoSkktVVF6RzZkNnFRVFNJdDJGaS0tZ091a1lLV1AyZW43bG5QbnBWRC1TczBhMFA3Z2RlMURoM1FlaDdod2IybWFQYlc5SGpxdlkwWHhTd0FxUjZTRkt1QnFtN3gwc3o3MNIBvwFBVV95cUxPM0F1T3VfNnRBV2NuOGk3UTNZbjlubTc0cXBGWm5YZTJyRm1JN0RvUUxEQUJXTlZvT0VRbFRnVE1kbE1hM3I5bHRpdGFUUWFHcm44a0R2M2ktbkZKcldoSkktVVF6RzZkNnFRVFNJdDJGaS0tZ091a1lLV1AyZW43bG5QbnBWRC1TczBhMFA3Z2RlMURoM1FlaDdod2IybWFQYlc5SGpxdlkwWHhTd0FxUjZTRkt1QnFtN3gwc3o3MA?oc=5"
+    },
     {
       "t": "🟢 OYAK Çimento'nun 1997'den bu yana temettü ve bedelsiz...  (Hisse.net)",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTTEtbll0WThRRVZGWE41UTVyRHdwVUg5M3dnenBmZEd2Vm9pQ1NiR2MzekRtT2JTSVNzSzZWTUNhSXhydUhqQ3NFcXQwQUFkY0JDSDNiZ2RhSGVzVHVhanNUQV8zU0RiNWwzdnVHenJJR3ZhVVdna3FjRTgyMU9EMXkzLTFfZjFZVml3bklWT3V2cWcwVDNUQUdja2x4ZHhBOUHSAaIBQVVfeXFMTU0xLW5ZdFk4UUVWRlhONVE1ckR3cFVIOTN3Z3pwZmRHdlZvaUNTYkdjM3pEbU9iU0lTc0s2Vk1DYUl4cnVIakNzRXF0MEFBZGNCQ0gzYmdkYUhlc1R1YWpzVEFfM1NEYjVsM3Z1R3pySUd2YVVXZ2txY0U4MjFPRDF5My0xX2YxWVZpd25JVk91dnFnMFQzVEFHY2tseGR4QTlB?oc=5"
@@ -733,20 +742,16 @@
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5PVVFHX1dkM1NKenhLVkNodVdlendJNkZNa3RrLV8yZG84ZVJ3N0V3RlVZVFRlUTZOOEQ3amg2MnJjSGZacHV6OXIwVmc1VUVrQkF2MHFxS0ZzR3dJWTY1a2piUUZMelNsRzl1em84UExlaFpF?oc=5"
     },
     {
+      "t": "⚪ Türk Telekom’dan 2029 vadeli eurobond geri alımı  (EKOTÜRK)",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNREk3Y0tZZ0ZPX2VlRzRBLVZfeERiMGdRN3VXNlJNdV9Lbmp2OEtacHE3UW5odzUxakZRU21HeHBhcjRXVm82QzJEZUZxOHpNUWVfY2I0bDZsdk9iVVd3bnlNT3BWbTk1T18xSlBHZnBnREdhOTFXSnpJYjRNMTNFaG5ZWQ?oc=5"
+    },
+    {
       "t": "⚪ TURK TELEKOM - KAP Haberleri - 2026-12-07 tarihli  (Bloomberght)",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8tNmwxS1NtYW1oaEd2alNrSXBUeWMwRVY3dGRWV3hCSVBqaUtPY2tSSU5BZHg2Y29rSzlEMExjN0xhT0tvZjduY25uODFMMUx6ejdJZnFpc2wtZGFQeXFfd21DY243d002b2FuN1p2RklDYWFmZVBaNU53?oc=5"
     },
     {
       "t": "🟢 Türk Telekom (TTKOM), pay geri alım programı kapsamında 245 bin pay satın aldı  (Borsatek)",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ZRW1LYXJCX3JWY0tCaUhjclhaeUUwaXJMQkdzMndDcnUyR1gxMGNOTXlpb3Y2SHdpYzJUQkR0bnRaeW5HMXVjdnI3blRuem9pNzJLTGFrOFppX2xtOEhBaXhsb0RMV3c3?oc=5"
-    },
-    {
-      "t": "🟢 Türk Telekom (TTKOM), kendi Eurobond'unu geri satın aldı  (Borsatek)",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAwOWYxckppZ0VSQ3ptYkE1M3ZNT1BmclRVVUtFcDNscGdvSFZ1Zllob3Bsc1RkSUVzMUNVSzBiVXlHcHVyN0Z2d0NEcXlZdnFPa2hVY1ZyTHlaRUhpam91U3ltWFh6MXZfRHc?oc=5"
-    },
-    {
-      "t": "🟢 Astor Enerji'nin patronu Feridun Geçgel Forbes listesinde zirveden dibe çakıldı: 5,3 milyar dolardan 2,2 milyara  (Notbir)",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOd0VvNld3VDVGNmVWcGtRTkJDemJPNGlSQThxQXhLRUhuOFlBWjZId21QdFR0R2p6Nm1vY0tncEd1bnNNTU1OMWRveFRHU3pyVkFaVWpkUEZ4VERRUXMzdDFwdVFySXdkTmVkYjg1MTNzcERvUU1uazdSMWMyM3lnaEtOMEVpYWZjaHBGeWJPWG9tNEVLN0x2UkR3MW5CWlRfOWE5eTFObUU4N0JOY3VoWHpXUmk1UkpXUW1BMDhkbFhVZlMxemZIVjhMZDYxd3BRTWtzcmxwc18?oc=5"
     }
   ],
   "world": [
@@ -759,72 +764,72 @@
       "link": "https://www.theguardian.com/world/2026/dec/08/husband-named-as-suspect-in-death-of-ethiopian-athlete-firehiwot-gesese"
     },
     {
-      "t": "🌍 Beijing residents react to NYC subway killing of Chinese immigrant  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/8/beijing-residents-react-to-nyc-subway-killing-of-chinese-immigrant?traffic_source=rss"
+      "t": "🌍 Nancy Pelosi bids farewell to the House  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/9/nancy-pelosi-bids-farewell-to-the-house?traffic_source=rss"
     },
     {
-      "t": "🌍 Syria celebrates two years after Assad's fall  (NPR World)",
-      "link": "https://www.npr.org/2026/12/08/nx-s1-6054883/syria-celebrates-two-years-after-assads-fall"
+      "t": "🌍 It's the first study to gauge what actually happened with HIV deaths after USAID cuts  (NPR World)",
+      "link": "https://www.npr.org/2026/12/09/g-s1-158076/hiv-aids-usaid-zambia"
     },
     {
-      "t": "🌍 Poland: Rescuers battle thick mud to save nine trapped European bison  (Euronews)",
-      "link": "https://www.euronews.com/video/2026/12/08/poland-rescuers-battle-thick-mud-to-save-nine-trapped-european-bison"
+      "t": "🌍 Houthi strike on Saudi Kingdom Tower causes damage and injures 13  (Euronews)",
+      "link": "https://www.euronews.com/2026/12/09/houthi-strike-on-saudi-kingdom-tower-causes-damage-and-injures-13"
     },
     {
-      "t": "🌍 Chaotic Hezbollah protests in Beirut: Another Lebanese civil war?  (DW)",
-      "link": "https://www.dw.com/en/chaotic-hezbollah-protests-in-beirut-another-lebanese-civil-war/a-80170157?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported  (DW)",
+      "link": "https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 Dışişleri'nden Husilerin Suudi Arabistana yönelik saldırılarına kınama  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/gundem/disislerinden-husilerin-suudi-arabistana-yonelik-saldirilarina-kinama-965887.html"
+      "t": "🇹🇷 İstanbul'da bazı vapur seferleri olumsuz hava koşulları nedeniyle iptal edildi  (AA)",
+      "link": "https://www.aa.com.tr/tr/gundem/istanbulda-bazi-vapur-seferleri-olumsuz-hava-kosullari-nedeniyle-iptal-edildi/4152586"
     },
     {
-      "t": "🇹🇷 Microsoft Başkanı BBC'ye konuştu: Yapay zekanın kontrolden çıkması 'an meselesi'  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/crp3epqnvn58o?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Diyarbakır'da çeşitli suçlardan aranan 262 kişi yakalandı  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/turkiye/diyarbakirda-cesitli-suclardan-aranan-262-kisi-yakalandi-965920.html"
     },
     {
-      "t": "🇹🇷 Kar tatili olan iller açıklandı  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/kar-tatili-olan-iller-aciklandi-3933360"
+      "t": "🇹🇷 Fon krizi AKP seçmeni tarafından nasıl karşılanıyor?  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/cm1j62w15eddo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Dışişleri Bakanlığı, Husilerin Suudi Arabistan'daki saldırılarını en güçlü şekilde kınadı  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/disisleri-bakanligi-husilerin-suudi-arabistandaki-saldirilarini-en-guclu-sekilde-kinadi-1754573"
+      "t": "🇹🇷 Saat 12.00'den sonra dikkat. Kar şiddetini artıracak fırtınayla birlikte etkili olacak  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/galeri-saat-1200den-sonra-dikkat-kar-siddetini-artiracak-firtinayla-birlikte-etkili-olacak-1754611"
     },
     {
-      "t": "🇹🇷 WSJ: İsrailABD işbirliğine ilişkin maddelerin Pentagon bütçe taslağından çıkarılması bekleniyor  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/wsj-israil-abd-isbirligine-iliskin-maddelerin-pentagon-butce-taslagindan-cikarilmasi-bekleniyor-965886.html"
+      "t": "🇹🇷 Yeni asgari ücret için görüşmeler başlıyor  (AA)",
+      "link": "https://www.aa.com.tr/tr/gundem/yeni-asgari-ucret-icin-gorusmeler-basliyor/4152585"
     },
     {
-      "t": "🇹🇷 Suriye'de yönetim değişikliğinin ikinci yılı: Türkiye'yle ilişkiler nasıl gelişti?  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/cklylpv41q9po?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 ABD Kongresi'nden İsrail'e şok  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/abd-kongresinden-israile-sok-965918.html"
     }
   ],
   "_teshis": {
     "dunya": [
       "BBC World: 31 öğe / 2 alındı / 0 elendi | ilk: World on borrowed time with AI safety, Microsoft warns",
       "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Husband named as suspect in death of Ethiopian athlete Fireh",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Beijing residents react to NYC subway killing of Chinese imm",
-      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Syria celebrates two years after Assad's fall",
-      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Poland: Rescuers battle thick mud to save nine trapped Europ",
-      "DW: 12 öğe / 2 alındı / 0 elendi | ilk: Chaotic Hezbollah protests in Beirut: Another Lebanese civil",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Nancy Pelosi bids farewell to the House",
+      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: It's the first study to gauge what actually happened with HI",
+      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Houthi strike on Saudi Kingdom Tower causes damage and injur",
+      "DW: 13 öğe / 2 alındı / 0 elendi | ilk: Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Dışişleri'nden Husilerin Suudi Arabistana yönelik saldırılar",
-      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Microsoft Başkanı BBC'ye konuştu: Yapay zekanın kontrolden ç",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Kar tatili olan iller açıklandı",
-      "NTV: 20 öğe / 2 alındı / 1 elendi | ilk: Son dakika deprem mi oldu? Az önce deprem nerede oldu? İstan",
-      "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
+      "AA: 30 öğe / 2 alındı / 0 elendi | ilk: İstanbul'da bazı vapur seferleri olumsuz hava koşulları nede",
+      "TRT Haber: 50 öğe / 2 alındı / 1 elendi | ilk: Üç ayların ilk kandili Regaip yarın idrak edilecek",
+      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Fon krizi AKP seçmeni tarafından nasıl karşılanıyor?",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Bazı seferler iptal edildi",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Saat 12.00'den sonra dikkat. Kar şiddetini artıracak fırtına",
+      "SONUÇ: 6 haber · veren: AA, BBC Türkçe, NTV, TRT Haber"
     ],
     "hisse": "6 başlık geldi, 0 elendi",
     "hisse_ham": [
+      "Borsada en fazla yatırımcısı olan şirketler değişiyor. İşte ASELS, TUP",
       "OYAK Çimento'nun 1997'den bu yana temettü ve bedelsiz...",
       "SPK Hektaş’ın (HEKTS) başvurusuna onay verdi",
+      "Türk Telekom’dan 2029 vadeli eurobond geri alımı",
       "TURK TELEKOM - KAP Haberleri - 2026-12-07 tarihli",
-      "Türk Telekom (TTKOM), pay geri alım programı kapsamında 245 bin pay sa",
-      "Türk Telekom (TTKOM), kendi Eurobond'unu geri satın aldı",
-      "Astor Enerji'nin patronu Feridun Geçgel Forbes listesinde zirveden dib"
+      "Türk Telekom (TTKOM), pay geri alım programı kapsamında 245 bin pay sa"
     ]
   }
 }
