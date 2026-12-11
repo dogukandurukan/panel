@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 06:59",
+  "updated": "2026-12-11 09:00",
   "sinyaller": [
     {
       "code": "TSKB",
@@ -200,7 +200,7 @@
     }
   ],
   "sinyalTarama": {
-    "bist": 35,
+    "bist": 36,
     "abd": 5,
     "bulunan": 10
   },
@@ -589,7 +589,7 @@
         "rsiTxt": "nötr",
         "rsi": 35.5,
         "volat": 2.0,
-        "volRatio": 0.64
+        "volRatio": 1.03
       },
       "teknik": {
         "durum": "notr",
@@ -622,7 +622,7 @@
         "rsiTxt": "nötr",
         "rsi": 38.3,
         "volat": 2.8,
-        "volRatio": 0.85
+        "volRatio": 0.97
       },
       "teknik": {
         "durum": "notr",
@@ -680,19 +680,19 @@
     },
     {
       "code": "BZ=F",
-      "price": "88.34",
-      "chg": "-1.52%",
-      "avg1w": "90.06",
-      "avg1m": "92.68",
+      "price": "87.43",
+      "chg": "-3.05%",
+      "avg1w": "89.59",
+      "avg1m": "92.52",
       "name": "Brent",
-      "hist": [79.45, 82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 88.34],
-      "histD": ["08-05", "08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "hist": [82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 87.43],
+      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 35.4,
-        "volat": 1.9,
-        "volRatio": 0.09
+        "rsi": 34.4,
+        "volat": 2.0,
+        "volRatio": 0.13
       },
       "teknik": {
         "durum": "olasi_satis",
@@ -705,29 +705,29 @@
           "dip kırılımı"
         ],
         "trend": "düşüş",
-        "rsi": 35.4,
-        "destek": 88.34,
+        "rsi": 34.4,
+        "destek": 87.43,
         "direnc": 89.37,
         "senaryo": {
           "yukari": "89.37 üstünde kapanış yükselişi teyit eder",
-          "asagi": "88.34 altında kapanış zayıflık işareti"
+          "asagi": "87.43 altında kapanış zayıflık işareti"
         },
         "ozet": "Trend düşüş · son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
       }
     }
   ],
   "gold": {
-    "price": "6,030.99",
-    "chg": "-3.26%"
+    "price": "6,042.33",
+    "chg": "-1.63%"
   },
   "news": [
     {
-      "t": "🟢 Alarko, bağlı ortaklıklarının sermaye artırımlarına 3,84 milyar TL ile iştirak edecek  (Borsatek)",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBRRVdfcVlPQlpydG40NnpVYXBab0huYk9ZdXBCRHd0Qm5CM2VCNkMyMThTbkxRV3RtdlBhdU9pc2tLSkVKZ0xjeE55bUt1SjhtRlJSUlNSLU9TWVluVzlieHdueUdfMWM?oc=5"
-    },
-    {
       "t": "🟢 Alarko Holding (ALARK) bağlı ortaklıkların sermaye artırımına katılma kararı aldı  (Rota Borsa)",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVkYtNlhfMW9jTC1LbGdNNmhzM09JZWMxUnZvbHZEQWJlZGk3bkYtRjB0b1ZPZkVfVTg1R0ZDTlU1bDFhMGFRSm5Eai1BQWxPU091Ukx1aXY0OHNEYTJfNlNReWVDTE5yZjlWcXV1MXA0MjhLRVkySXNBOWlLWHJPMFhvTGxFZEZBeE9NaGVTcy1ldzN6R1YtbW5OZ2tRTi0xT3g1Y1JYcw?oc=5"
+    },
+    {
+      "t": "🟢 Alarko, bağlı ortaklıklarının sermaye artırımlarına 3,84 milyar TL ile iştirak edecek  (Borsatek)",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBRRVdfcVlPQlpydG40NnpVYXBab0huYk9ZdXBCRHd0Qm5CM2VCNkMyMThTbkxRV3RtdlBhdU9pc2tLSkVKZ0xjeE55bUt1SjhtRlJSUlNSLU9TWVluVzlieHdueUdfMWM?oc=5"
     },
     {
       "t": "🟢 Turkcell’den (TCELL) 3,4 TL temettü geliyor, fiyat düzeltmesi yapıldı  (Paratic Haber)",
@@ -756,7 +756,7 @@
   ],
   "world": [
     {
-      "t": "🌍 Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote  (BBC World)",
+      "t": "🌍 Israeli PM Gadi Eisenkot chairs first cabinet meeting after ousting Netanyahu  (BBC World)",
       "link": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss"
     },
     {
@@ -764,8 +764,8 @@
       "link": "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits"
     },
     {
-      "t": "🌍 Thai prime minister survives no-confidence vote  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/news/2026/12/11/thai-prime-minister-survives-no-confidence-vote?traffic_source=rss"
+      "t": "🌍 Modi’s Canada visit signals sharp break from Trudeau-era tensions  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/features/2026/12/11/modis-canada-visit-signals-sharp-break-from-trudeau-era-tensions?traffic_source=rss"
     },
     {
       "t": "🌍 Greetings from a Nairobi market, where the West's unwanted clothes begin a second life  (NPR World)",
@@ -776,56 +776,56 @@
       "link": "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference"
     },
     {
-      "t": "🌍 Can India's rare earth industry challenge China's dominance?  (DW)",
-      "link": "https://www.dw.com/en/can-india-s-rare-earth-industry-challenge-china-s-dominance/a-80191198?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 Ursula von der Leyen rules out third term as EU chief  (DW)",
+      "link": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 ABD Temsilciler Meclisi, İran'a saldırıları engellemeyi amaçlayan karar tasarısını onayladı  (AA)",
-      "link": "https://www.aa.com.tr/tr/dunya/abd-temsilciler-meclisi-irana-saldirilari-engellemeyi-amaclayan-karar-tasarisini-onayladi/4155229"
-    },
-    {
-      "t": "🇹🇷 Amazon hesaplarıyla bir milyon dolarlık ürün çalındı  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/amazon-hesaplariyla-bir-milyon-dolarlik-urun-calindi-966170.html"
+      "t": "🇹🇷 Filistin yönetimi: İsrail'de iki devletli çözüm temelinde barış için gerçek bir ortak görmeyi umuyoruz  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/filistin-yonetimi-israilde-iki-devletli-cozum-temelinde-baris-icin-gercek-bir-ortak-gormeyi-umuyoruz-966180.html"
     },
     {
       "t": "🇹🇷 Eisenkot'un başbakanlığı Türkiye-İsrail ilişkilerini nasıl etkileyebilir?  (BBC Türkçe)",
       "link": "https://www.bbc.com/turkce/articles/cmly7p72880do?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Eşinin sevgilisi tarafından vuruldu!  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/esinin-sevgilisi-tarafindan-vuruldu-3934080"
+      "t": "🇹🇷 Bolu'da 4.3 büyüklüğünde deprem  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/son-dakika-bolu-da-43-buyuklugunde-deprem-3934093"
     },
     {
-      "t": "🇹🇷 Cumhurbaşkanlığı Koruma Hizmetleri Genel Müdürlüğüne Muhsin Köse atandı  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/cumhurbaskanligi-koruma-hizmetleri-genel-mudurlugune-muhsin-kose-atandi-1754919"
+      "t": "🇹🇷 Avrupa'da bir ülkeye daha kapıda vize geliyor  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/galeri-avrupada-bir-ulkeye-daha-kapida-vize-geliyor-1754957"
     },
     {
-      "t": "🇹🇷 Hanuka Bayramı dolayısıyla 1962 İsrailli Mescid-i Aksa'ya baskın düzenledi  (AA)",
-      "link": "https://www.aa.com.tr/tr/dunya/hanuka-bayrami-dolayisiyla-1962-israilli-mescid-i-aksaya-baskin-duzenledi/4155225"
+      "t": "🇹🇷 Rekabet cezalarının alt sınırı yükseltildi  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/ekonomi/rekabet-cezalarinin-alt-siniri-yukseltildi-966179.html"
+    },
+    {
+      "t": "🇹🇷 Trump: Irak, Türkiye'nin S-400 hava savunma sistemini satın almayı değerlendiriyor  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/cm36gy88pgxzo?at_medium=RSS&at_campaign=rss"
     }
   ],
   "_teshis": {
     "dunya": [
-      "BBC World: 36 öğe / 2 alındı / 0 elendi | ilk: Netanyahu ousted as Israel's PM after Gadi Eisenkot wins con",
+      "BBC World: 36 öğe / 2 alındı / 0 elendi | ilk: Israeli PM Gadi Eisenkot chairs first cabinet meeting after ",
       "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Home Office bans all Eritreans from visiting UK in unprecede",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Thai prime minister survives no-confidence vote",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Modi’s Canada visit signals sharp break from Trudeau-era ten",
       "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Greetings from a Nairobi market, where the West's unwanted c",
       "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Putin gives no timeline to end war on Ukraine in marathon en",
-      "DW: 11 öğe / 2 alındı / 0 elendi | ilk: Can India's rare earth industry challenge China's dominance?",
+      "DW: 11 öğe / 2 alındı / 0 elendi | ilk: Ursula von der Leyen rules out third term as EU chief",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "AA: 30 öğe / 2 alındı / 0 elendi | ilk: ABD Temsilciler Meclisi, İran'a saldırıları engellemeyi amaç",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Amazon hesaplarıyla bir milyon dolarlık ürün çalındı",
+      "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Filistin yönetimi: İsrail'de iki devletli çözüm temelinde ba",
       "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Eisenkot'un başbakanlığı Türkiye-İsrail ilişkilerini nasıl e",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Eşinin sevgilisi tarafından vuruldu!",
-      "NTV: 20 öğe / 2 alındı / 4 elendi | ilk: Son dakika Van'da deprem mi oldu? Az önce deprem Van'da nere",
-      "SONUÇ: 6 haber · veren: AA, BBC Türkçe, Habertürk, NTV, TRT Haber"
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Bolu'da 4.3 büyüklüğünde deprem",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Avrupa'da bir ülkeye daha kapıda vize geliyor",
+      "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
     ],
     "hisse": "8 başlık geldi, 0 elendi",
     "hisse_ham": [
-      "Alarko, bağlı ortaklıklarının sermaye artırımlarına 3,84 milyar TL ile",
       "Alarko Holding (ALARK) bağlı ortaklıkların sermaye artırımına katılma ",
+      "Alarko, bağlı ortaklıklarının sermaye artırımlarına 3,84 milyar TL ile",
       "Turkcell’den (TCELL) 3,4 TL temettü geliyor, fiyat düzeltmesi yapıldı",
       "Turkcell, TCELL.E kodu ile pay başına 4 TL brüt temettü dağıtıyor",
       "TCELL Temettü Tarihi Belli Oldu: OYAKC ve SUMAS Ödemeleri",
