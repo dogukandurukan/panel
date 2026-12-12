@@ -1,233 +1,327 @@
 {
-  "updated": "2026-12-12 06:52",
+  "updated": "2026-12-13 00:57",
   "sinyaller": [
     {
-      "code": "TSKB",
+      "code": "ENKAI",
       "piyasa": "BIST",
-      "price": "8.47",
-      "chg": "-1.74%",
-      "durum": "olasi_satis",
-      "ad": "olası satış",
-      "puan": -5,
-      "olaylar": [
-        "20 günlük ortalama 50 günlüğü aşağı kesti",
-        "son 20 günün dibi 8.62 aşağı kırıldı (hacim ortalamanın 2.9 katı)",
-        "RSI 26 — aşırı satım, ama trend düşüşte (dönüş teyidi yok)"
-      ],
-      "kisa": [
-        "20/50 kesişim ↓",
-        "dip kırılımı (hacimli)"
-      ],
-      "trend": "düşüş",
-      "rsi": 26.3,
-      "destek": 8.47,
-      "direnc": 8.62,
-      "senaryo": {
-        "yukari": "8.62 üstünde kapanış yükselişi teyit eder",
-        "asagi": "8.47 altında kapanış zayıflık işareti"
-      },
-      "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
-    },
-    {
-      "code": "FROTO",
-      "piyasa": "BIST",
-      "price": "62.50",
-      "chg": "-1.26%",
+      "price": "74.75",
+      "chg": "-4.66%",
       "durum": "olasi_satis",
       "ad": "olası satış",
       "puan": -3,
       "olaylar": [
-        "son 20 günün dibi 63.30 aşağı kırıldı (hacim ortalamanın 1.7 katı)"
+        "son 20 günün dibi 75.55 aşağı kırıldı (hacim ortalamanın 1.8 katı)"
       ],
       "kisa": [
         "dip kırılımı (hacimli)"
       ],
       "trend": "düşüş",
-      "rsi": 33.8,
-      "destek": 62.5,
-      "direnc": 63.3,
+      "rsi": 37.8,
+      "destek": 74.75,
+      "direnc": 75.55,
       "senaryo": {
-        "yukari": "63.30 üstünde kapanış yükselişi teyit eder",
-        "asagi": "62.50 altında kapanış zayıflık işareti"
+        "yukari": "75.55 üstünde kapanış yükselişi teyit eder",
+        "asagi": "74.75 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend düşüş · son 20 günün dibi 63.30 aşağı kırıldı (hacim ortalamanın 1.7 katı)"
+      "ozet": "Trend düşüş · son 20 günün dibi 75.55 aşağı kırıldı (hacim ortalamanın 1.8 katı)"
     },
     {
-      "code": "TOASO",
+      "code": "PGSUS",
       "piyasa": "BIST",
-      "price": "276.00",
-      "chg": "+8.13%",
+      "price": "158.90",
+      "chg": "+6.36%",
       "durum": "olasi_alim",
       "ad": "olası alım",
       "puan": 3,
       "olaylar": [
-        "son 20 günün zirvesi 255.50 kırıldı (hacim ortalamanın 2.9 katı)"
+        "son 20 günün zirvesi 158.80 kırıldı (hacim ortalamanın 2.2 katı)"
       ],
       "kisa": [
         "zirve kırılımı (hacimli)"
       ],
       "trend": "yükseliş",
-      "rsi": 65.2,
-      "destek": 255.5,
-      "direnc": 276.0,
+      "rsi": 65.1,
+      "destek": 158.8,
+      "direnc": 158.9,
       "senaryo": {
-        "yukari": "276.00 üstünde kapanış yükselişi teyit eder",
-        "asagi": "255.50 altında kapanış zayıflık işareti"
+        "yukari": "158.90 üstünde kapanış yükselişi teyit eder",
+        "asagi": "158.80 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend yükseliş · son 20 günün zirvesi 255.50 kırıldı (hacim ortalamanın 2.9 katı)"
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 158.80 kırıldı (hacim ortalamanın 2.2 katı)"
     },
     {
-      "code": "MSFT",
-      "piyasa": "ABD",
-      "price": "439.91",
-      "chg": "-0.38%",
+      "code": "THYAO",
+      "piyasa": "BIST",
+      "price": "334.00",
+      "chg": "+6.37%",
+      "durum": "olasi_alim",
+      "ad": "olası alım",
+      "puan": 3,
+      "olaylar": [
+        "son 20 günün zirvesi 329.00 kırıldı (hacim ortalamanın 1.7 katı)"
+      ],
+      "kisa": [
+        "zirve kırılımı (hacimli)"
+      ],
+      "trend": "yükseliş",
+      "rsi": 68.4,
+      "destek": 329.0,
+      "direnc": 334.0,
+      "senaryo": {
+        "yukari": "334.00 üstünde kapanış yükselişi teyit eder",
+        "asagi": "329.00 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 329.00 kırıldı (hacim ortalamanın 1.7 katı)"
+    },
+    {
+      "code": "TSKB",
+      "piyasa": "BIST",
+      "price": "8.60",
+      "chg": "+1.53%",
+      "durum": "olasi_satis",
+      "ad": "olası satış",
+      "puan": -3,
+      "olaylar": [
+        "20 günlük ortalama 50 günlüğü aşağı kesti"
+      ],
+      "kisa": [
+        "20/50 kesişim ↓"
+      ],
+      "trend": "düşüş",
+      "rsi": 30.9,
+      "destek": 8.47,
+      "direnc": 10.51,
+      "senaryo": {
+        "yukari": "10.51 üstünde kapanış yükselişi teyit eder",
+        "asagi": "8.47 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
+    },
+    {
+      "code": "YEOTK",
+      "piyasa": "BIST",
+      "price": "23.80",
+      "chg": "-0.17%",
+      "durum": "olasi_satis",
+      "ad": "olası satış",
+      "puan": -3,
+      "olaylar": [
+        "20 günlük ortalama 50 günlüğü aşağı kesti"
+      ],
+      "kisa": [
+        "20/50 kesişim ↓"
+      ],
+      "trend": "düşüş",
+      "rsi": 41.9,
+      "destek": 23.16,
+      "direnc": 27.86,
+      "senaryo": {
+        "yukari": "27.86 üstünde kapanış yükselişi teyit eder",
+        "asagi": "23.16 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
+    },
+    {
+      "code": "DOAS",
+      "piyasa": "BIST",
+      "price": "105.10",
+      "chg": "-2.41%",
       "durum": "olasi_satis",
       "ad": "olası satış",
       "puan": -2,
       "olaylar": [
-        "son 20 günün dibi 441.60 aşağı kırıldı (hacim teyidi yok)"
+        "son 20 günün dibi 106.10 aşağı kırıldı (hacim teyidi yok)"
       ],
       "kisa": [
         "dip kırılımı"
       ],
       "trend": "düşüş",
-      "rsi": 31.8,
-      "destek": 439.91,
-      "direnc": 441.6,
+      "rsi": 32.5,
+      "destek": 105.1,
+      "direnc": 106.1,
       "senaryo": {
-        "yukari": "441.60 üstünde kapanış yükselişi teyit eder",
-        "asagi": "439.91 altında kapanış zayıflık işareti"
+        "yukari": "106.10 üstünde kapanış yükselişi teyit eder",
+        "asagi": "105.10 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend düşüş · son 20 günün dibi 441.60 aşağı kırıldı (hacim teyidi yok)"
+      "ozet": "Trend düşüş · son 20 günün dibi 106.10 aşağı kırıldı (hacim teyidi yok)"
+    },
+    {
+      "code": "FROTO",
+      "piyasa": "BIST",
+      "price": "60.65",
+      "chg": "-2.96%",
+      "durum": "olasi_satis",
+      "ad": "olası satış",
+      "puan": -2,
+      "olaylar": [
+        "son 20 günün dibi 62.50 aşağı kırıldı (hacim teyidi yok)"
+      ],
+      "kisa": [
+        "dip kırılımı"
+      ],
+      "trend": "düşüş",
+      "rsi": 30.6,
+      "destek": 60.65,
+      "direnc": 62.5,
+      "senaryo": {
+        "yukari": "62.50 üstünde kapanış yükselişi teyit eder",
+        "asagi": "60.65 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend düşüş · son 20 günün dibi 62.50 aşağı kırıldı (hacim teyidi yok)"
+    },
+    {
+      "code": "KCHOL",
+      "piyasa": "BIST",
+      "price": "178.60",
+      "chg": "-2.51%",
+      "durum": "olasi_satis",
+      "ad": "olası satış",
+      "puan": -2,
+      "olaylar": [
+        "son 20 günün dibi 181.80 aşağı kırıldı (hacim teyidi yok)"
+      ],
+      "kisa": [
+        "dip kırılımı"
+      ],
+      "trend": "düşüş",
+      "rsi": 34.0,
+      "destek": 178.6,
+      "direnc": 181.8,
+      "senaryo": {
+        "yukari": "181.80 üstünde kapanış yükselişi teyit eder",
+        "asagi": "178.60 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend düşüş · son 20 günün dibi 181.80 aşağı kırıldı (hacim teyidi yok)"
     }
   ],
   "sinyalTarama": {
     "bist": 36,
     "abd": 5,
-    "bulunan": 4
+    "bulunan": 12
   },
   "watch": [
     {
       "code": "TSKB",
-      "price": "8.47",
-      "chg": "-1.74%",
-      "avg1w": "8.67",
-      "avg1m": "9.54",
-      "hist": [11.24, 11.12, 11.01, 10.87, 11.05, 10.95, 11.0, 10.89, 10.91, 11.05, 10.93, 11.01, 11.15, 10.96, 11.19, 11.12, 11.29, 10.93, 10.99, 10.97, 11.04, 10.97, 11.11, 11.62, 11.39, 11.29, 11.36, 11.49, 11.23, 10.45, 11.22, 10.87, 10.85, 10.87, 10.77, 10.45, 10.35, 10.04, 9.97, 9.64, 9.82, 9.87, 10.05, 9.97, 9.8, 9.8, 9.93, 9.95, 9.93, 9.87, 9.72, 9.43, 9.26, 9.4, 9.27, 8.87, 8.92, 9.01, 8.92, 8.9, 8.94, 9.37, 9.22, 9.9, 10.24, 10.31, 10.45, 10.45, 10.56, 10.7, 10.51, 10.51, 10.43, 10.2, 10.09, 9.89, 9.94, 9.67, 9.21, 9.34, 9.41, 9.25, 9.36, 9.35, 9.15, 8.94, 8.68, 8.66, 8.62, 8.47],
-      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "price": "8.60",
+      "chg": "+1.53%",
+      "avg1w": "8.61",
+      "avg1m": "9.44",
+      "hist": [11.12, 11.01, 10.87, 11.05, 10.95, 11.0, 10.89, 10.91, 11.05, 10.93, 11.01, 11.15, 10.96, 11.19, 11.12, 11.29, 10.93, 10.99, 10.97, 11.04, 10.97, 11.11, 11.62, 11.39, 11.29, 11.36, 11.49, 11.23, 10.45, 11.22, 10.87, 10.85, 10.87, 10.77, 10.45, 10.35, 10.04, 9.97, 9.64, 9.82, 9.87, 10.05, 9.97, 9.8, 9.8, 9.93, 9.95, 9.93, 9.87, 9.72, 9.43, 9.26, 9.4, 9.27, 8.87, 8.92, 9.01, 8.92, 8.9, 8.94, 9.37, 9.22, 9.9, 10.24, 10.31, 10.45, 10.45, 10.56, 10.7, 10.51, 10.51, 10.43, 10.2, 10.09, 9.89, 9.94, 9.67, 9.21, 9.34, 9.41, 9.25, 9.36, 9.35, 9.15, 8.94, 8.68, 8.66, 8.62, 8.47, 8.6],
+      "histD": ["08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
-        "rsiTxt": "aşırı satım",
-        "rsi": 26.3,
-        "volat": 1.8,
-        "volRatio": 2.79
+        "rsiTxt": "nötr",
+        "rsi": 30.9,
+        "volat": 1.9,
+        "volRatio": 2.34
       },
       "teknik": {
         "durum": "olasi_satis",
         "ad": "olası satış",
-        "puan": -5,
+        "puan": -3,
         "olaylar": [
-          "20 günlük ortalama 50 günlüğü aşağı kesti",
-          "son 20 günün dibi 8.62 aşağı kırıldı (hacim ortalamanın 2.9 katı)",
-          "RSI 26 — aşırı satım, ama trend düşüşte (dönüş teyidi yok)"
+          "20 günlük ortalama 50 günlüğü aşağı kesti"
         ],
         "kisa": [
-          "20/50 kesişim ↓",
-          "dip kırılımı (hacimli)"
+          "20/50 kesişim ↓"
         ],
         "trend": "düşüş",
-        "rsi": 26.3,
+        "rsi": 30.9,
         "destek": 8.47,
-        "direnc": 8.62,
+        "direnc": 10.51,
         "senaryo": {
-          "yukari": "8.62 üstünde kapanış yükselişi teyit eder",
+          "yukari": "10.51 üstünde kapanış yükselişi teyit eder",
           "asagi": "8.47 altında kapanış zayıflık işareti"
         },
         "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
       }
     },
     {
-      "code": "TOASO",
-      "price": "276.00",
-      "chg": "+8.13%",
-      "avg1w": "255.91",
-      "avg1m": "248.58",
-      "hist": [257.0, 263.0, 264.25, 267.0, 268.25, 269.75, 268.5, 266.75, 265.5, 270.0, 271.0, 281.25, 277.25, 275.0, 275.25, 273.5, 272.0, 271.25, 268.0, 260.5, 260.5, 274.25, 288.0, 291.75, 292.75, 290.75, 299.75, 284.25, 284.25, 272.25, 287.0, 284.5, 290.0, 283.75, 279.0, 279.5, 290.0, 278.75, 277.0, 262.0, 265.25, 259.25, 264.75, 271.25, 262.5, 269.0, 265.0, 259.25, 260.5, 250.25, 246.3, 244.4, 235.0, 237.7, 227.9, 223.7, 222.6, 219.3, 231.5, 230.0, 211.2, 221.3, 218.5, 226.0, 222.7, 243.0, 245.6, 240.8, 232.5, 238.0, 243.0, 246.0, 245.4, 241.7, 249.3, 246.5, 251.75, 248.4, 232.8, 244.8, 255.25, 252.5, 255.5, 248.0, 241.7, 248.9, 247.4, 252.0, 255.25, 276.0],
-      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "code": "PGSUS",
+      "price": "158.90",
+      "chg": "+6.36%",
+      "avg1w": "149.42",
+      "avg1m": "152.51",
+      "hist": [153.5, 151.3, 149.7, 151.9, 152.2, 151.7, 151.2, 149.3, 150.1, 149.6, 149.5, 149.6, 150.1, 153.3, 151.5, 150.8, 147.0, 151.9, 149.0, 148.2, 148.7, 149.4, 155.5, 154.7, 153.3, 154.2, 156.6, 150.0, 145.2, 150.2, 147.6, 151.2, 151.3, 150.3, 145.7, 146.7, 143.7, 142.4, 136.1, 140.5, 141.6, 142.9, 140.2, 136.5, 135.6, 134.4, 132.9, 132.6, 129.7, 129.4, 127.7, 127.7, 132.0, 129.3, 126.4, 124.7, 124.6, 122.1, 121.5, 115.0, 122.2, 127.2, 134.6, 139.9, 141.6, 146.5, 154.4, 154.8, 158.2, 155.3, 157.5, 158.8, 155.0, 156.6, 156.6, 152.4, 154.2, 151.0, 151.4, 152.6, 151.2, 151.4, 150.2, 151.3, 150.1, 146.6, 146.0, 146.2, 149.4, 158.9],
+      "histD": ["08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 & MA50 üstünde (yukarı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 65.2,
-        "volat": 3.7,
-        "volRatio": 2.67
+        "rsi": 65.1,
+        "volat": 2.1,
+        "volRatio": 2.09
       },
       "teknik": {
         "durum": "olasi_alim",
         "ad": "olası alım",
         "puan": 3,
         "olaylar": [
-          "son 20 günün zirvesi 255.50 kırıldı (hacim ortalamanın 2.9 katı)"
+          "son 20 günün zirvesi 158.80 kırıldı (hacim ortalamanın 2.2 katı)"
         ],
         "kisa": [
           "zirve kırılımı (hacimli)"
         ],
         "trend": "yükseliş",
-        "rsi": 65.2,
-        "destek": 255.5,
-        "direnc": 276.0,
+        "rsi": 65.1,
+        "destek": 158.8,
+        "direnc": 158.9,
         "senaryo": {
-          "yukari": "276.00 üstünde kapanış yükselişi teyit eder",
-          "asagi": "255.50 altında kapanış zayıflık işareti"
+          "yukari": "158.90 üstünde kapanış yükselişi teyit eder",
+          "asagi": "158.80 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend yükseliş · son 20 günün zirvesi 255.50 kırıldı (hacim ortalamanın 2.9 katı)"
+        "ozet": "Trend yükseliş · son 20 günün zirvesi 158.80 kırıldı (hacim ortalamanın 2.2 katı)"
       }
     },
     {
-      "code": "TCELL",
-      "price": "78.90",
-      "chg": "+3.54%",
-      "avg1w": "80.61",
-      "avg1m": "88.82",
-      "hist": [105.3, 105.1, 105.3, 103.1, 104.1, 103.1, 104.1, 102.9, 103.5, 104.0, 102.8, 104.3, 103.1, 102.7, 103.5, 102.8, 103.5, 95.05, 96.55, 97.2, 96.6, 98.15, 99.05, 101.6, 101.8, 101.6, 103.7, 102.4, 99.4, 95.75, 99.15, 97.2, 99.9, 100.3, 100.8, 99.45, 99.95, 98.35, 98.25, 96.1, 97.7, 97.8, 100.5, 100.7, 99.4, 100.2, 98.55, 97.25, 99.45, 98.3, 97.85, 96.8, 96.2, 97.65, 95.0, 93.3, 90.1, 90.4, 91.1, 91.15, 90.1, 91.95, 93.8, 93.95, 91.8, 90.0, 92.1, 97.75, 95.3, 96.45, 97.0, 96.0, 96.3, 94.7, 93.05, 90.85, 91.1, 90.15, 86.95, 86.55, 89.4, 88.8, 89.55, 88.75, 86.5, 85.2, 81.2, 81.55, 76.2, 78.9],
-      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "code": "THYAO",
+      "price": "334.00",
+      "chg": "+6.37%",
+      "avg1w": "315.55",
+      "avg1m": "318.56",
+      "hist": [306.25, 303.0, 301.0, 308.75, 308.0, 305.25, 301.0, 300.5, 301.25, 301.25, 301.0, 300.5, 302.5, 308.5, 307.25, 307.5, 302.25, 301.5, 291.5, 291.5, 296.0, 296.75, 305.0, 301.0, 299.25, 300.25, 295.5, 285.25, 273.0, 289.25, 285.5, 293.5, 298.0, 298.5, 288.5, 290.75, 287.0, 291.5, 283.25, 286.5, 292.0, 292.25, 290.5, 286.25, 284.25, 287.5, 285.75, 286.25, 279.25, 276.75, 273.5, 266.0, 273.5, 265.0, 259.0, 258.0, 258.25, 253.0, 252.5, 242.2, 261.0, 265.0, 291.25, 297.0, 299.25, 310.0, 313.75, 314.75, 319.0, 320.25, 323.5, 322.25, 323.75, 328.25, 329.0, 321.0, 320.5, 311.5, 309.75, 314.0, 315.5, 319.25, 317.25, 319.0, 317.25, 310.5, 309.75, 309.5, 314.0, 334.0],
+      "histD": ["08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
-        "ma": "MA20 & MA50 altında (aşağı eğilim)",
+        "ma": "MA20 & MA50 üstünde (yukarı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 31.0,
-        "volat": 2.8,
-        "volRatio": 1.48
+        "rsi": 68.4,
+        "volat": 2.1,
+        "volRatio": 1.65
       },
       "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": -1,
-        "olaylar": [],
-        "kisa": [],
-        "trend": "düşüş",
-        "rsi": 31.0,
-        "destek": 76.2,
-        "direnc": 97.0,
+        "durum": "olasi_alim",
+        "ad": "olası alım",
+        "puan": 3,
+        "olaylar": [
+          "son 20 günün zirvesi 329.00 kırıldı (hacim ortalamanın 1.7 katı)"
+        ],
+        "kisa": [
+          "zirve kırılımı (hacimli)"
+        ],
+        "trend": "yükseliş",
+        "rsi": 68.4,
+        "destek": 329.0,
+        "direnc": 334.0,
         "senaryo": {
-          "yukari": "97.00 üstünde kapanış yükselişi teyit eder",
-          "asagi": "76.20 altında kapanış zayıflık işareti"
+          "yukari": "334.00 üstünde kapanış yükselişi teyit eder",
+          "asagi": "329.00 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend düşüş"
+        "ozet": "Trend yükseliş · son 20 günün zirvesi 329.00 kırıldı (hacim ortalamanın 1.7 katı)"
       }
     },
     {
       "code": "HEKTS",
-      "price": "1.44",
-      "chg": "+0.70%",
-      "avg1w": "1.43",
-      "avg1m": "1.53",
-      "hist": [2.92, 2.93, 2.85, 2.82, 2.85, 2.83, 2.8, 2.82, 2.79, 2.82, 2.82, 2.85, 2.9, 2.85, 2.84, 2.84, 2.86, 2.73, 2.71, 2.65, 2.6, 2.64, 2.81, 3.0, 2.86, 2.89, 2.84, 2.84, 2.67, 2.41, 2.43, 2.34, 2.27, 2.29, 2.27, 2.16, 2.18, 2.08, 2.08, 2.04, 2.18, 2.16, 2.16, 2.19, 2.13, 2.16, 2.19, 2.14, 2.14, 2.11, 2.08, 2.03, 1.92, 1.97, 1.89, 1.83, 1.75, 1.7, 1.6, 1.58, 1.6, 1.7, 1.69, 1.83, 1.82, 1.76, 1.8, 1.71, 1.67, 1.7, 1.68, 1.7, 1.64, 1.57, 1.58, 1.51, 1.5, 1.48, 1.43, 1.57, 1.56, 1.49, 1.58, 1.47, 1.45, 1.45, 1.42, 1.41, 1.43, 1.44],
-      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "price": "1.42",
+      "chg": "-1.39%",
+      "avg1w": "1.42",
+      "avg1m": "1.51",
+      "hist": [2.93, 2.85, 2.82, 2.85, 2.83, 2.8, 2.82, 2.79, 2.82, 2.82, 2.85, 2.9, 2.85, 2.84, 2.84, 2.86, 2.73, 2.71, 2.65, 2.6, 2.64, 2.81, 3.0, 2.86, 2.89, 2.84, 2.84, 2.67, 2.41, 2.43, 2.34, 2.27, 2.29, 2.27, 2.16, 2.18, 2.08, 2.08, 2.04, 2.18, 2.16, 2.16, 2.19, 2.13, 2.16, 2.19, 2.14, 2.14, 2.11, 2.08, 2.03, 1.92, 1.97, 1.89, 1.83, 1.75, 1.7, 1.6, 1.58, 1.6, 1.7, 1.69, 1.83, 1.82, 1.76, 1.8, 1.71, 1.67, 1.7, 1.68, 1.7, 1.64, 1.57, 1.58, 1.51, 1.5, 1.48, 1.43, 1.57, 1.56, 1.49, 1.58, 1.47, 1.45, 1.45, 1.42, 1.41, 1.43, 1.44, 1.42],
+      "histD": ["08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 37.4,
-        "volat": 4.1,
-        "volRatio": 1.16
+        "rsi": 36.1,
+        "volat": 4.2,
+        "volRatio": 0.58
       },
       "teknik": {
         "durum": "notr",
@@ -236,7 +330,7 @@
         "olaylar": [],
         "kisa": [],
         "trend": "düşüş",
-        "rsi": 37.4,
+        "rsi": 36.1,
         "destek": 1.41,
         "direnc": 1.7,
         "senaryo": {
@@ -248,38 +342,34 @@
     },
     {
       "code": "KONTR",
-      "price": "1.68",
-      "chg": "-2.89%",
-      "avg1w": "1.76",
-      "avg1m": "2.18",
-      "hist": [4.2, 4.06, 4.01, 3.94, 3.83, 3.84, 4.21, 3.98, 4.0, 3.95, 3.88, 3.9, 3.87, 3.78, 3.74, 3.73, 3.68, 3.57, 3.43, 3.3, 3.22, 3.33, 3.28, 3.3, 3.3, 3.3, 3.5, 3.48, 3.35, 3.15, 3.15, 2.84, 2.56, 2.31, 2.54, 2.3, 2.28, 2.2, 2.04, 2.0, 2.2, 2.34, 2.2, 2.19, 2.07, 2.03, 2.09, 2.03, 1.98, 1.92, 1.87, 1.7, 1.62, 1.55, 1.49, 1.38, 1.27, 1.39, 1.52, 1.67, 1.83, 2.01, 2.21, 2.43, 2.67, 2.68, 2.67, 2.41, 2.17, 2.38, 2.36, 2.59, 2.6, 2.75, 2.69, 2.52, 2.37, 2.18, 2.29, 2.29, 2.2, 1.98, 1.98, 1.93, 1.93, 1.88, 1.76, 1.73, 1.73, 1.68],
-      "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10"],
+      "price": "1.73",
+      "chg": "+2.98%",
+      "avg1w": "1.73",
+      "avg1m": "2.15",
+      "hist": [4.06, 4.01, 3.94, 3.83, 3.84, 4.21, 3.98, 4.0, 3.95, 3.88, 3.9, 3.87, 3.78, 3.74, 3.73, 3.68, 3.57, 3.43, 3.3, 3.22, 3.33, 3.28, 3.3, 3.3, 3.3, 3.5, 3.48, 3.35, 3.15, 3.15, 2.84, 2.56, 2.31, 2.54, 2.3, 2.28, 2.2, 2.04, 2.0, 2.2, 2.34, 2.2, 2.19, 2.07, 2.03, 2.09, 2.03, 1.98, 1.92, 1.87, 1.7, 1.62, 1.55, 1.49, 1.38, 1.27, 1.39, 1.52, 1.67, 1.83, 2.01, 2.21, 2.43, 2.67, 2.68, 2.67, 2.41, 2.17, 2.38, 2.36, 2.59, 2.6, 2.75, 2.69, 2.52, 2.37, 2.18, 2.29, 2.29, 2.2, 1.98, 1.98, 1.93, 1.93, 1.88, 1.76, 1.73, 1.73, 1.68, 1.73],
+      "histD": ["08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 altında",
         "rsiTxt": "nötr",
-        "rsi": 32.9,
-        "volat": 3.9,
-        "volRatio": 0.57
+        "rsi": 35.7,
+        "volat": 4.1,
+        "volRatio": 0.52
       },
       "teknik": {
-        "durum": "izle",
-        "ad": "izle",
-        "puan": -1,
-        "olaylar": [
-          "son 20 günün dibi 1.73 aşağı kırıldı (hacim teyidi yok)"
-        ],
-        "kisa": [
-          "dip kırılımı"
-        ],
+        "durum": "notr",
+        "ad": "nötr",
+        "puan": 0,
+        "olaylar": [],
+        "kisa": [],
         "trend": "yatay",
-        "rsi": 32.9,
+        "rsi": 35.7,
         "destek": 1.68,
-        "direnc": 1.73,
+        "direnc": 2.75,
         "senaryo": {
-          "yukari": "1.73 üstünde kapanış yükselişi teyit eder",
+          "yukari": "2.75 üstünde kapanış yükselişi teyit eder",
           "asagi": "1.68 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend yatay · son 20 günün dibi 1.73 aşağı kırıldı (hacim teyidi yok)"
+        "ozet": "Trend yatay"
       }
     }
   ],
@@ -501,7 +591,7 @@
         "rsiTxt": "nötr",
         "rsi": 36.7,
         "volat": 1.7,
-        "volRatio": 0.7
+        "volRatio": 1.2
       },
       "teknik": {
         "durum": "notr",
@@ -534,7 +624,7 @@
         "rsiTxt": "nötr",
         "rsi": 41.2,
         "volat": 2.4,
-        "volRatio": 1.01
+        "volRatio": 1.12
       },
       "teknik": {
         "durum": "notr",
@@ -592,38 +682,37 @@
     },
     {
       "code": "BZ=F",
-      "price": "82.74",
-      "chg": "-8.25%",
-      "avg1w": "88.65",
-      "avg1m": "92.29",
+      "price": "84.77",
+      "chg": "-6.00%",
+      "avg1w": "89.06",
+      "avg1m": "92.39",
       "name": "Brent",
-      "hist": [82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 82.74],
+      "hist": [82.49, 83.55, 87.72, 88.91, 88.98, 87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 84.77],
       "histD": ["08-06", "08-07", "08-10", "08-11", "08-12", "08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
-        "rsiTxt": "aşırı satım",
-        "rsi": 28.7,
-        "volat": 2.9,
-        "volRatio": 1.49
+        "rsiTxt": "nötr",
+        "rsi": 30.9,
+        "volat": 2.4,
+        "volRatio": 1.08
       },
       "teknik": {
         "durum": "olasi_satis",
         "ad": "olası satış",
         "puan": -2,
         "olaylar": [
-          "son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)",
-          "RSI 29 — aşırı satım, ama trend düşüşte (dönüş teyidi yok)"
+          "son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
         ],
         "kisa": [
           "dip kırılımı"
         ],
         "trend": "düşüş",
-        "rsi": 28.7,
-        "destek": 82.74,
+        "rsi": 30.9,
+        "destek": 84.77,
         "direnc": 89.37,
         "senaryo": {
           "yukari": "89.37 üstünde kapanış yükselişi teyit eder",
-          "asagi": "82.74 altında kapanış zayıflık işareti"
+          "asagi": "84.77 altında kapanış zayıflık işareti"
         },
         "ozet": "Trend düşüş · son 20 günün dibi 89.37 aşağı kırıldı (hacim teyidi yok)"
       }
@@ -635,114 +724,114 @@
   },
   "news": [
     {
-      "t": "🟢 Tofaş (TOASO) Stellantis Ile Yeni Anlaşma Yaptı: Yatırım Ve Üretim Detayları  (Finans Hattı)",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQUtnNUxjNTVsd3p4NXlhdGYzWTJGeklMbXNma1pkd3JvdVVFX09pRFhmWjVNOXgwR1JBY0ZYQkZvbmNCeml2b1BTUEU1bFhMaG1IM3plRW1NVTM0RWx6ZTBQai1GMW1QbTFHTUhLbTNXQW04b2hHZ3ZmYmVkTThPZzVMckpwM1NLbEZld0VKWVZfZk9qMk16R1ZDWlU?oc=5"
+      "t": "🟢 Pegasus (PGSUS) için 260 TL hedef fiyat, Deniz Yatırım açıkladı  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcnFvNk5fWExpbHA1Nk93Q0RNeW5CdVFnaTh5bmVBeEVnNk96ZDJiRzhxeEkxaXU3WjdnZVNaM1ZQRC1jXzlnVkpydlkwLVF3bUhpbFB0SWdXMGE5QXd2QnJmTW5QOTlBbEZKTUlxUkVXc0k4OE13TGlBSVdkSWNDYUtPNVM0bDRS?oc=5"
     },
     {
-      "t": "⚪ TOASO Hisse Senedi Fiyatı ve Grafiği - Tofaş Türk Otomobil Fabrikası A.Ş.  (Sanayi Gazetesi)",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUjZpaER6QV8zT040Ym1tXzBzVWNCSHdkemJXREdhRF9nZ0xFblM0WWlsZFNhbFBxd0Fvb2FaWTVsdk1Jak03NlJzandtM0RlQUhRNl9zRlA1N25MWVM2LVNpUER6Ni1IRUsweUozMUNHSkNmbEtaZFh4QTFmYllWVzhlQUlzRVRjWkJn?oc=5"
+      "t": "🟢 Pegasus’un (PGSUS) yolcu sayısı kasımda yüzde 6 arttı  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9HY3NWR0VUaWpxc3hKQlZWNjdkcXM5dHVTdElianBTcUJzbkluN3FzLU9GYmtBOEpjUFlWckFjQTVSVzl3QmhBOThBVGRyMmVhdkdFbVp0dWdfbWtlU3BkNDJCQkRVWDlsNDF0NmEtMnFETng4RmM2a0VEVQ?oc=5"
     },
     {
-      "t": "🟢 Tofaş'ın Stellantis ile yeni üretim sözleşmeleri onaylandı (TOASO)  (Borsatek)",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5sQlVmZTVTUklKT21DdURENVpRYlY1c2JQRDlTVGQ0MXJnNFVjcjc3OG1pRHFic2E5UElQem9wbW43cWVnYlFiLWprT1VObUlwZnQxRE9oU0FOcVhxa0tKV2NKSlZ3RkRtNGh2SFE5bzl2b1NMNUFj?oc=5"
+      "t": "⚪ Tahtada BofA var! Pegasus (PGSUS) hissesinde 1,7 milyon...  (Hisse.net)",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOY3ctS2JCbVFLbWVqRnYwQmZQTTZLU2FqZ3RGbDNfZjExVS1Ja2dUZkowQmpqamtwODcyQ19zN3JxOE1rcUQxYjNTT0tXMVlkRkw0MHhYcHBWUmxLdVVYckVPWmJwSzdCZmNJTnYwZ0lQelYzZWo3VnpoTEppaEJWdEszU3lkaTZIa090VnJINWhidW91QW5ya0dBR3pZZlVsZElZc29n0gGmAUFVX3lxTE5jdy1LYkJtUUttZWpGdjBCZlBNNktTYWpndEZsM19mMTFVLUlrZ1RmSjBCampqa3A4NzJDX3M3cnE4TWtxRDFiM1NPS1cxWWRGTDQweFhwcFZSbEt1VVhyRU9aYnBLN0JmY0lOdjBnSVB6VjNlajdWemhMSmloQlZ0SzNTeWRpNkhrT3RWckg1aGJ1b3VBbnJrR0FHellmVWxkSVlzb2c?oc=5"
     },
     {
-      "t": "🟢 MKK açıkladı: Turkcell (TCELL) yatırımcılarına temettü ödemesi yaptı! Hisse başına 4 TL  (CNBC-e)",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPR0ZNOW1WczNUTkdndVVrakNEVmd5aTRjb1VwYms0YlVKOW1zcnBfdzExTjJaUm50V0ZqOXBOQkFHVU1PUHVhdXc4b3JFT3AwX1FRbE15ZVZ2M2ZUQ2Y1T183ekpSbmtVTHFxeEhLVDBtem5vU3N4RlRjdFJCcGZiREpxRWhqYkNtWmFBOW9rQmo3ZEgwOUNzLVR1UW5zZGU5bVhYNFB2ZVRZTnJUQ3VWQUxTQVZ1eDBnMnc?oc=5"
+      "t": "⚪ BofA Türk Hava Yolları’nda (THYAO) 985 milyon TL’lik alım yaptı  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOT1ZHWFpMZk1mdExBR21oanc4b2k4R2tXWnBEakhuZi1wNlZJQjdiTWVpT2I5cFhxcVJYNmRmTkc5MVhFNFpWUmxITTJlNkpCZGVfZy1QbndPM2trVDh6Z1BxS3ppZTEwbTBESmtYX0dRM29YNzRkMkg5dzRXQ25iWHRhTWVZX0U?oc=5"
     },
     {
-      "t": "🟢 Turkcell’den (TCELL) 3,4 TL temettü geliyor, fiyat düzeltmesi yapıldı  (Paratic Haber)",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNeGdyYmVfMFBfM0tkcGc3NlBrbzBYUzFBUGxGSTZXVGEydjhUM3loejlxdXd6MnNHSVNuNUpBS2o5LVpDVmdHems2ZmZzRUdqZEVydFZNaVUzbzdHTzZ4Y1h5UWtoTG9FLWdVOXRYQldZSFIzRzZOQVFKU3dpYWxSZkNLcGgxUkhxaE13NzRn?oc=5"
+      "t": "⚪ Türk Hava Yolları’nda petrol rüzgârı: hisseyi neler destekliyor?  (Midas)",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaWo4cDBuc1JFTkdXbWRpN2NRSWk4Z3RvVXhpNjBGMTE5bmZCVDRVc09rZWg1U2p2cXg4c0NfRllaRmxyNVpkaFJwUUJnblBWTGpZLTlLUWgwSVRlcGp2Tk8zM0tTd1VZaWNtdk9VX3ItUk5SZ1NPcUZtTlJ0eHVYTjlBYnFwNEl5elVhV3Fkd3B0a3VwcDJwMDBHeVpXQ2RsckY3UmJjcmczMVhuY2lvTzg2MA?oc=5"
     },
     {
-      "t": "🟢 Turkcell, TCELL.E kodu ile pay başına 4 TL brüt temettü dağıtıyor  (Investing.com Türkiye)",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYXZWSVdOZGExTnB6MS15dTMtdUc3R0k0N2FUQ0xzTU9pbUhvV2pieUZKb3JBM3hJS0RfR0xzemtRY3k4WUlwdzhBMjRsOGtyX2w4YnA4ekVaNkptdU9fLWtyeEFaOWdmQmRTbURWMEZicXRibllDams0V2k3b1VrVXpTTWh1SXVXb01tVERXcVQ2RkhWLXV4UmtrdFdlZ0FwdU1ETXZGRmJZN2dISkxIVUFZNEF5Y056eHc?oc=5"
+      "t": "⚪ Türk Hava Yolları (THY) hisselerinde 2 kurum üzerinden yüklü alım  (İşçi Haber)",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSVhkUExSZDljRnBzS2duSG01VFdUUWY1a1JLeHJWN0w4SEkxLWhORzZDQTlwM0g1QVEwYzE2WUZzT0szVDFMVkktQnlVT0pLUmhXYkVaQjBqeUNoOC0tZGd3U0gtZVc4eGh6cmFQSzRsUmk1S3BlRVZiWTFPZXBYVnhQZXN3MzRVV0NKajI3ZXBiTWxEbWtLRjV3VHhnNmltYjQwcG56RQ?oc=5"
     },
     {
-      "t": "⚪ JPMorgan, Ford Otomotiv (FROTO) hisseleri için yeni hedef fiyatını açıkladı  (Rota Borsa)",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNV3hHU0ozbFFYSVVRc05RRnJ1UGstTGFWc19iUUdzSmJ0V0tIdHRMRmNyZ3F2d2NlRXNXZ0twU29MZmRkUnctalc2UHdfdHExSmktUFFkVHNfamVGTlYyWEhNb1Q2c0N0NDM5UmNqUENOalVjUW82alBxTlpWWGFhd2s1Y2k5NkU5bklIVFJKSHBIQzRsMDJCRm9rY3o1UQ?oc=5"
+      "t": "⚪ Mehmet Sinan Tara’dan Enka İnşaat’ta (ENKAI) hisse alış açıklaması  (Rota Borsa)",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSkpqSG95anJlcGxfVkw1TWVMZ2lZVVZWWEpudnY0anMyUzNXZTMyT0hlcFJ3RENMTFVSazhvQll1Ni1oaC1iTHp2NjZFYnBEWnJPRXo0VlZfMnJKaGFiazJFZ1d0MEl0V2hNakJvS1lUVVQ0bThzWW9WY0hiVXk4cEtQWFpQNzVLODZuVGx6dGtLMUk?oc=5"
     },
     {
-      "t": "⚪ Astor Enerji, Bağımsız YK Üyesi İsmail Şahiner’in istifasını duyurdu  (Investing.com Türkiye)",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYlV5ekpxNnJNUVVvSXRBcXVBMUp5bk1uc1h1UGpseGhvWTRQdnpRMllHWWJPLW1Jdk1VYmI4MXpNNHJTNnJLY2ktQ0M0bHVKbml4Ny1zWE1LZ3JFaTY0SVIxekRRYl9NN3VwTjRUVDNCVmdMYXlhbWFPMWNpV0hqRlZ4UTg5NWNHenpLb2c4dE1xanl2VDlnandlSVAwQjZiX19NbHVaSzNiWFhzb1hVZTdSRTV5a3oycm9jMg?oc=5"
+      "t": "⚪ Astor Enerji yönetiminde istifa  (Gazete İpekyol)",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYVRoODU3UXA1b3ZWbzJLc2pSclZwX3luZEI3YVVOTzdzNHRtdmFTMmljMjlPWGNIRXF0dTk1TlpIWWU4TEhrUWR3WE0zaTdaT0VaY2k2djNRRVJSYXdWX19GQVBYUk9vLThWYWVVTkRhT0tZUUJDOG11N1VaV3FSQm1B?oc=5"
     }
   ],
   "world": [
     {
-      "t": "🌍 Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires  (BBC World)",
-      "link": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss"
+      "t": "🌍 Blast at Serbia explosives factory kills 11 and injures more than 1,700  (BBC World)",
+      "link": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss"
     },
     {
       "t": "🌍 Eritrea condemns UK’s visa ban after clash over migrant returns  (Guardian World)",
       "link": "https://www.theguardian.com/uk-news/2026/dec/11/eritrea-condemns-uks-visa-ban-over-migrant-returns"
     },
     {
-      "t": "🌍 Milwaukee mosque shooting: What to know about gunman  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/news/2026/12/12/milwaukee-mosque-shooting-what-to-know-about-gunman?traffic_source=rss"
+      "t": "🌍 Milwaukee Muslim leaders speak out after shooting: ‘Faiths are in danger’  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/news/2026/12/12/milwaukee-muslim-leaders-speak-out-after-shooting-faiths-are-in-danger?traffic_source=rss"
     },
     {
-      "t": "🌍 U.S. draw sets up Sweden showdown at 2027 Women's World Cup  (NPR World)",
-      "link": "https://www.npr.org/2026/12/11/nx-s1-6069495/fifa-womens-world-cup-soccer-brazil-2027"
+      "t": "🌍 Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile  (NPR World)",
+      "link": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain"
     },
     {
-      "t": "🌍 Japan: Cosplayers bring iconic characters to life at Tokyo Comic Con  (Euronews)",
-      "link": "https://www.euronews.com/video/2026/12/12/japan-cosplayers-bring-iconic-characters-to-life-at-tokyo-comic-con"
+      "t": "🌍 Tokayev praises Trump's Ukraine peace effort ahead of G20  (Euronews)",
+      "link": "https://www.euronews.com/2026/12/12/tokayev-praises-trumps-ukraine-peace-effort-ahead-of-g20"
     },
     {
-      "t": "🌍 EU's delayed budget showdown puts Ukraine support in 'limbo'  (DW)",
-      "link": "https://www.dw.com/en/eu-s-delayed-budget-showdown-puts-ukraine-support-in-limbo/a-80202489?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 In Gaza, Morocco balances ties with Israel and aid for Palestinians  (DW)",
+      "link": "https://www.dw.com/en/in-gaza-morocco-balances-ties-with-israel-and-aid-for-palestinians/a-80200219?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 'Trump 2027 öncesi Küba'ya askeri müdahalede bulunabilir' iddiası  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/trump-2027-oncesi-kubaya-askeri-mudahalede-bulunabilir-iddiasi-966299.html"
+      "t": "🇹🇷 Hazine ve Maliye ile Dışişleri bakanlıklarının 2027 yılı bütçeleri TBMM Genel Kurulunda kabul edildi  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/gundem/hazine-ve-maliye-ile-disisleri-bakanliklarinin-2027-yili-butceleri-tbmm-genel-kurulunda-kabul-edildi-966382.html"
     },
     {
-      "t": "🇹🇷 Ahmet Türk ve Sofya Alağaş'ın göreve iadesi: Kayyum uygulamasına son verilecek mi?  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/ckjwjxdjg0d1o?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Belgrad'da patlayıcı fabrikasındaki infilaklardan sonra üç günlük yas  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/c8dx17ldd279o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 'Eğitim Süreçlerinin Güvenliği' konulu genelge Resmi Gazete'de  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/egitim-sureclerinin-guvenligi-konulu-genelge-resmi-gazete-de-3934359"
+      "t": "🇹🇷 Ümraniye’de istinat duvarı çöktü  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/umraniyede-istinat-duvari-coktu-3934554"
     },
     {
-      "t": "🇹🇷 Küçükçekmece'de 482 kilogram uyuşturucu ele geçirildi. 2 şüpheli tutuklandı  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/kucukcekmecede-482-kilogram-uyusturucu-ele-gecirildi-2-supheli-tutuklandi-1755072"
+      "t": "🇹🇷 Çamurlu ayakkabılarını çıkarıp markete çorapla girdi  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/galeri-camurlu-ayakkabilarini-cikarip-markete-corapla-girdi-1755226"
     },
     {
-      "t": "🇹🇷 ABD'de bir camiye düzenlenen silahlı saldırıda bir kişi hayatını kaybetti  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/c3pw49r7n5q0o?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Bilge'nin daha büyük modeli için geliştirici ağı genişletilecek  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/bilim-teknoloji/bilgenin-daha-buyuk-modeli-icin-gelistirici-agi-genisletilecek-966381.html"
     },
     {
-      "t": "🇹🇷 Cezaevinden çıktı: 16 yaşındaki kız arkadaşını vurdu  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/cezaevinden-cikti-16-yasindaki-kiz-arkadasini-vurdu-3934358"
+      "t": "🇹🇷 Kocasını öldürdü, hapse girdi, kızının kimliğine büründü, firar etti ve ortadan kayboldu  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/cmdx17r4xexno?at_medium=RSS&at_campaign=rss"
     }
   ],
   "_teshis": {
     "dunya": [
-      "BBC World: 28 öğe / 2 alındı / 0 elendi | ilk: Ukraine and Russia signal support for Trump-backed Christmas",
+      "BBC World: 30 öğe / 2 alındı / 0 elendi | ilk: Blast at Serbia explosives factory kills 11 and injures more",
       "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Eritrea condemns UK’s visa ban after clash over migrant retu",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Milwaukee mosque shooting: What to know about gunman",
-      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: U.S. draw sets up Sweden showdown at 2027 Women's World Cup",
-      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Japan: Cosplayers bring iconic characters to life at Tokyo C",
-      "DW: 12 öğe / 2 alındı / 0 elendi | ilk: EU's delayed budget showdown puts Ukraine support in 'limbo'",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Milwaukee Muslim leaders speak out after shooting: ‘Faiths a",
+      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Catalan separatist Puigdemont returns to Spain after 9 years",
+      "Euronews: 50 öğe / 2 alındı / 1 elendi | ilk: Tokayev praises Trump's Ukraine peace effort ahead of G20",
+      "DW: 13 öğe / 2 alındı / 0 elendi | ilk: In Gaza, Morocco balances ties with Israel and aid for Pales",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "AA: OKUNAMADI TimeoutError: The read operation timed out",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: 'Trump 2027 öncesi Küba'ya askeri müdahalede bulunabilir' id",
-      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Ahmet Türk ve Sofya Alağaş'ın göreve iadesi: Kayyum uygulama",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: 'Eğitim Süreçlerinin Güvenliği' konulu genelge Resmi Gazete'",
-      "NTV: 20 öğe / 2 alındı / 1 elendi | ilk: Son dakika deprem mi oldu? Az önce deprem nerede oldu? İstan",
+      "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Hazine ve Maliye ile Dışişleri bakanlıklarının 2027 yılı büt",
+      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Belgrad'da patlayıcı fabrikasındaki infilaklardan sonra üç g",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Ümraniye’de istinat duvarı çöktü",
+      "NTV: 20 öğe / 2 alındı / 2 elendi | ilk: Son dakika deprem mi oldu? Az önce deprem nerede oldu? İstan",
       "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
     ],
     "hisse": "10 başlık geldi, 0 elendi",
     "hisse_ham": [
-      "Tofaş (TOASO) Stellantis Ile Yeni Anlaşma Yaptı: Yatırım Ve Üretim Det",
-      "TOASO Hisse Senedi Fiyatı ve Grafiği - Tofaş Türk Otomobil Fabrikası A",
-      "Tofaş'ın Stellantis ile yeni üretim sözleşmeleri onaylandı (TOASO)",
-      "MKK açıkladı: Turkcell (TCELL) yatırımcılarına temettü ödemesi yaptı! ",
-      "Turkcell’den (TCELL) 3,4 TL temettü geliyor, fiyat düzeltmesi yapıldı",
-      "Turkcell, TCELL.E kodu ile pay başına 4 TL brüt temettü dağıtıyor"
+      "Pegasus (PGSUS) için 260 TL hedef fiyat, Deniz Yatırım açıkladı",
+      "Pegasus’un (PGSUS) yolcu sayısı kasımda yüzde 6 arttı",
+      "Tahtada BofA var! Pegasus (PGSUS) hissesinde 1,7 milyon...",
+      "BofA Türk Hava Yolları’nda (THYAO) 985 milyon TL’lik alım yaptı",
+      "Türk Hava Yolları’nda petrol rüzgârı: hisseyi neler destekliyor?",
+      "Türk Hava Yolları (THY) hisselerinde 2 kurum üzerinden yüklü alım"
     ]
   }
 }
