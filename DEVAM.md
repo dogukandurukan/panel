@@ -26,6 +26,26 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0. 14 ARALIK — operasyon merkezi, Phase 1
+
+- **Görev ve proje:** her kayıt kendi anahtarında — `d:g:<id>`, `d:p:<id>`,
+  `d:opsAyar` (günlük kapasite, haftanın gününe göre proje). Senkron anahtar
+  başına çalıştığı için iki cihaz aynı anda ekleyebilir. Kayıt silinmez:
+  görev iptal edilir, proje arşivlenir.
+- **Proje adı, plan, iş bilgisi REPOYA GİRMEZ** (kod, test, commit, bu dosya).
+  Plan özel bir JSON'dan Projeler ▸ Düzen ve aktarım ile alınır.
+- Saf mantık `OPS-SAF` bloğunda (`opsAyristir` kural tabanlı Türkçe ayrıştırıcı,
+  `opsGunPlanla`, `opsIceAktar`), test `tests/js/ops.test.mjs`. Geriye bakan
+  regex kullanma: eski iOS Safari bütün script'i düşürür.
+- `d:tasks` artık yalnızca okunur; `opsGoc` içindekileri göreve çevirir.
+- **Senkron:** `syncPush` önce okuyup birleştiriyor (eskiden uzaktaki yeni kaydı
+  ezebiliyordu). Yalnızca görev/proje değiştiyse sayfa yenilenmez.
+- **Sırada:** Phase 2 ajan koordinasyonu (özel depoda Issues, girişli küçük
+  sunucu), 3 Gmail taslağı + takvim, 4 brifing, 5 finans. Kişisel görev, sağlık,
+  e-posta içeriği ve finans GitHub'a yazılmaz.
+
+---
+
 ## 0a. 10 KASIM — antrenman seçimi + alt sekmeler
 
 - **Antrenman türü güne göre seçilebilir.** `d:antSec` {tarih:tür} (senkronlu);
