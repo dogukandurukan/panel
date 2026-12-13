@@ -2113,7 +2113,10 @@ const MP={
  3:[['Kahvaltı ~09:30','70g yulaf + 250ml süt + 1 muz + 15g fıstık ezmesi + 1 ölçek whey',705,45,90],['Öğle ~13:00','130g tavuk + 90g (kuru) tam buğday makarna + domates sos + 20g rende peynir + 2 dilim ekmek',850,67,106],['Ara ~18:00','250g süzme yoğurt + 1 porsiyon mevsim meyvesi + 20g ceviz',460,26,34],['Akşam ~20:30','2 kutu ton (~160g) + 350g haşlanmış patates + yeşillik + 1 yk zeytinyağı',625,49,76],['Gece ~22:00','250ml kefir + 1 elma',220,8,37]],
  4:[['Kahvaltı ~09:00','3 yumurta + 30g peynir + 5-6 zeytin + domates-salatalık + 3 dilim ekmek + 1 muz',730,37,82],['PW Shake ~13:15','1 ölçek whey + 1 büyük muz + 300ml süt',390,36,48],['Öğle ~14:15','150g dana bonfile + 300g pirinç pilavı + 200g fırın sebze',935,58,108],['Ara ~17:30','250g yoğurt + 1 elma + 30g kuru üzüm',335,10,59],['Akşam ~20:00','130g tavuk sote + 250g bulgur pilavı + salata',590,52,73]],
  5:[['Kahvaltı ~09:00','3 yumurta + 60g yulaf (250ml sütle) + 1 muz',665,35,79],['PW Shake ~13:15','1 ölçek whey + 1 büyük muz + 300ml süt',390,36,48],['Öğle ~14:15','150g somon + 350g haşlanmış patates + yeşil salata',670,42,76],['Ara ~17:30','250g süzme yoğurt + 1 porsiyon meyve + 20g bal',390,23,49],['Akşam ~20:00','120g hindi + 300g bulgur pilavı + 150g zeytinyağlı sebze + 1 dilim ekmek',840,55,103]],
- 6:[['Kahvaltı ~09:00','Ölçülü serpme: 3 yumurta, 40g peynir, zeytin, 3 dilim ekmek, domates + 1 muz',755,39,82],['PW Shake ~13:15','1 ölçek whey + 1 büyük muz + 300ml süt',390,36,48],['Öğle ~14:15','120g ızgara tavuk/köfte + 350g pirinç pilavı + salata',755,49,106],['Ara ~17:30','1 meyve + 250g süzme yoğurt + 20g kuruyemiş',460,27,36],['Akşam ~20:00','Dışarıda esnek: ~140g ızgara balık/et + salata + 2 dilim ekmek + 150g pilav',725,47,82]],
+ /* v3 (14 Ara): Cumartesi bacak günü değil, sabah kolay koşu. Antrenman
+    sonrası shake kalktı; whey ara öğüne geçti (protein ~200 g korunuyor),
+    pilav azaldı, gece kefir. Değerler panelin besinCoz tablosundan. */
+ 6:[['Kahvaltı ~10:00 (koşu sonrası)','3 yumurta + 40g beyaz peynir + 5 zeytin + domates + 3 dilim tam buğday ekmek + 1 muz',700,40,72],['Öğle ~13:30','170g ızgara tavuk + 250g pirinç pilavı + salata',728,59,88],['Ara ~17:30','250g süzme yoğurt + 1 ölçek whey + 1 meyve + 20g ceviz',566,51,36],['Akşam ~20:00','Dışarıda esnek: ~140g ızgara balık/et + salata + 2 dilim ekmek + 150g pilav',582,42,84],['Gece ~22:00','250ml kefir + 1 elma',231,9,36]],
  0:[['Kahvaltı ~09:30','3 yumurta + 50g yulaf (250ml sütle) + 1 meyve + 1 muz',720,35,94],['Öğle ~13:00','150g tavuk/et + 300g pirinç veya bulgur pilavı + sebze + 2 dilim ekmek',965,66,130],['Ara ~17:00','250g süzme yoğurt + 25g ceviz + 1 elma',500,26,38],['Akşam ~20:00','1 kase mercimek çorbası + 150g tavuk/balık + salata + 1 dilim ekmek',570,53,50],['Gece ~22:00','250ml kefir',125,8,12]]
 };
 
@@ -2122,7 +2125,11 @@ const MP={
    bu tabana DAHİLDİR, ayrıca telafi gerekmez. Karb güne göre kayıyor:
    kcal = 2950 + 4 × (günün karbı − 360). */
 const DEFAULT_TARGETS={kcal:2950,p:185,c:360,y:85};
-const CARB_BY_DAY={1:370,2:380,3:335,4:370,5:365,6:380,0:320};
+const CARB_BY_DAY={1:370,2:380,3:335,4:370,5:365,6:320,0:320};
+/* v3 (14 Ara): Cumartesi bacak günü (380) → kolay koşu (320). Geçmiş günler
+   eski tabloyla değerlendirilir (hdGunHedefi). */
+const CARB_BY_DAY_ESKI={1:370,2:380,3:335,4:370,5:365,6:380,0:320};
+const karbGun=(d,k)=>((k&&!prog2Mi(k))?CARB_BY_DAY_ESKI:CARB_BY_DAY)[d];
 /* Haftalık karb tabanı. Günlük kcal buradan türüyor; `targets.c` taban olarak
    kullanılamaz çünkü sürüm göçünde O GÜNÜN karbıyla tohumlanıyor. */
 const CARB_BAZ=360;
@@ -6828,9 +6835,9 @@ const HD_PENCERE=7;
 /* O günün TABAN hedefi. gunlukHedef()'in tonaj düzeltmesi burada yok:
    geçmiş günün tonaj karşılaştırmasını yeniden kurmak gerekirdi ve haftalık
    bakışta taban zaten doğru referans. */
-function hdGunHedefi(d){
+function hdGunHedefi(d,k){
   const oto=targets.cAuto!==false;
-  const c=oto?(CARB_BY_DAY[d]??num(targets.c)):num(targets.c);
+  const c=oto?(karbGun(d,k)??num(targets.c)):num(targets.c);
   return {kcal:num(targets.kcal)+(oto?4*(c-CARB_BAZ):0),p:num(targets.p),c:c};
 }
 async function hdTopla(bas,son){
@@ -6847,7 +6854,7 @@ async function hdTopla(bas,son){
         return{kcal:a.kcal+f*num(x.kcal),p:a.p+f*num(x.p),c:a.c+f*num(x.c)};},{kcal:0,p:0,c:0});
       /* Kaydı olan ama hiç porsiyon işaretlenmemiş gün "0 kcal yedim" değil,
          "girilmemiş" demek — ortalamayı aşağı çekmesin. */
-      if(t.kcal>0){const h=hdGunHedefi(d);o.gun++;
+      if(t.kcal>0){const h=hdGunHedefi(d,k);o.gun++;
         o.kcal+=t.kcal;o.p+=t.p;o.c+=t.c;o.hKcal+=h.kcal;o.hP+=h.p;o.hC+=h.c;}
     }
     const gex=gunProg(k).ex;
