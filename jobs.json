@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated": "2026-12-12 23:24",
+ "updated": "2026-12-13 22:43",
  "ok": true,
  "count": 9,
- "pool": 19,
+ "pool": 18,
  "quota": {
   "tr": 3,
   "de": 3,
@@ -11,130 +11,6 @@
   "uk": 3
  },
  "items": [
-  {
-   "id": "7f7c3e54e965",
-   "title": "Data Analyst (All genders)",
-   "company": "Skdse",
-   "location": "Munich, Bavaria",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 2,
-   "rank": 0,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535",
-   "publication_date": "2026-12-11",
-   "fit_score": 92,
-   "fit_reason": "rol primary +30; konum +10; beceri 6×5 +30; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Power BI",
-    "Tableau",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
-   "seniority": "mid",
-   "focus": "bi",
-   "focus_scores": {
-    "ml": 1,
-    "bi": 16,
-    "pipeline": 2,
-    "business": 16
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "At Stark, we forge the future of European and national security through cutting-edge, AI-driven technology and unmatched engineering precision. As a premier defence technology company, our mission is clear: to equip NATO Allies and their partners with next-gen",
-   "keywords": [
-    "dashboard",
-    "finance",
-    "scalab",
-    "pipeline",
-    "stakeholder"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535",
-   "skills": [
-    "sql",
-    "python",
-    "power bi",
-    "tableau",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 92,
-   "posted": "2026-12-11",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "9eb5ee8659ac",
-   "title": "Machine Learning Engineer (All genders)",
-   "company": "Skdse",
-   "location": "Munich, Bavaria",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 2,
-   "rank": 1,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/skdse/machine-learning-engineer-all-genders-munich-bavaria-487926",
-   "publication_date": "2026-12-11",
-   "fit_score": 75,
-   "fit_reason": "rol secondary +18; konum +10; beceri 5×5 +25; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Azure",
-    "Airflow",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
-   "seniority": "mid",
-   "focus": "ml",
-   "focus_scores": {
-    "ml": 17,
-    "bi": 0,
-    "pipeline": 6,
-    "business": 6
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "At Stark, we forge the future of European and national security through cutting-edge, AI-driven technology and unmatched engineering precision. As a premier defence technology company, our mission is clear: to equip NATO Allies and their partners with next-gen",
-   "keywords": [
-    "stakeholder",
-    "pipeline",
-    "anomaly",
-    "experimentation",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/skdse/machine-learning-engineer-all-genders-munich-bavaria-487926",
-   "skills": [
-    "sql",
-    "python",
-    "azure",
-    "airflow",
-    "dbt"
-   ],
-   "score": 75,
-   "posted": "2026-12-11",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
   {
    "id": "681f6385a321",
    "title": "Analytics Engineer - Global Fraud Prevention",
@@ -145,7 +21,7 @@
    "bucket": "de",
    "label": "DE",
    "tier": 1,
-   "rank": 2,
+   "rank": 0,
    "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-03",
@@ -154,8 +30,8 @@
    "also_on": [],
    "source_url": "https://www.arbeitnow.com/jobs/companies/sumup/analytics-engineer-global-fraud-prevention-berlin-27449",
    "publication_date": "2026-12-11",
-   "fit_score": 87,
-   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem mid +5; tazelik +10",
+   "fit_score": 84,
+   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem mid +5; tazelik +7",
    "matched_skills": [
     "Python",
     "Airflow",
@@ -172,7 +48,7 @@
     "business": 3
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
+   "generated_at": "2026-12-13 22:43",
    "summary": "About the team: Our Global Fraud Prevention team protects SumUp and our merchants from fraud across onboarding, banking and card products. As our Analytics Engineer, you'll build one trusted source of truth for fraud data, working closely with the fraud strate",
    "keywords": [
     "cost",
@@ -187,9 +63,127 @@
     "snowflake",
     "dbt"
    ],
-   "score": 87,
+   "score": 84,
    "posted": "2026-12-11",
-   "days": 1,
+   "days": 2,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "72c8c00d51ec",
+   "title": "Senior Software Engineer, Data Platform",
+   "company": "zetaglobal",
+   "location": "Berlin",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 1,
+   "rank": 1,
+   "reserve": false,
+   "is_new": false,
+   "first_seen": "2026-12-10",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/zetaglobal/senior-software-engineer-data-platform-berlin-468232",
+   "publication_date": "2026-12-10",
+   "fit_score": 84,
+   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem senior +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Airflow",
+    "PySpark"
+   ],
+   "location_reason": "Arbeitnow konumu 'Berlin'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 4,
+    "bi": 0,
+    "pipeline": 21,
+    "business": 1
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "WHO WE ARE Zeta Global (NYSE: ZETA) is the AI-Powered Marketing Cloud that leverages advanced artificial intelligence (AI) and trillions of consumer signals to make it easier for marketers to acquire, grow, and retain customers more efficiently. Through the Ze",
+   "keywords": [
+    "enterprise",
+    "cost",
+    "governance",
+    "migration",
+    "data quality",
+    "stakeholder",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/zetaglobal/senior-software-engineer-data-platform-berlin-468232",
+   "skills": [
+    "sql",
+    "python",
+    "airflow",
+    "pyspark"
+   ],
+   "score": 84,
+   "posted": "2026-12-10",
+   "days": 3,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "b8801a3c1e70",
+   "title": "Data Engineering Manager",
+   "company": "All Your BI",
+   "location": "Berlin",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 1,
+   "rank": 2,
+   "reserve": false,
+   "is_new": false,
+   "first_seen": "2026-12-09",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-engineering-manager-berlin-295799",
+   "publication_date": "2026-12-09",
+   "fit_score": 68,
+   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem manager -8; tazelik +4",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Azure",
+    "Databricks"
+   ],
+   "location_reason": "Arbeitnow konumu 'Berlin'",
+   "seniority": "manager",
+   "focus": "business",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 2,
+    "pipeline": 2,
+    "business": 3
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Maybe you call yourself a Lead Data Engineer, Engineering Manager, Pipeline Whisperer, Senior Unblocker-in-Chief… or maybe you just call yourself Sam. Whatever title you use, you'll become the captain and technical owner of one of our data engineering teams, a",
+   "keywords": [
+    "pipeline",
+    "data quality",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-engineering-manager-berlin-295799",
+   "skills": [
+    "sql",
+    "python",
+    "azure",
+    "databricks"
+   ],
+   "score": 68,
+   "posted": "2026-12-09",
+   "days": 4,
    "remote": false,
    "german": false
   },
@@ -205,7 +199,7 @@
    "tier": 1,
    "rank": 0,
    "reserve": false,
-   "is_new": true,
+   "is_new": false,
    "first_seen": "2026-12-12",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
@@ -232,7 +226,7 @@
     "business": 3
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
+   "generated_at": "2026-12-13 22:43",
    "summary": "About the role As a Data Engineer at Da Vinci, you will play a critical role in designing, building, and optimizing the data platform that powers our trading decisions. You’ll work closely with traders, quantitative researchers, and software engineers to ensur",
    "keywords": [
     "scalab",
@@ -251,7 +245,7 @@
    ],
    "score": 94,
    "posted": "2026-12-12",
-   "days": 0,
+   "days": 1,
    "remote": false,
    "german": false
   },
@@ -267,7 +261,7 @@
    "tier": 1,
    "rank": 1,
    "reserve": false,
-   "is_new": true,
+   "is_new": false,
    "first_seen": "2026-12-12",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
@@ -296,7 +290,7 @@
     "business": 3
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
+   "generated_at": "2026-12-13 22:43",
    "summary": "De uitdaging Onze klant beschikt over een omvangrijk Microsoft BI-platform en werkt aan de doorontwikkeling hiervan naar Microsoft Fabric. Als Business Intelligence-team ben je verantwoordelijk voor de Fabric- en Power BI-omgeving en voor een data platform dat",
    "keywords": [
     "stakeholder",
@@ -318,596 +312,7 @@
    ],
    "score": 94,
    "posted": "2026-12-12",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "49bae69dd41e",
-   "title": "Senior Data Engineer",
-   "company": "SHIFTBASE B.V.",
-   "location": "Zoetermeer, Zuid-Holland, Netherlands",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 2,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/shiftbase-bv/senior-data-engineer-zoetermeer-139542",
-   "publication_date": "2026-12-12",
-   "fit_score": 89,
-   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem senior +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "ETL",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Zoetermeer, Zuid-Holland, Netherlands'",
-   "seniority": "senior",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 4,
-    "bi": 4,
-    "pipeline": 19,
-    "business": 2
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "Data Engineer Shiftbase is building the self-driving assistant for shift-based businesses across Europe. Our customers range from independent restaurants in Amsterdam to multi-location retailers in München, and they spend hours every week on scheduling, time t",
-   "keywords": [
-    "retail",
-    "automation",
-    "pipeline",
-    "root cause",
-    "stakeholder",
-    "data quality",
-    "saas",
-    "dashboard"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/shiftbase-bv/senior-data-engineer-zoetermeer-139542",
-   "skills": [
-    "sql",
-    "python",
-    "etl",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 89,
-   "posted": "2026-12-12",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "96f91b2bd7f3",
-   "title": "Analytics Engineer III",
-   "company": "Fanaticsfbg",
-   "location": "London",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 0,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/analytics-engineer-iii-london-135351",
-   "publication_date": "2026-12-11",
-   "fit_score": 89,
-   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Power BI",
-    "Tableau",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 8,
-    "pipeline": 10,
-    "business": 9
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "About Us Fanatics is a leading global sports platform redefining how fans connect with the teams, players and moments they love. Our businesses — Fanatics Commerce, Fanatics Collectibles, Fanatics Betting & Gaming, Fanatics Events, Fanatics Advertising, Fanati",
-   "keywords": [
-    "retail",
-    "stakeholder",
-    "optimization",
-    "dashboard"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/analytics-engineer-iii-london-135351",
-   "skills": [
-    "sql",
-    "power bi",
-    "tableau",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 89,
-   "posted": "2026-12-11",
    "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "18373ca627b3",
-   "title": "Senior Data Engineer",
-   "company": "Street Group",
-   "location": "Manchester",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 1,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "hybrid",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/street-group/senior-data-engineer-manchester-8351",
-   "publication_date": "2026-12-11",
-   "fit_score": 82,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem senior +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "ETL"
-   ],
-   "location_reason": "Arbeitnow konumu 'Manchester'",
-   "seniority": "senior",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 1,
-    "pipeline": 15,
-    "business": 2
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "📍 Manchester (Hybrid, up to 4 days WFH) | 💰 £55k-£70k Street Group is one of the fastest-growing PropTech companies in the UK. We want to be the leading creator of delightful experiences for everybody involved in buying, selling, renting and letting property, ",
-   "keywords": [
-    "pipeline",
-    "cost"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/street-group/senior-data-engineer-manchester-8351",
-   "skills": [
-    "sql",
-    "python",
-    "etl"
-   ],
-   "score": 82,
-   "posted": "2026-12-11",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "d9fe54d9c97d",
-   "title": "Senior Data Analyst – Revenue Intelligence",
-   "company": "Kpler",
-   "location": "London",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 2,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/kpler/senior-data-analyst-revenue-intelligence-london-158221",
-   "publication_date": "2026-12-12",
-   "fit_score": 79,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem senior +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
-   "seniority": "senior",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 12,
-    "pipeline": 5,
-    "business": 15
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "At Kpler, we are dedicated to helping our clients navigate complex markets with ease. By simplifying global trade information and providing valuable insights, we empower organisations to make informed decisions in commodities, energy, and maritime sectors. Sin",
-   "keywords": [
-    "energy",
-    "pipeline",
-    "data quality",
-    "finance",
-    "dashboard",
-    "stakeholder",
-    "root cause",
-    "saas",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/kpler/senior-data-analyst-revenue-intelligence-london-158221",
-   "skills": [
-    "sql",
-    "python",
-    "dbt"
-   ],
-   "score": 79,
-   "posted": "2026-12-12",
-   "days": 0,
-   "remote": false,
-   "german": false
-  }
- ],
- "reserve": [
-  {
-   "id": "72c8c00d51ec",
-   "title": "Senior Software Engineer, Data Platform",
-   "company": "zetaglobal",
-   "location": "Berlin",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 1,
-   "rank": 3,
-   "reserve": true,
-   "is_new": false,
-   "first_seen": "2026-12-10",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/zetaglobal/senior-software-engineer-data-platform-berlin-468232",
-   "publication_date": "2026-12-10",
-   "fit_score": 84,
-   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem senior +5; tazelik +7",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Airflow",
-    "PySpark"
-   ],
-   "location_reason": "Arbeitnow konumu 'Berlin'",
-   "seniority": "senior",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 4,
-    "bi": 0,
-    "pipeline": 21,
-    "business": 1
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "WHO WE ARE Zeta Global (NYSE: ZETA) is the AI-Powered Marketing Cloud that leverages advanced artificial intelligence (AI) and trillions of consumer signals to make it easier for marketers to acquire, grow, and retain customers more efficiently. Through the Ze",
-   "keywords": [
-    "enterprise",
-    "cost",
-    "governance",
-    "migration",
-    "data quality",
-    "stakeholder",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/zetaglobal/senior-software-engineer-data-platform-berlin-468232",
-   "skills": [
-    "sql",
-    "python",
-    "airflow",
-    "pyspark"
-   ],
-   "score": 84,
-   "posted": "2026-12-10",
-   "days": 2,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "b8801a3c1e70",
-   "title": "Data Engineering Manager",
-   "company": "All Your BI",
-   "location": "Berlin",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 1,
-   "rank": 4,
-   "reserve": true,
-   "is_new": false,
-   "first_seen": "2026-12-09",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-engineering-manager-berlin-295799",
-   "publication_date": "2026-12-09",
-   "fit_score": 71,
-   "fit_reason": "rol primary +30; konum +15; beceri 4×5 +20; kıdem manager -8; tazelik +7",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Azure",
-    "Databricks"
-   ],
-   "location_reason": "Arbeitnow konumu 'Berlin'",
-   "seniority": "manager",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 2,
-    "pipeline": 2,
-    "business": 3
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "Maybe you call yourself a Lead Data Engineer, Engineering Manager, Pipeline Whisperer, Senior Unblocker-in-Chief… or maybe you just call yourself Sam. Whatever title you use, you'll become the captain and technical owner of one of our data engineering teams, a",
-   "keywords": [
-    "pipeline",
-    "data quality",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/all-your-bi/data-engineering-manager-berlin-295799",
-   "skills": [
-    "sql",
-    "python",
-    "azure",
-    "databricks"
-   ],
-   "score": 71,
-   "posted": "2026-12-09",
-   "days": 3,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "8cc1c6e1dd36",
-   "title": "Data Scientist",
-   "company": "Melotech",
-   "location": "Berlin",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 1,
-   "rank": 5,
-   "reserve": true,
-   "is_new": false,
-   "first_seen": "2026-12-09",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/melotech/data-scientist-berlin-183085",
-   "publication_date": "2026-12-09",
-   "fit_score": 67,
-   "fit_reason": "rol secondary +18; konum +15; beceri 3×5 +15; kıdem mid +5; tazelik +7",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Tableau"
-   ],
-   "location_reason": "Arbeitnow konumu 'Berlin'",
-   "seniority": "mid",
-   "focus": "ml",
-   "focus_scores": {
-    "ml": 16,
-    "bi": 5,
-    "pipeline": 1,
-    "business": 7
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "Who we are Melotech is revolutionizing media and entertainment. We create art through technology for humans to enjoy. In just 24 months, our work has been heard, watched and loved for over 4 billion minutes worldwide. Founded by entrepreneur and investor Sohei",
-   "keywords": [
-    "pipeline",
-    "forecast",
-    "a/b",
-    "dashboard"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/melotech/data-scientist-berlin-183085",
-   "skills": [
-    "sql",
-    "python",
-    "tableau"
-   ],
-   "score": 67,
-   "posted": "2026-12-09",
-   "days": 3,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "a23d726b2f9c",
-   "title": "Data Scientist, Revenue",
-   "company": "Vinteden",
-   "location": "Berlin",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 1,
-   "rank": 6,
-   "reserve": true,
-   "is_new": false,
-   "first_seen": "2026-12-10",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [
-    "Arbeitnow"
-   ],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/vinteden/data-scientist-revenue-berlin-459235",
-   "publication_date": "2026-12-10",
-   "fit_score": 62,
-   "fit_reason": "rol secondary +18; konum +15; beceri 2×5 +10; kıdem mid +5; tazelik +7",
-   "matched_skills": [
-    "SQL",
-    "Python"
-   ],
-   "location_reason": "Arbeitnow konumu 'Berlin'",
-   "seniority": "mid",
-   "focus": "ml",
-   "focus_scores": {
-    "ml": 15,
-    "bi": 0,
-    "pipeline": 0,
-    "business": 3
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "Brief info about Vinted Our mission is to make second-hand the first choice, and we're looking for people who want to help us get there. Every day, we work together to help our members buy and sell pre-loved clothing and lifestyle items, giving each piece a se",
-   "keywords": [
-    "optimisation",
-    "experimentation",
-    "data quality",
-    "e-commerce",
-    "real-time"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/vinteden/data-scientist-revenue-berlin-459235",
-   "skills": [
-    "sql",
-    "python"
-   ],
-   "score": 62,
-   "posted": "2026-12-10",
-   "days": 2,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "7172baf93e65",
-   "title": "Analytics Engineer II",
-   "company": "Mollie",
-   "location": "Amsterdam",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 3,
-   "reserve": true,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/mollie/analytics-engineer-ii-amsterdam-244972",
-   "publication_date": "2026-12-12",
-   "fit_score": 84,
-   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "ETL",
-    "Airflow",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Amsterdam'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 1,
-    "pipeline": 16,
-    "business": 7
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "Build with us Since 2004, we've had one clear goal: to make payments and money management effortless for every business in Europe. Today, more than 250,000 companies use Mollie to get paid, manage money and grow, with products designed to be simple, scalable, ",
-   "keywords": [
-    "scalab",
-    "pipeline",
-    "data quality",
-    "dashboard",
-    "stakeholder",
-    "governance",
-    "automation",
-    "finance"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/mollie/analytics-engineer-ii-amsterdam-244972",
-   "skills": [
-    "sql",
-    "etl",
-    "airflow",
-    "dbt"
-   ],
-   "score": 84,
-   "posted": "2026-12-12",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "3e6e38dea887",
-   "title": "Data Engineer",
-   "company": "Puur Data",
-   "location": "Ede, Gelderland, Nederland",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 4,
-   "reserve": true,
-   "is_new": true,
-   "first_seen": "2026-12-12",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/puur-data/data-engineer-ede-134770",
-   "publication_date": "2026-12-12",
-   "fit_score": 79,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Azure",
-    "ETL"
-   ],
-   "location_reason": "Arbeitnow konumu 'Ede, Gelderland, Nederland'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 2,
-    "pipeline": 13,
-    "business": 0
-   },
-   "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "De wereld om ons heen verandert razendsnel. Wat vandaag nieuw is, kan morgen alweer achterhaald zijn. Bij PuurData krijg je de kans om samen met collega’s te werken aan slimme oplossingen voor onze klanten. Zo kun je bijvoorbeeld bedrijven helpen met het inzic",
-   "keywords": [
-    "real-time",
-    "dashboard",
-    "pipeline"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/puur-data/data-engineer-ede-134770",
-   "skills": [
-    "sql",
-    "azure",
-    "etl"
-   ],
-   "score": 79,
-   "posted": "2026-12-12",
-   "days": 0,
    "remote": false,
    "german": false
   },
@@ -921,8 +326,8 @@
    "bucket": "nl",
    "label": "NL",
    "tier": 1,
-   "rank": 5,
-   "reserve": true,
+   "rank": 2,
+   "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-10",
    "workplace_type": "onsite",
@@ -952,7 +357,7 @@
     "business": 1
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
+   "generated_at": "2026-12-13 22:43",
    "summary": "Als Senior Data Engineering Consultant bij BigData Republic adviseer je toonaangevende organisaties in Nederland over complexe data-vraagstukken. Je combineert hands-on engineering met een adviserende rol: je schrijft productie-klare code, denkt mee over strat",
    "keywords": [
     "pipeline",
@@ -971,14 +376,542 @@
    ],
    "score": 91,
    "posted": "2026-12-10",
+   "days": 3,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "06ff4d787b73",
+   "title": "Data Engineer",
+   "company": "Kraken",
+   "location": "London, UK",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 0,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-13",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/kraken/data-engineer-london-290379",
+   "publication_date": "2026-12-13",
+   "fit_score": 84,
+   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "ETL",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'London, UK'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 1,
+    "bi": 1,
+    "pipeline": 15,
+    "business": 1
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Help us use technology to make a big green dent in the universe! Kraken powers some of the most innovative global developments in energy. We create the technology that redefines utilities and unlocks a new energy system of the future. By optimising renewable g",
+   "keywords": [
+    "energy",
+    "retail",
+    "self-service",
+    "pipeline"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/kraken/data-engineer-london-290379",
+   "skills": [
+    "sql",
+    "python",
+    "etl",
+    "dbt"
+   ],
+   "score": 84,
+   "posted": "2026-12-13",
+   "days": 0,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "7b943b362cc8",
+   "title": "Data Engineer",
+   "company": "Cuspai",
+   "location": "London, UK",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 1,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-13",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/cuspai/data-engineer-london-145137",
+   "publication_date": "2026-12-13",
+   "fit_score": 69,
+   "fit_reason": "rol primary +30; konum +12; beceri 1×5 +5; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "Python"
+   ],
+   "location_reason": "Arbeitnow konumu 'London, UK'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 3,
+    "bi": 0,
+    "pipeline": 14,
+    "business": 2
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "About CuspAI CuspAI is the frontier AI company on a mission to solve the breakthrough materials needed to power human progress. While nature took billions of years to perfect molecules, we are harnessing AI to unlock trillion-dollar materials breakthroughs in ",
+   "keywords": [
+    "energy",
+    "scalab",
+    "pipeline",
+    "governance"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/cuspai/data-engineer-london-145137",
+   "skills": [
+    "python"
+   ],
+   "score": 69,
+   "posted": "2026-12-13",
+   "days": 0,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "e09ddd02dcca",
+   "title": "Snr. Data Analyst",
+   "company": "whalarinc",
+   "location": "London",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 2,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-13",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/whalarinc/snr-data-analyst-london-457595",
+   "publication_date": "2026-12-12",
+   "fit_score": 64,
+   "fit_reason": "rol primary +30; konum +12; beceri 0×5 +0; kıdem mid +5; tazelik +10",
+   "matched_skills": [],
+   "location_reason": "Arbeitnow konumu 'London'",
+   "seniority": "mid",
+   "focus": "business",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 6,
+    "pipeline": 0,
+    "business": 13
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Job Title: Snr. Data Analyst Work Location: London (2 days a week in office) Start Date : From February 2027 Whalar, part of Accenture Song is the leading, most awarded Creator and Social agency. We transform brands into cultural drivers by unlocking the full ",
+   "keywords": [
+    "dashboard"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/whalarinc/snr-data-analyst-london-457595",
+   "skills": [],
+   "score": 64,
+   "posted": "2026-12-12",
+   "days": 1,
+   "remote": false,
+   "german": false
+  }
+ ],
+ "reserve": [
+  {
+   "id": "a23d726b2f9c",
+   "title": "Data Scientist, Revenue",
+   "company": "Vinteden",
+   "location": "Berlin",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 1,
+   "rank": 3,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-10",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [
+    "Arbeitnow"
+   ],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/vinteden/data-scientist-revenue-berlin-459235",
+   "publication_date": "2026-12-10",
+   "fit_score": 62,
+   "fit_reason": "rol secondary +18; konum +15; beceri 2×5 +10; kıdem mid +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python"
+   ],
+   "location_reason": "Arbeitnow konumu 'Berlin'",
+   "seniority": "mid",
+   "focus": "ml",
+   "focus_scores": {
+    "ml": 15,
+    "bi": 0,
+    "pipeline": 0,
+    "business": 3
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Brief info about Vinted Our mission is to make second-hand the first choice, and we're looking for people who want to help us get there. Every day, we work together to help our members buy and sell pre-loved clothing and lifestyle items, giving each piece a se",
+   "keywords": [
+    "optimisation",
+    "experimentation",
+    "data quality",
+    "e-commerce",
+    "real-time"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/vinteden/data-scientist-revenue-berlin-459235",
+   "skills": [
+    "sql",
+    "python"
+   ],
+   "score": 62,
+   "posted": "2026-12-10",
+   "days": 3,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "7f7c3e54e965",
+   "title": "Data Analyst (All genders)",
+   "company": "Skdse",
+   "location": "Munich, Bavaria",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 2,
+   "rank": 4,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-12",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535",
+   "publication_date": "2026-12-11",
+   "fit_score": 89,
+   "fit_reason": "rol primary +30; konum +10; beceri 6×5 +30; kıdem mid +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Tableau",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
+   "seniority": "mid",
+   "focus": "bi",
+   "focus_scores": {
+    "ml": 1,
+    "bi": 16,
+    "pipeline": 2,
+    "business": 16
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "At Stark, we forge the future of European and national security through cutting-edge, AI-driven technology and unmatched engineering precision. As a premier defence technology company, our mission is clear: to equip NATO Allies and their partners with next-gen",
+   "keywords": [
+    "dashboard",
+    "finance",
+    "scalab",
+    "pipeline",
+    "stakeholder"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/skdse/data-analyst-all-genders-munich-bavaria-479535",
+   "skills": [
+    "sql",
+    "python",
+    "power bi",
+    "tableau",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 89,
+   "posted": "2026-12-11",
    "days": 2,
    "remote": false,
    "german": false
   },
   {
-   "id": "5ab44f3eb650",
-   "title": "Data Analyst",
-   "company": "Motorway",
+   "id": "9eb5ee8659ac",
+   "title": "Machine Learning Engineer (All genders)",
+   "company": "Skdse",
+   "location": "Munich, Bavaria",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 2,
+   "rank": 5,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-12",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/skdse/machine-learning-engineer-all-genders-munich-bavaria-487926",
+   "publication_date": "2026-12-11",
+   "fit_score": 72,
+   "fit_reason": "rol secondary +18; konum +10; beceri 5×5 +25; kıdem mid +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Azure",
+    "Airflow",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
+   "seniority": "mid",
+   "focus": "ml",
+   "focus_scores": {
+    "ml": 17,
+    "bi": 0,
+    "pipeline": 6,
+    "business": 6
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "At Stark, we forge the future of European and national security through cutting-edge, AI-driven technology and unmatched engineering precision. As a premier defence technology company, our mission is clear: to equip NATO Allies and their partners with next-gen",
+   "keywords": [
+    "stakeholder",
+    "pipeline",
+    "anomaly",
+    "experimentation",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/skdse/machine-learning-engineer-all-genders-munich-bavaria-487926",
+   "skills": [
+    "sql",
+    "python",
+    "azure",
+    "airflow",
+    "dbt"
+   ],
+   "score": 72,
+   "posted": "2026-12-11",
+   "days": 2,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "49bae69dd41e",
+   "title": "Senior Data Engineer",
+   "company": "SHIFTBASE B.V.",
+   "location": "Zoetermeer, Zuid-Holland, Netherlands",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 3,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-12",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/shiftbase-bv/senior-data-engineer-zoetermeer-139542",
+   "publication_date": "2026-12-12",
+   "fit_score": 89,
+   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem senior +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "ETL",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Zoetermeer, Zuid-Holland, Netherlands'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 4,
+    "bi": 4,
+    "pipeline": 19,
+    "business": 2
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Data Engineer Shiftbase is building the self-driving assistant for shift-based businesses across Europe. Our customers range from independent restaurants in Amsterdam to multi-location retailers in München, and they spend hours every week on scheduling, time t",
+   "keywords": [
+    "retail",
+    "automation",
+    "pipeline",
+    "root cause",
+    "stakeholder",
+    "data quality",
+    "saas",
+    "dashboard"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/shiftbase-bv/senior-data-engineer-zoetermeer-139542",
+   "skills": [
+    "sql",
+    "python",
+    "etl",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 89,
+   "posted": "2026-12-12",
+   "days": 1,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "94d354ee5c8d",
+   "title": "Senior Software Engineer (Data Platform, C++)",
+   "company": "Nebius",
+   "location": "Amsterdam",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 4,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-10",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/nebius/senior-software-engineer-data-platform-c-amsterdam-225384",
+   "publication_date": "2026-12-10",
+   "fit_score": 86,
+   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem senior +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "ETL",
+    "Airflow",
+    "PySpark"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 3,
+    "bi": 0,
+    "pipeline": 22,
+    "business": 4
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost",
+   "keywords": [
+    "enterprise",
+    "cost",
+    "optimization",
+    "pipeline",
+    "stakeholder",
+    "automation",
+    "root cause",
+    "governance"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/nebius/senior-software-engineer-data-platform-c-amsterdam-225384",
+   "skills": [
+    "sql",
+    "python",
+    "etl",
+    "airflow",
+    "pyspark"
+   ],
+   "score": 86,
+   "posted": "2026-12-10",
+   "days": 3,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "7172baf93e65",
+   "title": "Analytics Engineer II",
+   "company": "Mollie",
+   "location": "Amsterdam",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 5,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-12",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/mollie/analytics-engineer-ii-amsterdam-244972",
+   "publication_date": "2026-12-12",
+   "fit_score": 84,
+   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "ETL",
+    "Airflow",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 1,
+    "pipeline": 16,
+    "business": 7
+   },
+   "language": "en",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Build with us Since 2004, we've had one clear goal: to make payments and money management effortless for every business in Europe. Today, more than 250,000 companies use Mollie to get paid, manage money and grow, with products designed to be simple, scalable, ",
+   "keywords": [
+    "scalab",
+    "pipeline",
+    "data quality",
+    "dashboard",
+    "stakeholder",
+    "governance",
+    "automation",
+    "finance"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/mollie/analytics-engineer-ii-amsterdam-244972",
+   "skills": [
+    "sql",
+    "etl",
+    "airflow",
+    "dbt"
+   ],
+   "score": 84,
+   "posted": "2026-12-12",
+   "days": 1,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "49b68149b8b5",
+   "title": "Snr. Data Analyst",
+   "company": "Whalar",
    "location": "London",
    "country": "UK",
    "market": "international",
@@ -988,53 +921,45 @@
    "rank": 3,
    "reserve": true,
    "is_new": true,
-   "first_seen": "2026-12-12",
+   "first_seen": "2026-12-13",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/motorway/data-analyst-london-386553",
-   "publication_date": "2026-12-11",
-   "fit_score": 79,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "dbt"
+   "also_on": [
+    "Arbeitnow"
    ],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/whalar/snr-data-analyst-london-370395",
+   "publication_date": "2026-12-12",
+   "fit_score": 64,
+   "fit_reason": "rol primary +30; konum +12; beceri 0×5 +0; kıdem mid +5; tazelik +10",
+   "matched_skills": [],
    "location_reason": "Arbeitnow konumu 'London'",
    "seniority": "mid",
    "focus": "business",
    "focus_scores": {
-    "ml": 1,
-    "bi": 3,
-    "pipeline": 1,
-    "business": 21
+    "ml": 0,
+    "bi": 6,
+    "pipeline": 0,
+    "business": 13
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "About Motorway Motorway is the UK's largest online car-selling platform. We connect private sellers directly with over 8,000 dealers nationwide. Our online platform helps sellers achieve great prices for their cars while giving dealers fast, reliable access to",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Job Title: Snr. Data Analyst Work Location: London (2 days a week in office) Start Date : From February 2027 Whalar, part of Accenture Song is the leading, most awarded Creator and Social agency. We transform brands into cultural drivers by unlocking the full ",
    "keywords": [
-    "stakeholder",
-    "a/b",
-    "experimentation"
+    "dashboard"
    ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/motorway/data-analyst-london-386553",
-   "skills": [
-    "sql",
-    "python",
-    "dbt"
-   ],
-   "score": 79,
-   "posted": "2026-12-11",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/whalar/snr-data-analyst-london-370395",
+   "skills": [],
+   "score": 64,
+   "posted": "2026-12-12",
    "days": 1,
    "remote": false,
    "german": false
   },
   {
-   "id": "57b774c03248",
-   "title": "Operations Data Analyst",
-   "company": "Zable",
-   "location": "London",
+   "id": "785386b744c2",
+   "title": "Snr. Data Analyst",
+   "company": "Whalar Group",
+   "location": "London, England, United Kingdom",
    "country": "UK",
    "market": "international",
    "bucket": "uk",
@@ -1043,58 +968,43 @@
    "rank": 4,
    "reserve": true,
    "is_new": true,
-   "first_seen": "2026-12-12",
+   "first_seen": "2026-12-13",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
    "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/zable/operations-data-analyst-london-436109",
-   "publication_date": "2026-12-11",
-   "fit_score": 79,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/whalar-group/snr-data-analyst-london-373127",
+   "publication_date": "2026-12-12",
+   "fit_score": 64,
+   "fit_reason": "rol primary +30; konum +12; beceri 0×5 +0; kıdem mid +5; tazelik +10",
+   "matched_skills": [],
+   "location_reason": "Arbeitnow konumu 'London, England, United Kingdom'",
    "seniority": "mid",
    "focus": "business",
    "focus_scores": {
-    "ml": 2,
-    "bi": 4,
-    "pipeline": 2,
-    "business": 14
+    "ml": 0,
+    "bi": 6,
+    "pipeline": 0,
+    "business": 13
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "About Zable Zable (formerly Lendable) is on a mission to build the world's best technology to help people get credit and save money . Founded in 2014, profitable since 2017, unicorn since 2021 The number one issuer of new credit cards and loans in the UK Backe",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Job Title: Snr. Data Analyst Work Location: London (2 days a week in office) Start Date : From February 2027 Whalar, part of Accenture Song is the leading, most awarded Creator and Social agency. We transform brands into cultural drivers by unlocking the full ",
    "keywords": [
-    "cost",
-    "finance",
-    "automation",
-    "scalab",
-    "stakeholder",
-    "dashboard",
-    "data quality",
-    "pipeline"
+    "dashboard"
    ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/zable/operations-data-analyst-london-436109",
-   "skills": [
-    "sql",
-    "python",
-    "dbt"
-   ],
-   "score": 79,
-   "posted": "2026-12-11",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/whalar-group/snr-data-analyst-london-373127",
+   "skills": [],
+   "score": 64,
+   "posted": "2026-12-12",
    "days": 1,
    "remote": false,
    "german": false
   },
   {
-   "id": "f7b0b9414530",
-   "title": "Senior Strategy and Data Analyst",
-   "company": "Zable",
-   "location": "London, United Kingdom",
+   "id": "13544873c4c8",
+   "title": "Senior Data Analyst, Operations Analytics",
+   "company": "Checkout.com",
+   "location": "London",
    "country": "UK",
    "market": "international",
    "bucket": "uk",
@@ -1103,44 +1013,36 @@
    "rank": 5,
    "reserve": true,
    "is_new": true,
-   "first_seen": "2026-12-12",
+   "first_seen": "2026-12-13",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
    "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/zable/senior-strategy-and-data-analyst-london-348093",
-   "publication_date": "2026-12-11",
-   "fit_score": 74,
-   "fit_reason": "rol primary +30; konum +12; beceri 2×5 +10; kıdem senior +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python"
-   ],
-   "location_reason": "Arbeitnow konumu 'London, United Kingdom'",
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/checkoutcom/senior-data-analyst-operations-analytics-london-383310",
+   "publication_date": "2026-12-12",
+   "fit_score": 64,
+   "fit_reason": "rol primary +30; konum +12; beceri 0×5 +0; kıdem senior +5; tazelik +10",
+   "matched_skills": [],
+   "location_reason": "Arbeitnow konumu 'London'",
    "seniority": "senior",
    "focus": "business",
    "focus_scores": {
-    "ml": 3,
-    "bi": 1,
-    "pipeline": 0,
-    "business": 27
+    "ml": 1,
+    "bi": 4,
+    "pipeline": 2,
+    "business": 18
    },
    "language": "en",
-   "generated_at": "2026-12-12 23:24",
-   "summary": "About Zable Zable (formerly Lendable) is on a mission to build the world's best technology to help people get credit and save money . Founded in 2014, profitable since 2017, unicorn since 2021 The number one issuer of new credit cards and loans in the UK Backe",
+   "generated_at": "2026-12-13 22:43",
+   "summary": "Company Description We’re Checkout.com . You might not know our name, but companies like eBay, Spotify, Klarna, Uber, and Sony do, because we’re behind many of the digital experiences you use every day. We are where the world checks out, enabling over 10 billi",
    "keywords": [
-    "cost",
-    "finance",
-    "forecast",
-    "experimentation",
-    "stakeholder"
+    "stakeholder",
+    "dashboard",
+    "self-service"
    ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/zable/senior-strategy-and-data-analyst-london-348093",
-   "skills": [
-    "sql",
-    "python"
-   ],
-   "score": 74,
-   "posted": "2026-12-11",
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/checkoutcom/senior-data-analyst-operations-analytics-london-383310",
+   "skills": [],
+   "score": 64,
+   "posted": "2026-12-12",
    "days": 1,
    "remote": false,
    "german": false
@@ -1153,9 +1055,9 @@
     "istanbul_hibrit": 0,
     "istanbul_onsite": 0
    },
-   "de": 7,
+   "de": 6,
    "nl": 12,
-   "uk": 18
+   "uk": 15
   },
   "selected": {
    "tr": 0,
@@ -1170,17 +1072,19 @@
    }
   },
   "eliminated": {
-   "rol dışı (başlık)": 1031,
-   "rol dışı (hedef rol yok)": 2037,
-   "ülke belirlenemedi": 38,
-   "Almanca ilan": 7,
-   "ML/DS rolü, beceri örtüşmesi zayıf": 15,
-   "tekrar (farklı kaynak)": 3,
-   "dünya geneli remote (Türkiye ilanı değil)": 1,
-   "Remotive candidate_required_location 'United States'": 4,
-   "Remotive candidate_required_location 'Ukraine'": 1,
+   "rol dışı (hedef rol yok)": 2001,
+   "rol dışı (başlık)": 1029,
+   "ML/DS rolü, beceri örtüşmesi zayıf": 12,
+   "Almanca ilan": 9,
+   "ülke belirlenemedi": 36,
+   "tekrar (farklı kaynak)": 6,
+   "Remotive candidate_required_location 'Canada'": 1,
+   "Remotive candidate_required_location 'United States'": 5,
    "Remotive candidate_required_location 'India'": 1,
-   "Remotive candidate_required_location 'US Only'": 1
+   "Remotive candidate_required_location 'Canada, United States'": 1,
+   "Remotive candidate_required_location 'US Only'": 2,
+   "dünya geneli remote (Türkiye ilanı değil)": 2,
+   "süresi doldu (daha önce gösterildi)": 1
   }
  },
  "history": {
@@ -1192,7 +1096,7 @@
   "85480e7abd35": {
    "first_seen": "2026-09-30",
    "status": "expired",
-   "last_seen": "2026-11-21"
+   "last_seen": "2026-12-13"
   },
   "36160abe4f8b": {
    "first_seen": "2026-10-03",
@@ -1284,21 +1188,6 @@
    "status": "expired",
    "last_seen": "2026-12-07"
   },
-  "f89f932c01fa": {
-   "first_seen": "2026-11-06",
-   "status": "listed",
-   "last_seen": "2026-11-12"
-  },
-  "18b912afcdad": {
-   "first_seen": "2026-11-06",
-   "status": "listed",
-   "last_seen": "2026-11-12"
-  },
-  "9e9ac38882af": {
-   "first_seen": "2026-11-06",
-   "status": "listed",
-   "last_seen": "2026-11-12"
-  },
   "a2f37ca1c757": {
    "first_seen": "2026-11-07",
    "status": "listed",
@@ -1339,11 +1228,6 @@
    "status": "listed",
    "last_seen": "2026-11-19"
   },
-  "78366afea3de": {
-   "first_seen": "2026-11-11",
-   "status": "listed",
-   "last_seen": "2026-11-12"
-  },
   "adb39bf24026": {
    "first_seen": "2026-11-11",
    "status": "expired",
@@ -1368,11 +1252,6 @@
    "first_seen": "2026-11-12",
    "status": "expired",
    "last_seen": "2026-12-06"
-  },
-  "7bc725f31c51": {
-   "first_seen": "2026-11-12",
-   "status": "listed",
-   "last_seen": "2026-11-12"
   },
   "ed2c2899cfac": {
    "first_seen": "2026-11-12",
@@ -2167,7 +2046,7 @@
   "681f6385a321": {
    "first_seen": "2026-12-03",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "3e94717e4e7d": {
    "first_seen": "2026-12-03",
@@ -2367,7 +2246,7 @@
   "f0868f46378d": {
    "first_seen": "2026-12-05",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "670377662f20": {
    "first_seen": "2026-12-05",
@@ -2437,7 +2316,7 @@
   "a51d143e691f": {
    "first_seen": "2026-12-07",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "839b485313bf": {
    "first_seen": "2026-12-07",
@@ -2462,7 +2341,7 @@
   "780eb12447ed": {
    "first_seen": "2026-12-08",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "3a708c0478b1": {
    "first_seen": "2026-12-08",
@@ -2472,7 +2351,7 @@
   "f54e92bb7ac8": {
    "first_seen": "2026-12-08",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "5d051eefebb6": {
    "first_seen": "2026-12-08",
@@ -2487,7 +2366,7 @@
   "b8801a3c1e70": {
    "first_seen": "2026-12-09",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "8cc1c6e1dd36": {
    "first_seen": "2026-12-09",
@@ -2497,7 +2376,7 @@
   "d0b95ddbba87": {
    "first_seen": "2026-12-09",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "5cf41b895c50": {
    "first_seen": "2026-12-09",
@@ -2537,27 +2416,27 @@
   "72c8c00d51ec": {
    "first_seen": "2026-12-10",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "a23d726b2f9c": {
    "first_seen": "2026-12-10",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "5807b448ff26": {
    "first_seen": "2026-12-10",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "94d354ee5c8d": {
    "first_seen": "2026-12-10",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "9771f83f7b44": {
    "first_seen": "2026-12-10",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "f08a989f6db3": {
    "first_seen": "2026-12-10",
@@ -2577,27 +2456,27 @@
   "7f7c3e54e965": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "9eb5ee8659ac": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "96f91b2bd7f3": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "18373ca627b3": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "5ab44f3eb650": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "57b774c03248": {
    "first_seen": "2026-12-12",
@@ -2612,37 +2491,67 @@
   "36ddf2bc82f6": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "fc8d94fd7a9f": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "be6c1e38c9f3": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "49bae69dd41e": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "d9fe54d9c97d": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "7172baf93e65": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
   },
   "3e6e38dea887": {
    "first_seen": "2026-12-12",
    "status": "listed",
-   "last_seen": "2026-12-12"
+   "last_seen": "2026-12-13"
+  },
+  "06ff4d787b73": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
+  },
+  "7b943b362cc8": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
+  },
+  "e09ddd02dcca": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
+  },
+  "49b68149b8b5": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
+  },
+  "785386b744c2": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
+  },
+  "13544873c4c8": {
+   "first_seen": "2026-12-13",
+   "status": "listed",
+   "last_seen": "2026-12-13"
   }
  },
  "note": "Kaynak: Arbeitnow + Remotive. Basvuruyu kullanici kendisi yapar."
