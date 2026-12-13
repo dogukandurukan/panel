@@ -1797,6 +1797,18 @@ function artisIzni(setler){
   if(l[l.length-1].g!=='temiz')return {ok:false,neden:'son set "Temiz" işaretlenmedi'};
   return {ok:true};
 }
+/* İki seans kuralı (v3, 14 Ara): bir seans "hazır" sayılır = reçete kilosu
+   (ya da üstü) ile en az r.set çalışma seti, son r.set setin hepsi üst uçta
+   (r.hi) ve artisIzni (son set Temiz, kötü işaret yok). Artış için bugün VE
+   bir önceki seans hazır olmalı. */
+function seansHazir(setler,r,taban){
+  if(!r)return false;
+  const c=(setler||[]).filter(x=>sf(x.kg)>=sf(taban)&&sf(taban)>0);
+  if(c.length<r.set)return false;
+  const son=c.slice(-r.set);
+  if(!son.every(x=>sf(x.rep)>=r.hi))return false;
+  return artisIzni(son).ok;
+}
 /* Öneri: {kg, tekrar, neden}. Girdi:
    ar {set,lo,hi} | null, recete (bugünkü reçete kg), bugun (bugünkü setler,
    aynı varyasyon), son (son seansın setleri), liste (kurulabilir kilolar),
@@ -1826,7 +1838,7 @@ function oneriHesap(o){
     const ustte=son.length>=ar.set&&son.slice(-ar.set).every(x=>sf(x.rep)>=hi);
     if(ustte&&!izin.ok)return {kg:recete,tekrar:lo,neden:'Geçen seans üst ucu tuttun ama '+izin.neden+'; artış önerilmez. Temiz geçerse işaretle.'};
   }
-  return {kg:liste?kgYakin(liste,recete,0):recete,tekrar:lo,neden:ar?'Reçete kilosu; '+ar.set+' sette '+hi+' tekrar + temiz olunca artar.':'Son kayıt kilosu.'};
+  return {kg:liste?kgYakin(liste,recete,0):recete,tekrar:lo,neden:ar?'Reçete kilosu; iki seans üst üste '+ar.set+' sette '+hi+' tekrar + temiz olunca artar.':'Son kayıt kilosu.'};
 }
 /* Öğün metnini kalemlere böl (parantez dışındaki + , ' ve '), her kalemi
    miktar + ad olarak ayır. Miktar yazılmamışsa BOŞ kalır — tahmin edilmez. */
@@ -1873,7 +1885,7 @@ const weekKey=()=>{const d=new Date(),s=new Date(d.getFullYear(),0,1);return d.g
 const DAYNAMES=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 
 /* ===== ANTRENMAN (gün gün, programdan) ===== */
-const WK={
+const WK_ESKI={
  /* v2 (Eylül 2026 bulk): Pzt/Sal Upper-Lower -> Çar aktivite -> Per/Cum/Cmt
     Pull-Push-Legs. Her kas haftada net 2 kez; ağır bacak haftanın 2. gününde,
     hacim bacak 6. gününde. Eskiden Pzt-Sal-Çar üst üste üç ağır bileşik gündü.
@@ -1895,6 +1907,65 @@ const WK={
  6:{title:'LEGS — Hacim / Tek Taraflı',run:false,ex:[['Bulgar split squat (eksantrik vurgulu)','4 × 8-10'],['Step-up','3 × 10-12'],['Leg extension','3 × 12-15'],['Hip thrust','4 × 8-12'],['Leg curl (oturarak)','3 × 12-15'],['Seated calf raise','4 × 12-15']]},
  0:{title:'FULL OFF — Tam Dinlenme',run:false,ex:[['Antrenman yok','—'],['Köpek yürüyüşleri (2 × 20 dk)','zaten var'],['Uzun sabah rutini (mobilite + core)','~12-15 dk']]}
 };
+/* ===== PROGRAM v3 — 14 Aralık 2026'dan itibaren (16-20 haftalık plan) =====
+   Upper/Lower ×2 + interval + kolay koşu. WK_ESKI 13 Aralık'a kadarki günler
+   için duruyor: d:sess / d:ex kayıtları hareket SIRASIYLA tutuluyor, eski
+   günü yeni listeyle okumak geçmişi bozardı (wkFor). Hareket adları
+   mümkün olduğunca eskisiyle AYNI: d:wtlog / d:prog adla anahtarlı, geçmiş
+   ve kilo reçetesi yeni programa taşınıyor.
+   Kurallar: her hareket 3 çalışma seti (ısınma ayrı); yan omuz ve kol için
+   kullanıcı onayıyla ek setler (Lower A: cable lateral raise; Lower B: 2+2
+   kol). Kısıt: halterle omuz üstü press ve sırta bar binen squat yok.
+   Koşu günlerinde '×' YOK: setHedef ağırlık günü sanmasın. */
+const PROG2_BAS='2026-12-14';
+const WK={
+ 1:{title:'LOWER A — Squat + arka bacak',run:false,tip:'agir',ex:[['Hack squat','3 × 6-8'],['Leg press','3 × 10-12'],['Romanian deadlift (RDL)','3 × 8-10'],
+   ['Leg curl (yatarak)','3 × 10-15'],['Standing calf raise','3 × 10-15'],['Dead bug (taraf başına)','3 × 8-10'],['Cable lateral raise','3 × 12-20']]},
+ 2:{title:'UPPER A — Göğüs, sırt, omuz, kol',run:false,tip:'agir',ex:[['Bench press','3 × 6-8'],['Incline DB press','3 × 8-12'],['Chest-supported row','3 × 8-12'],
+   ['Lat pulldown (nötr tutuş)','3 × 8-12'],['Cable lateral raise','3 × 12-20'],['Reverse pec deck','3 × 12-20'],['EZ bar curl','3 × 8-12'],['Rope triceps pushdown','3 × 10-15']]},
+ 3:{title:'INTERVAL',run:true,kosu:'interval',ex:[]},
+ 4:{title:'LOWER B — Tek bacak + kalça',run:false,tip:'hafifBacak',ex:[['Destekli reverse lunge (bacak başına)','3 × 8-10'],['Leg extension','3 × 12-15'],['Hip thrust','3 × 8-12'],
+   ['Leg curl (oturarak)','3 × 10-15'],['Seated calf raise','3 × 12-20'],['Pallof press (taraf başına)','3 × 10-12'],['EZ bar curl','2 × 8-12'],['Rope triceps pushdown','2 × 10-15']]},
+ 5:{title:'UPPER B — Göğüs, sırt, omuz, kol',run:false,tip:'agir',ex:[['Incline DB press','3 × 8-12'],['Cable fly','3 × 12-15'],['Barfiks veya lat pulldown','3 × 8-12'],
+   ['Seated cable row','3 × 10-12'],['Lateral raise','3 × 12-20'],['Reverse pec deck','3 × 12-20'],['Hammer curl','3 × 10-15'],['Tek kol cable triceps extension (taraf başına)','3 × 10-15']]},
+ 6:{title:'EASY RUN',run:true,kosu:'easy',ex:[]},
+ 0:{title:'DİNLENME',run:false,ex:[['Planlı antrenman yok','—'],['İsteğe bağlı rahat yürüyüş','—'],['Kısa mobilite','~10 dk']]}
+};
+const prog2Mi=k=>k>=PROG2_BAS;
+const wkFor=k=>prog2Mi(k)?WK:WK_ESKI;
+/* Planın kaçıncı haftası (1'den). Pazartesi başlıyor. */
+const prog2Hafta=k=>Math.floor((new Date(k+'T12:00:00')-new Date(PROG2_BAS+'T12:00:00'))/(7*864e5))+1;
+/* İlk blok hafif haftası 4. hafta; sonrası plana göre "ihtiyaca göre" —
+   otomatik işaretlenmez. */
+const hafifHafta=k=>prog2Mi(k)&&prog2Hafta(k)===4;
+/* Koşu ilerlemesi (ilk blok, 1-6. hafta). Plan 7. haftadan sonrası için süre
+   vermiyor: 6. haftanın düzeyi gösterilir ve bu söylenir. */
+const INTERVAL_HAFTA=[null,[6,1],[7,1],[5,2],null,[6,2],[5,3]];
+const EASY_HAFTA=[null,'30 dk','35 dk','35 dk','25-30 dk','35 dk','40 dk'];
+function kosuProgrami(o,k){
+  const h=prog2Hafta(k),hk=Math.min(Math.max(h,1),6),sonra=h>6?' (6. hafta düzeyi; plan sonrasını belirtmiyor)':'';
+  if(o.kosu==='interval'){
+    const r=INTERVAL_HAFTA[hk];
+    const ex=r?[['Isınma: kolay koşu / yürüyüş','10-12 dk'],['Hızlı bölüm, efor 7-8/10 (sprint değil)',r[0]+' kez '+r[1]+' dk'+sonra],
+      ['Aralarda kolay koşu / yürüyüş','2 dk'],['Soğuma: kolay koşu / yürüyüş','8-10 dk']]
+      :[['Hafif hafta: interval yerine kolay koşu','25-30 dk'],['Tempo: rahatça konuşabileceğin hız','—']];
+    return Object.assign({},o,{title:'INTERVAL — '+h+'. hafta'+(r?'':' (hafif)'),ex:ex});
+  }
+  return Object.assign({},o,{title:'EASY RUN — '+h+'. hafta'+(hk===4&&h===4?' (hafif)':''),ex:[['Yürüyüş ısınma','5 dk'],
+    ['Kolay koşu (tam cümleyle konuşabileceğin tempo)',EASY_HAFTA[hk]+sonra],['Yürüyüş soğuma','5 dk'],['Hızlı bitiriş yok; yorgunsan süreyi artırma','—']]});
+}
+/* Ağırlık günlerinin notu: tekrar yedeği (RIR) haftaya göre, dinlenme süreleri. */
+function gunNotu(o,k){
+  if(!prog2Mi(k)||!(o.ex||[]).some(e=>setHedef(e[1])))return '';
+  const h=prog2Hafta(k);
+  let n;
+  if(hafifHafta(k))n='Hafif hafta: yükü %10-20 azalt, setleri 4-5 tekrar yedekle bitir. Bu hafta kilo artmaz.';
+  else if(h<=2)n='Kalibrasyon ('+h+'. hafta): her sette 3 tekrar yedek bırak.';
+  else if(o.tip==='hafifBacak')n='Dünkü interval: 2-3 tekrar yedek bırak. Belirgin yorgunluk varsa lunge\'ı çıkar, yürüyüşü bozan ağrı varsa bacağı bugün yapma.';
+  else n='Çoğu sette 1-2 tekrar yedek; ağır bileşikte tükenişe gitme.';
+  return n+' Dinlenme: büyük hareket 2-3 dk, izolasyon 60-90 sn, core 45-60 sn. Isınma setleri ayrı.';
+}
+
 
 /* ===== TEK GÜNLÜK PROGRAM UYARLAMASI =====
    Bazı günlerde o güne özel bir dizilim gerekiyor. WK'ya dokunmak HER hafta
@@ -1964,7 +2035,7 @@ const EX_OVR={
      elde taşınıyor, yeni iyileşmiş omuz için Salı'ya yumuşak giriş.
      14 Eylül Pazartesi müşteri ziyareti — kullanıcı o günü 14 günlük plandan
      MUAF işaretliyor (d:off cihazda, koddan yazılamaz). */
-  '2026-09-13':{title:'LEGS — hacim / tek taraflı',run:false,slot:'Antrenman',ex:WK[6].ex}
+  '2026-09-13':{title:'LEGS — hacim / tek taraflı',run:false,slot:'Antrenman',ex:WK_ESKI[6].ex}
 };
 
 /* Bir TARİHİN programı: ezme varsa o, yoksa haftagününün WK kaydı.
@@ -1988,22 +2059,30 @@ const MUAF_GUN={title:'MUAF — bugün program yok',run:false,slot:'Dinlenme',
    olur. Tek kaynak hâlâ WK: hareket listesi kopyalanmıyor. Öncelik:
    muaf > seçim > EX_OVR > haftagünü. Haftagününün kendi türü seçilince
    kayıt silinir (fark yoksa saklanmaz). */
-const ANT_TUR=[['upper','Upper',1],['lower','Lower',2],['pull','Pull',4],['push','Push',5],
+const ANT_TUR_ESKI=[['upper','Upper',1],['lower','Lower',2],['pull','Pull',4],['push','Push',5],
   ['legs','Legs',6],['aktivite','Aktivite',3],['off','Off',0]];
+/* v3 (14 Ara): eski türler (upper/pull/...) yeni tarihlerde tanınmaz,
+   d:antSec'teki eski seçim o gün varsayılana düşer. */
+const ANT_TUR=[['lowerA','Lower A',1],['upperA','Upper A',2],['interval','Interval',3],['lowerB','Lower B',4],
+  ['upperB','Upper B',5],['easy','Easy run',6],['off','Dinlenme',0]];
+const antTurFor=k=>prog2Mi(k)?ANT_TUR:ANT_TUR_ESKI;
 let antSec={};
-const antVarsayilan=k=>{const d=new Date(k+'T12:00:00').getDay();return ANT_TUR.find(t=>t[2]===d)[0];};
+const antVarsayilan=k=>{const d=new Date(k+'T12:00:00').getDay();return antTurFor(k).find(t=>t[2]===d)[0];};
 function antSecKayit(k){
-  const t=ANT_TUR.find(x=>x[0]===antSec[k]);if(!t)return null;
+  const t=antTurFor(k).find(x=>x[0]===antSec[k]);if(!t)return null;
   /* slot: ağırlık türü 'Antrenman' dilimine yazılır (Çar/Paz'da spor dilimi
      'Antrenman' olur, yoklama doğru soruyu sorar); Off 'Dinlenme' (yoklama
      sormaz); Aktivite günün dilimini olduğu gibi bırakır. */
-  const slot=t[0]==='off'?'Dinlenme':(t[0]==='aktivite'?null:'Antrenman');
-  const o=Object.assign({},WK[t[2]],{secim:t[0]});if(slot)o.slot=slot;return o;
+  const slot=t[0]==='off'?'Dinlenme':(t[0]==='aktivite'||t[0]==='interval'||t[0]==='easy'?null:'Antrenman');
+  const o=Object.assign({},wkFor(k)[t[2]],{secim:t[0]});if(slot)o.slot=slot;return o;
 }
 const progEzme=k=>antSecKayit(k)||EX_OVR[k];
 function gunProg(k){
   if(muafMi(k))return MUAF_GUN;
-  return progEzme(k)||WK[new Date(k+'T12:00:00').getDay()];
+  let o=progEzme(k)||wkFor(k)[new Date(k+'T12:00:00').getDay()];
+  if(o.kosu&&prog2Mi(k))o=kosuProgrami(o,k);
+  const n=gunNotu(o,k);if(n)o=Object.assign({},o,{not:n});
+  return o;
 }
 const gunTuru=k=>antSec[k]||(EX_OVR[k]?null:antVarsayilan(k));
 const gununEx=()=>gunProg(todayKey()).ex;
@@ -2105,7 +2184,7 @@ function addTask(){const inp=document.getElementById('taskInput');const v=inp.va
    Vurgulanan dilim gerçek saatten hesaplanır — sahte gösterge yok. */
 const SLOTS=[['08:00','08:30'],['08:30','09:00'],['09:00','12:15'],['12:15','13:45'],['13:45','18:00'],
  ['18:00','18:30'],['18:30','19:00'],['19:00','20:00'],['20:00','21:30'],['21:30','23:00'],['23:00','23:30'],['23:30','24:00']];
-const SCHED={
+const SCHED_ESKI={
  1:['Sabah rutini','bobo','İş','Antrenman','İş','bobo','Gitar','Yemek','TV','Kişisel proje','Yatış','Kitap'],
  2:['Sabah rutini','bobo','İş','Antrenman','İş','bobo','DJ','Yemek','TV','Kişisel proje','Yatış','Kitap'],
  /* 3 ve 4 program v2'de (27 Ağu) yer değiştirmişti: aktivite günü Perşembe'den
@@ -2119,6 +2198,16 @@ const SCHED={
  6:['','','Koşu + kahve + kahvaltı','Dinlenme','Antrenman + yemek','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı'],
  0:['','','Bisiklet + bobo + kahve','Kahvaltı','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme']
 };
+/* v3 (14 Ara): Çarşamba sabahı interval (kürek yerine), Cumartesi yalnız
+   kolay koşu (öğleden sonra antrenman yok), Pazar planlı antrenman yok —
+   yoklama sormuyor. Interval saati varsayım: eski kürek dilimi (08:00). */
+const SCHED={
+ 1:SCHED_ESKI[1],2:SCHED_ESKI[2],4:SCHED_ESKI[4],5:SCHED_ESKI[5],
+ 3:['Interval koşu','Interval koşu','İş','Dinlenme + uyku','İş','bobo','Gitar','Yemek','TV','Kişisel proje','Yatış','Kitap'],
+ 6:['','','Easy run + kahve + kahvaltı','Dinlenme','Dinlenme','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı'],
+ 0:['','','Bobo + kahve (isteğe bağlı yürüyüş)','Kahvaltı','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme']
+};
+const schedFor=k=>prog2Mi(k)?SCHED:SCHED_ESKI;
 const hhmm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m;};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
 function activeSlot(){const d=new Date(),n=d.getHours()*60+d.getMinutes();
@@ -2147,6 +2236,8 @@ const YOK={
   /* EX_OVR'daki slot etiketleri: ezilen günde 'Antrenman' dilimi bunlarla
      değişiyor, yoklama ve bildirim yine 'spor' olarak soruyor. */
   'Koşu':'spor','Yürüyüş':'spor',
+  /* v3 (14 Ara) koşu dilimleri */
+  'Interval koşu':'spor','Easy run + kahve + kahvaltı':'spor',
   'Gitar':'öğrenme','DJ':'öğrenme','Kişisel proje':'üretim','Kitap':'okuma','Yatış':'uyku'
 };
 const YOK_SORU={spor:'Antrenmana başladın mı?',rutin:'Rutini yaptın mı?',
@@ -2157,7 +2248,7 @@ let yok={},yokBildirilen={},yokIlkRender=true,yokSonCevap=null;
    günün etiketiyle değişiyor; 12 dilimlik tabloyu kopyalamak, ileride
    SCHED'in bir dilimi değişince ezmelerin sessizce eskimesi demekti. */
 function gunSched(k){
-  const taban=SCHED[new Date(k+'T12:00:00').getDay()]||[];
+  const taban=schedFor(k)[new Date(k+'T12:00:00').getDay()]||[];
   /* Muaf günde takip edilen işler boşaltılıyor: yoklama sormuyor, bildirim
      gitmiyor. Takip edilmeyenler (İş, Yemek, TV...) duruyor — gün yine
      okunabilir kalsın, yalnızca hesap sorulmasın. */
@@ -2779,8 +2870,11 @@ function mornIhmal(){
    Çarşamba'ya Lower alındıysa sabah alt vücut hazırlığı gelir. Seçim yoksa
    eskisi gibi haftagünü. */
 const MORNING_TUR={upper:MORNING_UST,pull:MORNING_UST,push:MORNING_UST,lower:MORNING_ALT,legs:MORNING_ALT,
-  aktivite:MORNING_ISIN,off:MORNING_LONG};
-const morningBugun=()=>MORNING_TUR[antSec[todayKey()]]||MORNING_SHORT[dow]||MORNING_LONG;
+  aktivite:MORNING_ISIN,off:MORNING_LONG,
+  upperA:MORNING_UST,upperB:MORNING_UST,lowerA:MORNING_ALT,lowerB:MORNING_ALT,interval:MORNING_ISIN,easy:MORNING_ISIN};
+/* v3'te haftagününün varsayılanı da türden (Pzt artık Lower A); öncesi eski tablo. */
+const morningBugun=()=>{const k=todayKey();
+  return MORNING_TUR[antSec[k]]||(prog2Mi(k)?MORNING_TUR[antVarsayilan(k)]:null)||MORNING_SHORT[dow]||MORNING_LONG;};
 function morningPlan(){
   let liste=morningBugun().slice();
   const notlar=[];
@@ -3034,7 +3128,16 @@ async function progIsle(ad,spec,setler){
   }
   if(sonSeansZor)return;                                   // fren: bkz. sonZorYukle()
   if(!izin.ok)return;
+  if(hafifHafta(todayKey()))return;                        // v3: hafif haftada kilo artmaz
   const a=progHesap(ad,spec,setler);if(!a)return;
+  /* v3 (14 Ara): plan "iki seans temiz" istiyor. Bir önceki seans (d:wtlog'daki
+     son gün) aynı reçeteyle hazır değilse bugün artış yok. Eski kayıtlarda
+     Temiz işareti olmadığı için ilk artış en erken ikinci yeni seansta gelir. */
+  try{const o=prevWeight(ad);if(!o)return;
+    const se=await sGet('d:sess:'+o.date),exo=gunProg(o.date).ex,j=exo.findIndex(e=>e[0]===ad);
+    const onceki=((se&&se.s&&j>-1&&se.s[j])||[]).filter(x=>!x.v);
+    if(!seansHazir(onceki,repAralik(spec),a.eski))return;
+  }catch(e){return;}
   const liste=ulasilabilir(hEkip(ad),ekipman,ad);
   const yeni=liste?kgYakin(liste,a.eski+kgAdim(ad),1):a.yeni;
   if(!(yeni>a.eski))return;                                // ekipman daha ağırını kuramıyor
@@ -3152,6 +3255,14 @@ function restTick(){
    (+ek yük). Plaka hesabı (Aşama 3) bunu okuyor.
    Talimatlar kısa ve genel; tıbbi tavsiye değil, ağrı varsa durmak her zaman doğru. */
 const HAREKET_BILGI=[
+ /* v3 (14 Ara) yeni hareketler */
+ [/^dead bug/i,'vc',['Sırt üstü, bel yere bastırılmış.','Karşı kol ve bacağı yavaşça uzat, beli kaldırmadan geri getir.','Nefesi tutma.'],['Plank']],
+ [/^pallof press/i,'mk',['Kablo göğüs hizasında, yana dön.','Tutamağı göğüsten öne it, gövde dönmesin.','2 sn tut, kontrollü geri.'],[]],
+ [/^cable fly/i,'mk',['Kablolar omuz hizasının biraz üstünde, bir adım önde dur.','Dirsekler hafif bükük, kolları önde birleştir.','Göğüste gerilmeyi hissederek kontrollü aç.'],['Pec deck','DB fly']],
+ [/^pec deck/i,'mk',['Koltuğu kollar göğüs hizasında olacak şekilde ayarla.','Kolları önde birleştir, kontrollü aç.'],[]],
+ [/^db fly/i,'db',['Bankta, dirsekler hafif bükük.','Kolları yana aç, göğüste gerilince birleştir.'],[]],
+ [/^destekli reverse lunge/i,'db',['Bir yere hafif tutun (denge için, yük için değil).','Geriye adım at, iki diz ~90°.','Ön topuktan iterek dön.'],['Reverse lunge','Bulgar split squat']],
+ [/^rope triceps pushdown|^tek kol cable triceps/i,'mk',['Dirsek gövdenin yanında sabit.','Kolu tam aç, dönüşte gerilimi koru.'],['Cable triceps pushdown','Overhead triceps extension']],
  [/^bench press|^flat bench/i,'bb',['Kürek kemiklerini geri-aşağı topla, ayaklar yere bassın.','Barı göğüs ortasına kontrollü indir, dirsekler gövdeye ~45°.','Göğüsten it; kalça bankta kalsın.'],['DB bench press','Machine chest press','Smith bench press']],
  [/^machine chest press/i,'mk',['Tutamaçlar göğüs hizasında olacak şekilde koltuğu ayarla.','Omuzları geride tutarak it, kilitlemeden dön.','Dönüşü 2-3 sn kontrol et.'],['Bench press','DB bench press']],
  [/^db bench press/i,'db',['Dambılları göğüs hizasında başlat, kürekler toplu.','Dirsekler ~45°, kontrollü indir.','Üstte dambılları çarpıştırmadan it.'],[]],
@@ -3188,7 +3299,7 @@ const HAREKET_BILGI=[
  [/^reverse lunge/i,'db',['Geriye adım at, iki diz ~90°.','Ön topuktan iterek dön.'],[]],
  [/^smith split squat/i,'bb',['Smith barı omuzda, bölünmüş duruş.','Kontrollü in, ön topuktan it.'],[]],
  [/^back squat|^front squat/i,'bb',['Ayaklar omuz genişliği, karın sıkı.','Kalça ve dizleri birlikte bük, dizler ayak ucu yönünde.','Göğüs dik, orta ayaktan it.'],['Hack squat','Goblet squat','Leg press']],
- [/^hack squat/i,'mk',['Sırt pede yaslı, ayaklar platform ortasında.','Kontrollü in, topuktan it.'],[]],
+ [/^hack squat/i,'mk',['Sırt pede yaslı, ayaklar platform ortasında.','Kontrollü in, topuktan it.'],['Goblet squat','Leg press']],
  [/^goblet squat/i,'db',['Dambılı göğüs önünde tut.','Gövde dik çök, topuktan it.'],[]],
  [/^leg press/i,'mk',['Bel pedden kalkmasın.','Dizler ayak ucu yönünde, kontrollü in.','Dizleri kilitlemeden it.'],['Hack squat','Goblet squat']],
  [/^romanian deadlift/i,'bb',['Dizler hafif bükük, sırt düz.','Kalçayı geriye iterek barı bacağa yakın indir.','Arka bacakta gerilme hissedince kalçayla dön.'],['DB Romanian deadlift','Back extension (45°)']],
@@ -3486,7 +3597,7 @@ function renderPlan(){
         (antSec[k]&&!muaf?' <i class="plan-deg">değişti</i>':'')+'</span>'+
       (muaf?'':'<select class="plan-sec" data-ant="'+k+'" aria-label="'+k+' antrenmanı">'+
         (gunTuru(k)?'':'<option value="" selected>özel</option>')+
-        ANT_TUR.map(t=>'<option value="'+t[0]+'"'+(gunTuru(k)===t[0]?' selected':'')+'>'+t[1]+'</option>').join('')+'</select>')+
+        antTurFor(k).map(t=>'<option value="'+t[0]+'"'+(gunTuru(k)===t[0]?' selected':'')+'>'+t[1]+'</option>').join('')+'</select>')+
       '<button class="ibtn'+(muaf?' ana':'')+'" data-muaf="'+k+'">'+(muaf?'muaf ✓':'muaf')+'</button></div>';
   }
   el.innerHTML=html;
@@ -3520,7 +3631,7 @@ async function antSecDegistir(k,tur){
 function antSecHTML(){
   const k=todayKey();if(muafMi(k))return '';
   const aktif=gunTuru(k),vars=antVarsayilan(k);
-  return '<div class="ant-sec" role="group" aria-label="Bugün hangi antrenman">'+ANT_TUR.map(t=>
+  return '<div class="ant-sec" role="group" aria-label="Bugün hangi antrenman">'+antTurFor(k).map(t=>
     '<button class="ibtn'+(aktif===t[0]?' ana':'')+'" data-antsec="'+t[0]+'"'+
     (aktif===t[0]?' aria-pressed="true"':' aria-pressed="false"')+
     (t[0]===vars?' title="haftanın bu günü normalde '+t[1]+'"':'')+'>'+t[1]+(t[0]===vars&&aktif!==t[0]?' ·':'')+'</button>').join('')+
@@ -3633,7 +3744,7 @@ function antHero(){
     '<button class="as-satir" id="ahAtla">'+ikon('atla')+'<span>Bugün atla</span>'+ikon('ileri','ok')+'</button>';
   kok.innerHTML='<section class="as-kart"><div class="as-k">Bugün · '+esc(DAYNAMES[dow])+'</div>'+
     '<div class="as-bas">'+ikon('dambil','as-ik')+'<div style="min-width:0"><h3>'+esc(prg.title||'Antrenman')+'</h3>'+
-    '<p>'+(agir.length?agir.length+' hareket · '+agir.slice(0,3).map(e=>esc(String(e[0]).split(/\s+(?:veya|ya da)\s+/i)[0])).join(', ')+(agir.length>3?'…':''):esc(ex.map(e=>e[0]).join(' · ')))+'</p></div></div>'+dug+'</section>';
+    (prg.not?'<p class="as-not" style="margin-bottom:6px">'+esc(prg.not)+'</p>':'')+'<p>'+(agir.length?agir.length+' hareket · '+agir.slice(0,3).map(e=>esc(String(e[0]).split(/\s+(?:veya|ya da)\s+/i)[0])).join(', ')+(agir.length>3?'…':''):ex.map(e=>esc(e[0])+(e[1]&&e[1]!=='—'?' · <b>'+esc(e[1])+'</b>':'')).join('<br>'))+'</p></div></div>'+dug+'</section>';
   const b=document.getElementById('ahBas');if(b)b.onclick=()=>sessBaslat();
   const a2=document.getElementById('ahAtla');if(a2)a2.onclick=()=>exYapamadim();
 }
@@ -3796,7 +3907,7 @@ function renderSess(el,ex){
   }
   /* --- ayrıntı (reçete/tıkanma/fren notları) --- */
   let ayr='';
-  if(ar&&rec&&!artis)ayr+='<div class="ss-recete">bugün <b>'+rec+' kg</b> · '+ar.set+' seti de '+ar.hi+' tekrar tamamlar, son seti <b>Temiz</b> işaretlersen '+
+  if(ar&&rec&&!artis)ayr+='<div class="ss-recete">bugün <b>'+rec+' kg</b> · '+ar.set+' seti de '+ar.hi+' tekrar tamamlar, son seti <b>Temiz</b> işaretlersen ve geçen seans da böyle bittiyse '+
     (kgListe?kgYakin(kgListe,rec+kgAdim(ad),1):rec+kgAdim(ad))+' kg\'a çıkar</div>';
   if(artis)ayr+='<div class="ss-artis">↑ '+artis.eski+' → <b>'+artis.kg+' kg</b> · sonraki seans bu kilodan</div>';
   if(ar&&!artis)ayr+=tikanmaNot(ad);

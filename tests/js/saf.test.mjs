@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -74,4 +74,16 @@ test('akşam özeti: kaydedilmiş öğün listelenmez',()=>{
   assert.deepEqual(H.eksikKayitlar(oz,'2026-12-03',1260),['bugün panelde kayıt yok']);
   assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[3000,3000],ant:{plan:1,bitti:1}},'x',1260),[]);
   assert.deepEqual(H.eksikKayitlar({tarih:'x',su:[250,3500]},'x',1260),['su 0,25 / 3,5 L']);
+});
+
+test('iki seans kuralı: seansHazir',()=>{
+  const r={set:3,lo:8,hi:12};
+  const t=(kg,rep,g)=>({kg:String(kg),rep:String(rep),g:g});
+  assert.equal(S.seansHazir([t(40,12),t(40,12),t(40,12,'temiz')],r,40),true);
+  assert.equal(S.seansHazir([t(40,12),t(40,11),t(40,12,'temiz')],r,40),false,'üst uç tutmadı');
+  assert.equal(S.seansHazir([t(40,12),t(40,12),t(40,12)],r,40),false,'Temiz işaretlenmedi');
+  assert.equal(S.seansHazir([t(40,12),t(40,12,'cokzor'),t(40,12,'temiz')],r,40),false,'çok zor');
+  assert.equal(S.seansHazir([t(20,12),t(40,12),t(40,12,'temiz')],r,40),false,'ısınma sayılmaz, 2 çalışma seti');
+  assert.equal(S.seansHazir([t(35,12),t(35,12),t(35,12,'temiz')],r,40),false,'reçetenin altında');
+  assert.equal(S.seansHazir([],r,40),false);
 });
