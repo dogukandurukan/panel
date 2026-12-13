@@ -2385,18 +2385,6 @@ function opsGunPlanla(gorevler,bugun,kapasite,gunProje){
     yanit:l.filter(g=>g.durum==='waiting_response'),engel:l.filter(g=>g.durum==='blocked'),
     ajan:l.filter(g=>g.atanan!=='dogukan'&&g.durum!=='waiting_approval'),inbox:benim.filter(g=>g.durum==='inbox'&&!gunu(g))};
 }
-/* Eski "Bugün Yapılacaklar" (d:tasks: {text,done}) → görev. Kimlik metinden
-   türer: iki cihaz da aynı kimliği üretir, tekrar çalışınca mükerrer olmaz.
-   d:tasks SİLİNMEZ. Bitiş tarihi bilinmediği için yazılmaz. */
-function opsGoc(eski,varMi,bugun,t){
-  const say={},out=[];
-  (Array.isArray(eski)?eski:[]).forEach(x=>{const b=String(x&&x.text||'').trim();if(!b)return;
-    let h=5381;for(const c of b)h=(h*33^c.codePointAt(0))>>>0;say[b]=(say[b]||0)+1;
-    const id='eski-'+h.toString(36)+'-'+say[b];if(varMi(id))return;
-    out.push({id,baslik:b,aciklama:'',proje:'',tip:'genel',alan:'genel',durum:x.done?'completed':'planned',oncelik:2,son:'',plan:x.done?'':bugun,dk:30,
-      atanan:'dogukan',kisi:'',aksiyon:'',baglar:[],gecmis:[{t,kim:'Sistem',ne:'Eski "Bugün Yapılacaklar" listesinden taşındı'}]});});
-  return out;
-}
 const opsMetin=(x,n)=>String(x==null?'':x).slice(0,n);
 const opsTarihMi=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?x:'';
 const opsUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
@@ -2440,7 +2428,6 @@ async function opsYukle(){
     if(k.indexOf('d:g:')!==0&&k.indexOf('d:p:')!==0)continue;
     try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.id){if(k[2]==='g')g[v.id]=opsGorevNormal(v,0);else p[v.id]=opsProjeNormal(v,0);}}catch(e){}}
   opsG=g;opsP=p;opsAyar=opsAyarNormal(await sGet('d:opsAyar'));
-  for(const y of opsGoc(tasks,id=>!!opsG[id],todayKey(),Date.now())){const n=opsGorevNormal(y,Date.now());opsG[n.id]=n;await sSet('d:g:'+n.id,n);}
   opsCiz();
 }
 const opsId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);

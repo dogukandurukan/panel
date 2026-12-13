@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* OPS-SAF-BAŞ'),b=html.indexOf('/* OPS-SAF-SON */');
 assert.ok(a>0&&b>a,'OPS-SAF bloğu bulunamadı');
-const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsGoc,opsIceAktar,opsAyarNormal,opsFiil};')();
+const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsIceAktar,opsAyarNormal,opsFiil};')();
 const BUGUN='2026-12-14';                         // Pazartesi
 const P=[{id:'ev',ad:'Ev hayatı',alan:'kisisel'},{id:'mavi',ad:'MAVİ',alan:'girisim'},{id:'sir',ad:'Kuruluş',alan:'girisim',takma:['mali müşavir']}];
 
@@ -51,11 +51,6 @@ test('gün planı: tek büyük iş yine görünür; biten süre kapasiteden dü�
   const l=[g('a',{durum:'completed',bitti:BUGUN,dk:90}),g('b',{son:BUGUN,dk:45}),g('x',{proje:'mavi'})];
   const r=O.opsGunPlanla(l,BUGUN,120,'mavi');assert.deepEqual(r.sigmayan.map(x=>x.id),['b']);assert.equal(r.oneri.length,0);
   const s=O.opsGunPlanla([g('x',{proje:'mavi'}),g('y',{proje:'ev'})],BUGUN,120,'mavi');assert.deepEqual(s.oneri.map(x=>x.id),['x']);
-});
-test('eski görev göçü idempotent, aynı metinler ayrı kalır',()=>{
-  const e=[{text:'Süt al',done:false},{text:'Süt al',done:true},{text:' ',done:false}],v={};
-  const r=O.opsGoc(e,id=>v[id],BUGUN,1);assert.equal(r.length,2);assert.equal(r[1].durum,'completed');assert.equal(r[1].bitti,undefined);
-  r.forEach(x=>v[x.id]=1);assert.equal(O.opsGoc(e,id=>v[id],BUGUN,2).length,0);
 });
 test('içe aktarma: var olanı ezmez, bozuk alanı temizler',()=>{
   const p={projeler:[{id:'mavi',ad:'M'},{id:'x y',ad:'bozuk'}],gorevler:[{id:'t1',baslik:'İş',tip:'yok',durum:'zzz',dk:-5,baglar:[{ad:'k',url:'javascript:alert(1)'}]},{id:'t1',baslik:'tekrar'}],ayar:{kapasite:120,gunler:{1:'mavi'}}};

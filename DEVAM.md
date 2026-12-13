@@ -37,7 +37,8 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 - Saf mantık `OPS-SAF` bloğunda (`opsAyristir` kural tabanlı Türkçe ayrıştırıcı,
   `opsGunPlanla`, `opsIceAktar`), test `tests/js/ops.test.mjs`. Geriye bakan
   regex kullanma: eski iOS Safari bütün script'i düşürür.
-- `d:tasks` artık yalnızca okunur; `opsGoc` içindekileri göreve çevirir.
+- Eski `d:tasks` listesi yeni sisteme TAŞINMAZ (kullanıcı istemedi): ekranda
+  gösterilmez, kayıt silinmez.
 - **Senkron:** `syncPush` önce okuyup birleştiriyor (eskiden uzaktaki yeni kaydı
   ezebiliyordu). Yalnızca görev/proje değiştiyse sayfa yenilenmez.
 - **Sırada:** Phase 2 ajan koordinasyonu (özel depoda Issues, girişli küçük
