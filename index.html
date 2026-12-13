@@ -1472,6 +1472,11 @@
   .op-on-ust input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--accent);} .op-on-ust input[type=text]{flex:1;min-width:0;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text-primary);font:600 16px var(--sans);}
   .op-var{margin:10px 0 0;padding:0 0 0 16px;font-size:12.5px;line-height:1.5;color:var(--text-secondary);} .op-var li::marker{color:var(--warning);}
   .op-tar{font:500 12px var(--mono);color:var(--text-secondary);} .op-not{padding:9px 0;border-top:1px solid var(--line2);font-size:14px;line-height:1.45;overflow-wrap:anywhere;} .op-not a{color:var(--accent);}
+  .op-hafta{display:flex;gap:2px;margin-top:10px;} .op-hafta button{flex:1;min-width:0;min-height:52px;padding:0;border:0;border-radius:10px;background:none;color:var(--text-primary);font:600 15px var(--sans);cursor:pointer;} .op-hafta button:not([data-sg]){flex:0 0 26px;font-size:20px;color:var(--text-secondary);}
+  .op-hafta small{display:block;font:500 11px var(--sans);color:var(--text-secondary);} .op-hafta .bugun{color:var(--accent);} .op-hafta button[aria-pressed="true"],.op-hafta button[aria-pressed="true"] small{background:var(--accent);color:var(--on-accent);}
+  .op-sa{display:flex;gap:10px;border-top:1px solid var(--line2);min-height:44px;} .op-hafta+.op-sa{margin-top:8px;} .op-sa-s{flex:none;width:42px;padding-top:13px;font:500 12px var(--mono);color:var(--text-secondary);} .op-sa.simdi .op-sa-s{color:var(--accent);font-weight:700;}
+  .op-sa-i{flex:1;min-width:0;display:flex;flex-wrap:wrap;} .op-sa-k{flex:1 1 calc(100% - 48px);display:flex;align-items:flex-start;gap:4px;} .op-sa-k .op-tik{margin-left:-6px;} .op-sa-k.bitti .op-tik i{background:var(--renk,var(--accent));} .op-sa-k.bitti .op-tik svg{opacity:1;} .op-sa-k.bitti .op-ad{text-decoration:line-through;color:var(--text-secondary);}
+  .op-sa-e{flex:1 1 100%;min-height:44px;border:0;background:none;color:var(--text-secondary);opacity:.55;text-align:right;padding:0 12px;font:400 20px var(--sans);cursor:pointer;} .op-sa-e:hover,.op-sa-e:focus-visible{opacity:1;color:var(--accent);} .op-sa-k+.op-sa-e{flex:0 0 44px;} .op-sa-e small{float:left;font:400 12.5px/24px var(--sans);}
   .op-dug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;} .op-ay{margin:14px 0 2px;font:600 13px var(--sans);color:var(--text-secondary);}
   @media (max-width:640px){.tabbtn{font-size:10.5px;}}
   @media (prefers-reduced-motion:reduce){.op-kutu summary::after{transition:none;}}
@@ -1532,6 +1537,7 @@
   <div id="opsGun" aria-live="polite"></div>
   <h2 class="bolum-bas">Spor ve beslenme</h2>
   <div class="kompakt" id="kompaktBox"></div>
+  <section class="op-kutu" id="opsSaat" aria-label="Günüm"></section>
   <details class="gunprog" id="gunProg"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Günün programı</span><span class="gp-ozet" id="gpOzet"></span></summary>
   <div class="bugun-ust">
     <section class="card simdi" data-k="simdi" data-ad="Şimdi" id="kSimdi" aria-live="polite"><div id="simdiBox"></div></section>
@@ -2382,7 +2388,7 @@ function opsGunPlanla(gorevler,bugun,kapasite,gunProje){
     .forEach(g=>{if(oneri.length<3&&(+g.dk||0)<=k){oneri.push(g);k-=+g.dk||0;}});
   return {plan,sigmayan,oneri,biten,dk:dk-harcanan,harcanan,gecikmis:aday.filter(g=>g.son&&g.son<bugun).length,
     yarin:benim.filter(g=>gunu(g)===yarin).sort(opsSirala),onay:l.filter(g=>g.durum==='waiting_approval'),
-    yanit:l.filter(g=>g.durum==='waiting_response'),engel:l.filter(g=>g.durum==='blocked'),
+    takip:l.filter(g=>g.durum==='waiting_response'&&g.takip&&g.takip<=bugun),yanit:l.filter(g=>g.durum==='waiting_response'&&!(g.takip&&g.takip<=bugun)),engel:l.filter(g=>g.durum==='blocked'),
     ajan:l.filter(g=>g.atanan!=='dogukan'&&g.durum!=='waiting_approval'),inbox:benim.filter(g=>g.durum==='inbox'&&!gunu(g))};
 }
 const opsMetin=(x,n)=>String(x==null?'':x).slice(0,n);
@@ -2395,7 +2401,7 @@ function opsGorevNormal(g,t){
     oncelik:[1,2,3].includes(+g.oncelik)?+g.oncelik:2,son:opsTarihMi(g.son),plan:opsTarihMi(g.plan),saat:/^\d{2}:\d{2}$/.test(g.saat||'')?g.saat:'',
     dk:Math.min(1440,Math.max(0,Math.round(+g.dk)||0))||30,atanan:OPS_KIM[g.atanan]?g.atanan:'dogukan',kisi:opsMetin(g.kisi,120),iletisim:opsMetin(g.iletisim,200),
     aksiyon:opsMetin(g.aksiyon,300),baglar:(Array.isArray(g.baglar)?g.baglar:[]).map(b=>({ad:opsMetin(b&&b.ad,120),url:opsUrl(b&&b.url)})).filter(b=>b.url),
-    bitti:opsTarihMi(g.bitti),gecmis:Array.isArray(g.gecmis)&&g.gecmis.length?g.gecmis.slice(-80):[{t,kim:'Doğukan',ne:'İçe aktarıldı'}]};
+    eposta:opsMailNormal(g.eposta),takip:opsTarihMi(g.takip),bitti:opsTarihMi(g.bitti),gecmis:Array.isArray(g.gecmis)&&g.gecmis.length?g.gecmis.slice(-80):[{t,kim:'Doğukan',ne:'İçe aktarıldı'}]};
 }
 function opsProjeNormal(p,t){
   const l=x=>Array.isArray(x)?x:[];
@@ -2417,7 +2423,46 @@ function opsIceAktar(paket,gVar,pVar,t){
   return o;
 }
 function opsAyarNormal(a){a=a||{};const g={};for(let d=0;d<7;d++)g[d]=opsMetin(a.gunler&&a.gunler[d],60);
-  return {kapasite:Math.min(960,Math.max(15,Math.round(+a.kapasite)||120)),gunler:g};}
+  return {imza:opsMetin(a.imza,120),kapasite:Math.min(960,Math.max(15,Math.round(+a.kapasite)||120)),gunler:g};}
+/* --- E-posta taslağı: ŞABLON, yapay zekâ değil. Kullanıcının notlarını
+   amaca uygun kalıba yerleştirir; bilmediğini uydurmaz, [köşeli] bırakır. */
+const OPS_AMAC={gorusme:'Görüşme iste',bilgi:'Bilgi sor',basvuru:'Başvuru yap',takip:'Cevap hatırlat',tesekkur:'Teşekkür et',serbest:'Serbest'};
+function opsMailOner(o){
+  const not=String(o.not||'').split(/\n+|(?:\.\s+)/).map(x=>x.replace(/^[-•*]\s*/,'').trim().replace(/[.]+$/,'')).filter(Boolean)
+    .map(x=>x.charAt(0).toLocaleUpperCase('tr-TR')+x.slice(1)+(/[?!]$/.test(x)?'':'.'));
+  const kisi=String(o.kisi||'').trim(),konu=String(o.proje||'').trim()||'[konu]',A=o.amac in OPS_AMAC?o.amac:'serbest';
+  const G={gorusme:[konu+' için görüşme talebi',konu+' hakkında sizinle kısa bir görüşme yapmak istiyorum.','Uygun olduğunuz bir gün ve saati paylaşırsanız sevinirim. Yüz yüze ya da çevrim içi görüşebiliriz.'],
+    bilgi:[konu+' hakkında bilgi talebi',konu+' hakkında bilgi almak için yazıyorum.','Bu konuda bilgi verebilirseniz sevinirim.'],
+    basvuru:[konu+' başvurusu',konu+' ile başvuruda bulunmak istiyorum.','Ek belge ya da bilgi gerekirse hemen iletebilirim.'],
+    takip:[konu+' hakkında hatırlatma',konu+' ile ilgili önceki e-postama dönüş alamadığım için tekrar yazıyorum.','Müsait olduğunuzda kısa bir dönüş yapabilirseniz sevinirim.'],
+    tesekkur:['Teşekkür ederim','Ayırdığınız zaman için teşekkür ederim.','Görüşmek üzere.'],serbest:[konu,'','']}[A];
+  return {konu:G[0],govde:['Merhaba'+(kisi?' '+kisi:'')+',',G[1],not.join(not.length>2?'\n':' '),G[2],'İyi çalışmalar,\n'+(String(o.imza||'').trim()||'[adın]')].filter(Boolean).join('\n\n')};
+}
+const opsMailNormal=e=>e&&typeof e==='object'&&(e.kime||e.konu||e.govde)?{kime:opsMetin(e.kime,300),konu:opsMetin(e.konu,200),govde:opsMetin(e.govde,10000)}:null;
+const opsMailto=e=>'mailto:'+encodeURIComponent(e.kime||'').replace(/%40/g,'@').replace(/%2C/g,',')+'?subject='+encodeURIComponent(e.konu||'')+'&body='+encodeURIComponent((e.govde||'').replace(/\r?\n/g,'\r\n'));
+/* --- GÜNÜM: d:gun:<tarih> = {l:[{id,b,s,ad,ok,g?}]}, b/s 'SS:DD'. Saati olan
+   görevler ayrıca gösterilir, kopyalanmaz. */
+const opsDkya=h=>+h.slice(0,2)*60+ +h.slice(3,5);
+const opsSaatYaz=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const opsSaatMi=h=>/^([01]\d|2[0-3]):[0-5]\d$/.test(h||'');
+function opsGunNormal(v){
+  return {l:(v&&Array.isArray(v.l)?v.l:[]).filter(x=>x&&x.ad&&opsSaatMi(x.b)).map(x=>({id:opsMetin(x.id,40),b:x.b,s:(opsSaatMi(x.s)&&x.s>x.b)||x.s==='24:00'?x.s:opsSaatYaz(Math.min(1439,opsDkya(x.b)+30)),ad:opsMetin(x.ad,200),ok:!!x.ok,g:opsMetin(x.g,60)}))
+    .sort((a,b)=>a.b.localeCompare(b.b)||a.s.localeCompare(b.s))};
+}
+function opsGunCizelge(v,gorevler,tarih){
+  const l=opsGunNormal(v).l,bagli={};l.forEach(x=>{if(x.g)bagli[x.g]=1;});
+  return l.concat((gorevler||[]).filter(g=>g.saat&&(g.son||g.plan)===tarih&&g.durum!=='cancelled'&&!bagli[g.id]).map(g=>({b:g.saat,s:opsSaatYaz(Math.min(1439,opsDkya(g.saat)+(+g.dk||30))),ad:g.baslik,ok:g.durum==='completed',g:g.id,gorev:1})))
+    .sort((a,b)=>a.b.localeCompare(b.b)||a.s.localeCompare(b.s));
+}
+/* Haftalık programdan boş saatlere doldur: dolu aralığa dokunmaz, art arda
+   gelen aynı işi birleştirir. dilim: [[b,s],…], plan: [ad,…]. */
+function opsGunDoldur(v,dilim,plan,id){
+  const l=opsGunNormal(v).l,ek=[];
+  plan.forEach((ad,i)=>{if(!ad||!dilim[i])return;const [b,s]=dilim[i],son=ek[ek.length-1];
+    if(l.some(x=>x.b<s&&x.s>b))return;
+    if(son&&son.ad===ad&&son.s===b)son.s=s;else ek.push({id:id()+i,b,s,ad,ok:false,g:''});});
+  return {l:opsGunNormal({l:l.concat(ek)}).l,eklenen:ek.length};
+}
 /* OPS-SAF-SON */
 
 /* ===== OPERASYON MERKEZİ — ekranlar ===== */
@@ -2470,7 +2515,7 @@ function opsBagla(el){
   el.querySelectorAll('[data-op-det]').forEach(d=>d.ontoggle=()=>{opsAcikDet[d.dataset.opDet]=d.open;});
 }
 let opsMail=0;const opsMailSay=()=>opsMail;       // renderGmail yazar; bayat veride 0
-function opsCiz(){try{opsBugunCiz();}catch(e){console.error(e);}try{opsProjeCiz();}catch(e){console.error(e);}}
+function opsCiz(){opsSaatCiz().catch(e=>console.error(e));try{opsBugunCiz();}catch(e){console.error(e);}try{opsProjeCiz();}catch(e){console.error(e);}}
 function opsBugunCiz(){
   const el=document.getElementById('opsGun');if(!el)return;
   const t=todayKey(),gp=opsP[opsAyar.gunler[new Date().getDay()]],r=opsGunPlanla(opsGorevler(),t,opsAyar.kapasite,gp&&gp.durum!=='arsiv'?gp.id:'');
@@ -2480,6 +2525,7 @@ function opsBugunCiz(){
   if(!r.plan.length)h+='<p class="op-bos">'+(r.biten.length?'Bugün için planlanan her şey bitti.':'Bugüne planlanmış iş yok. Yukarıya yaz ya da aşağıdan seç.')+'</p>';
   h+=opsDet('sigmayan','Bugüne sığmayan',r.sigmayan,r.sigmayan.length+' iş · '+top(r.sigmayan));
   if(r.oneri.length)h+='<details data-op-det="oneri"'+(opsAcikDet.oneri===false?'':' open')+'><summary><span>'+esc('Günün projesi: '+gp.ad)+'</span><small>öneri</small></summary>'+r.oneri.map(g=>opsSatir(g,al(g))).join('')+'</details>';
+  if(r.takip.length)h+='<details data-op-det="takip"'+(opsAcikDet.takip===false?'':' open')+'><summary><span>Cevap gelmedi, hatırlat</span><small>'+r.takip.length+'</small></summary>'+r.takip.map(g=>opsSatir(g)).join('')+'</details>';
   h+=opsDet('onay','Onayını bekleyen',r.onay)+opsDet('yanit','Yanıt beklenen',r.yanit)+opsDet('engel','Engelli',r.engel)+
     opsDet('ajan','Claude ve ChatGPT’de',r.ajan)+opsDet('yarin','Yarın',r.yarin,r.yarin.length+' iş · '+top(r.yarin))+opsDet('inbox','Tarihsiz, Inbox’ta',r.inbox,'',al)+opsDet('biten','Bugün biten',r.biten);
   const mail=opsMailSay();
@@ -2526,23 +2572,24 @@ const opsBoy=t=>{t.style.height='auto';t.style.height=Math.min(180,t.scrollHeigh
 function opsGorevAc(g,yeni){
   if(!g)return;
   const f=(ad,etiket,ic,tam)=>'<label'+(tam?' class="tam"':'')+'>'+etiket+ic.replace('%','data-f="'+ad+'"')+'</label>';
-  const el=opsSheet(yeni?'Yeni görev':'Görev',yeni?'Başlık yeterli; gerisi sonra da eklenir.':'No: '+g.id,'<div class="op-form">'+
+  const el=opsSheet(yeni?'Yeni görev':'Görev',yeni?'Başlık yeterli; gerisi sonra da eklenir.':'No: '+g.id,(yeni||g.tip!=='eposta'?'':'<button class="op-ana" id="opsMy" style="margin:12px 0 0">'+(g.eposta?'E-posta taslağını aç':'E-posta yaz')+'</button>')+'<div class="op-form">'+
     f('baslik','Başlık','<input maxlength="200" % value="'+esc(g.baslik)+'">',1)+f('durum','Durum','<select %>'+opsSec(Object.entries(OPS_DURUM),g.durum)+'</select>')+f('proje','Proje','<select %>'+opsProjeSec(g.proje)+'</select>')+
     f('son','Son tarih','<input type="date" % value="'+g.son+'">')+f('plan','Çalışacağım gün','<input type="date" % value="'+g.plan+'">')+f('saat','Saat','<input type="time" % value="'+g.saat+'">')+f('dk','Süre (dk)','<input type="number" inputmode="numeric" min="1" max="1440" % value="'+g.dk+'">')+
     f('tip','Tür','<select %>'+opsSec(opsCift(OPS_TIP,0),g.tip)+'</select>')+f('alan','Proje alanı','<select %>'+opsSec(Object.entries(OPS_ALAN),g.alan)+'</select>')+
     f('oncelik','Öncelik','<select %>'+opsSec(Object.entries(OPS_ONC),g.oncelik)+'</select>')+f('atanan','Atanan','<select %>'+opsSec(Object.entries(OPS_KIM),g.atanan)+'</select>')+
-    f('kisi','Kişi','<input maxlength="120" % value="'+esc(g.kisi)+'">')+f('iletisim','İletişim bilgisi','<input maxlength="200" % value="'+esc(g.iletisim)+'">')+
+    f('kisi','Kişi','<input maxlength="120" % value="'+esc(g.kisi)+'">')+f('iletisim','İletişim bilgisi','<input maxlength="200" % value="'+esc(g.iletisim)+'">')+(g.durum==='waiting_response'?f('takip','Cevap gelmezse hatırlat','<input type="date" % value="'+g.takip+'">',1):'')+
     f('aksiyon','Gerekli aksiyon','<input maxlength="300" % value="'+esc(g.aksiyon)+'">',1)+f('aciklama','Açıklama, hazırlanan mesaj','<textarea maxlength="4000" %>'+esc(g.aciklama)+'</textarea>',1)+
     f('baglar','Bağlantılar (satır başına bir adres: e-posta, takvim, belge)','<textarea %>'+esc(g.baglar.map(b=>b.url).join('\n'))+'</textarea>',1)+'</div>'+
     '<button class="op-ana" id="opsGk">Kaydet</button>'+(g.baglar.length?'<div style="margin-top:12px">'+g.baglar.map(b=>'<div class="op-not"><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.ad||b.url)+'</a></div>').join('')+'</div>':'')+
     (yeni?'':'<div class="op-ay">Geçmiş</div>'+opsGecmis(g.gecmis)));
+  const my=document.getElementById('opsMy');if(my)my.onclick=()=>opsMailAc(g);
   document.getElementById('opsGk').onclick=async()=>{
     const y=Object.assign({},g);el.querySelectorAll('[data-f]').forEach(x=>{y[x.dataset.f]=x.value;});
     const ham=String(y.baglar).split(/\n+/).map(x=>x.trim()).filter(Boolean);y.baglar=ham.map(u=>{const e=g.baglar.find(b=>b.url===u);return e||{ad:'',url:u};});
     const n=opsGorevNormal(y,Date.now());
     if(!n.baslik){toastGoster('Başlık gerekli.');return;}
     if(n.baglar.length<ham.length){toastGoster('Bağlantılar http:// ya da https:// ile başlamalı.');return;}
-    const AD={baslik:'Başlık',proje:'Proje',son:'Son tarih',plan:'Gün',dk:'Süre',tip:'Tür',alan:'Alan',oncelik:'Öncelik',atanan:'Atanan',kisi:'Kişi',saat:'Saat',aksiyon:'Aksiyon',aciklama:'Açıklama',iletisim:'İletişim'};
+    const AD={baslik:'Başlık',proje:'Proje',son:'Son tarih',plan:'Gün',dk:'Süre',tip:'Tür',alan:'Alan',oncelik:'Öncelik',atanan:'Atanan',kisi:'Kişi',saat:'Saat',aksiyon:'Aksiyon',aciklama:'Açıklama',iletisim:'İletişim',takip:'Hatırlatma'};
     const deg=Object.keys(AD).filter(k=>String(n[k])!==String(g[k]));AD.baglar='Bağlantılar';if(JSON.stringify(n.baglar)!==JSON.stringify(g.baglar))deg.push('baglar');
     n.gecmis=g.gecmis;n.bitti=g.bitti;const yd=n.durum;n.durum=g.durum;
     if(!yeni&&deg.length)opsIz(n,'Değişti: '+deg.map(k=>AD[k]).join(', '));
@@ -2552,6 +2599,78 @@ function opsGorevAc(g,yeni){
 }
 const opsYeni=o=>opsGorevAc(opsGorevNormal(Object.assign({id:opsId(),durum:'inbox',gecmis:[{t:Date.now(),kim:'Doğukan',ne:'Oluşturuldu'}]},o),Date.now()),true);
 const opsGecmis=l=>(l||[]).slice().reverse().map(x=>'<div class="op-not"><span class="op-tar">'+esc(new Date(x.t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(x.kim||''))+'</span><br>'+esc(x.ne)+'</div>').join('')||'<p class="op-bos">Kayıt yok.</p>';
+/* --- E-posta yaz: taslak görevin içinde (d:g:<id>.eposta) durur. Panel
+   GÖNDERMEZ; mail uygulamasını dolu açar, göndermek kullanıcının elinde. --- */
+function opsMailAc(g){
+  const yeni=!g;if(!g)g=opsGorevNormal({id:opsId(),tip:'eposta',dk:15,plan:todayKey(),gecmis:[{t:Date.now(),kim:'Doğukan',ne:'E-posta taslağı oluşturuldu'}]},Date.now());
+  const e=g.eposta||{kime:/@/.test(g.iletisim)?g.iletisim:'',konu:'',govde:''},p=opsP[g.proje],imza=opsAyar.imza||(typeof jobProfile==='object'&&jobProfile&&jobProfile.name)||'';
+  opsSheet('E-posta',yeni?'Taslak bugünün işlerine eklenir.':g.baslik,'<div class="op-form">'+
+    '<label>Proje<select id="opsMp">'+opsProjeSec(g.proje)+'</select></label><label>Amaç<select id="opsMa">'+opsSec(Object.entries(OPS_AMAC),g.durum==='waiting_response'?'takip':/görüş|randevu/.test(opsKucuk(g.baslik))?'gorusme':'serbest')+'</select></label>'+
+    '<label>Kime hitap<input id="opsMh" maxlength="120" value="'+esc(g.kisi)+'"></label><label>İmza<input id="opsMi" maxlength="120" value="'+esc(imza)+'"></label>'+
+    '<label class="tam">Ne söylemek istiyorsun?<textarea id="opsMn" placeholder="Kısa notlar yaz, her satıra bir fikir"></textarea></label></div>'+
+    '<div class="op-dug" style="margin:10px 0 0"><button class="op-sade" id="opsMo">Taslak öner</button><button class="op-sade" id="opsMc">Claude’a yazdır</button></div>'+
+    '<div class="op-form"><label class="tam">Kime<input id="opsMk" type="email" multiple autocapitalize="off" maxlength="300" placeholder="adres@ornek.com" value="'+esc(e.kime)+'"></label><label class="tam">Konu<input id="opsMs" maxlength="200" value="'+esc(e.konu)+'"></label>'+
+    '<label class="tam">İçerik<textarea id="opsMg" maxlength="10000" style="min-height:240px">'+esc(e.govde)+'</textarea></label></div>'+
+    '<button class="op-ana" id="opsMw">Mail uygulamasında aç</button><div class="op-dug" style="margin-top:10px"><button class="op-sade" id="opsMt" style="flex:1">Taslağı kaydet</button><button class="op-sade" id="opsMx" style="flex:1">Gönderdim</button></div>'+
+    '<p class="op-bos">Panel e-posta göndermez. Taslak mail uygulamanda açılır, kontrol edip sen gönderirsin. “Gönderdim” dersen 5 gün sonra cevabı hatırlatır.</p>');
+  const $=id=>document.getElementById(id),al=()=>({kime:$('opsMk').value.trim(),konu:$('opsMs').value.trim(),govde:$('opsMg').value});
+  const kaydet=async ne=>{const y=al();
+    if(!y.konu&&!y.govde.trim()){toastGoster('Önce konu ya da içerik yaz.');return false;}
+    const n=Object.assign({},g,{eposta:opsMailNormal(y),proje:$('opsMp').value,kisi:$('opsMh').value.trim(),baslik:g.baslik||('E-posta: '+(y.konu||y.kime||'taslak')).slice(0,200)});
+    opsIz(n,ne);g=n;await opsGorevYaz(n);
+    const im=$('opsMi').value.trim();if(im&&im!==opsAyar.imza){opsAyar.imza=im;await sSet('d:opsAyar',opsAyar);}
+    opsCiz();return true;};
+  $('opsMo').onclick=()=>{const t=opsMailOner({amac:$('opsMa').value,kisi:$('opsMh').value,imza:$('opsMi').value,not:$('opsMn').value,proje:(opsP[$('opsMp').value]||{}).ad});
+    if($('opsMg').value.trim()&&!confirm('Yazdığın içeriğin yerine öneri gelsin mi?'))return;$('opsMs').value=t.konu;$('opsMg').value=t.govde;$('opsMg').scrollIntoView({block:'center'});};
+  /* Anahtar yok, metin adrese yazılmaz: istem panoya kopyalanır, kullanıcı yapıştırır. */
+  $('opsMc').onclick=async()=>{const pr=opsP[$('opsMp').value],m='Aşağıdaki bilgilerle kısa, doğal ve nazik bir Türkçe e-posta taslağı yaz. Bilmediğin bir şeyi uydurma, köşeli parantezle boş bırak. Uzun tire kullanma. Önce konu satırını, sonra metni ver.\n\nAmaç: '+OPS_AMAC[$('opsMa').value]+'\nKime: '+($('opsMh').value||'belirtilmedi')+'\nProje: '+(pr?pr.ad:'yok')+'\nNotlarım: '+($('opsMn').value||g.baslik||'yok')+($('opsMg').value.trim()?'\nMevcut taslak:\n'+$('opsMg').value:'')+'\nİmza: '+$('opsMi').value;
+    try{await navigator.clipboard.writeText(m);toastGoster('İstem kopyalandı. Claude’a yapıştır, cevabı İçerik’e al.',{ad:'Claude’u aç',f:()=>window.open('https://claude.ai/new','_blank','noopener')});}catch(x){toastGoster('Kopyalanamadı.');}};
+  $('opsMt').onclick=async()=>{if(await kaydet('E-posta taslağı kaydedildi')){qkKapat();toastGoster('Taslak kaydedildi.');}};
+  $('opsMw').onclick=async()=>{const y=al();if(!/^\S+@\S+\.\S+$/.test(y.kime.split(',')[0].trim())){toastGoster('Geçerli bir e-posta adresi yaz.');$('opsMk').focus();return;}
+    if(await kaydet('Taslak mail uygulamasında açıldı'))location.href=opsMailto(y);};
+  $('opsMx').onclick=async()=>{if(!await kaydet('E-posta gönderildi (kullanıcı bildirdi)'))return;g.takip=opsGunEkle(todayKey(),5);qkKapat();await opsDurum(g,'waiting_response');await opsGorevYaz(g);opsCiz();toastGoster('Yanıt bekleniyor. '+opsGunYaz(g.takip)+' günü hatırlatılacak.');};
+}
+/* --- Günüm: saat saat plan --- */
+let opsSaatFark=0,opsSaatGecen=false;
+async function opsSaatCiz(){
+  const el=document.getElementById('opsSaat');if(!el)return;
+  const t=todayKey(),k=opsGunEkle(t,opsSaatFark),v=opsGunNormal(await sGet('d:gun:'+k)),l=opsGunCizelge(v,opsGorevler(),k);
+  const simdi=new Date().getHours(),ilk=Math.min(7,...l.map(x=>+x.b.slice(0,2))),pz=opsPzt(k);
+  const gizle=opsSaatFark===0&&!opsSaatGecen?simdi:0;let gecen=0,satir='';
+  for(let h=ilk;h<24;h++){
+    const i=l.filter(x=>+x.b.slice(0,2)===h),S=String(h).padStart(2,'0')+':00',surer=!i.length&&l.find(x=>opsDkya(x.b)<h*60&&opsDkya(x.s)>h*60);
+    if(h<gizle&&!i.some(x=>opsDkya(x.s)>simdi*60)){gecen+=1;continue;}
+    satir+='<div class="op-sa'+(opsSaatFark===0&&h===simdi?' simdi':'')+'"><span class="op-sa-s">'+S+'</span><div class="op-sa-i">'+i.map(x=>
+      '<div class="op-sa-k '+(x.g&&opsG[x.g]?opsSinif(opsG[x.g]):'')+(x.ok?' bitti':'')+'"><button class="op-tik" data-st="'+esc(x.gorev?'g:'+x.g:x.id)+'" aria-pressed="'+x.ok+'" aria-label="'+esc((x.ok?'Geri aç: ':'Tamamla: ')+x.ad)+'">'+OPS_TIKSVG+'</button><button class="op-is" data-sd="'+esc(x.gorev?'g:'+x.g:x.id)+'"><span class="op-ad">'+esc(x.ad)+'</span><span class="op-alt">'+x.b+' – '+x.s+(x.gorev?' · görev':'')+'</span></button></div>').join('')+
+      '<button class="op-sa-e" data-se="'+S+'" aria-label="'+S+' saatine ekle">'+(surer?'<small>'+esc(surer.ad)+' sürüyor</small>':'')+'+</button></div></div>';
+  }
+  el.innerHTML='<div class="op-ust"><h3>Günüm</h3><span>'+esc(opsGunYaz(k))+'</span></div><div class="op-hafta"><button data-sf="-7" aria-label="Önceki hafta">‹</button>'+[0,1,2,3,4,5,6].map(i=>{const d=opsGunEkle(pz,i),D=new Date(d+'T12:00:00');
+      return '<button data-sg="'+d+'" aria-pressed="'+(d===k)+'"'+(d===t?' class="bugun"':'')+' aria-label="'+esc(D.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'}))+'"><small>'+D.toLocaleDateString('tr-TR',{weekday:'short'})+'</small>'+D.getDate()+'</button>';}).join('')+'<button data-sf="7" aria-label="Sonraki hafta">›</button></div>'+
+    (gecen?'<button class="op-sade" id="opsSg" style="width:100%;margin-top:8px">Geçen saatleri göster</button>':'')+satir+'<button class="op-sade" id="opsSh" style="width:100%;margin-top:10px">Boş saatleri haftalık programımla doldur</button>';
+  const yaz=async()=>{await sSet('d:gun:'+k,v);opsSaatCiz();};
+  el.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{opsSaatFark+=+b.dataset.sf;opsSaatCiz();});
+  el.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{opsSaatFark=Math.round((Date.parse(b.dataset.sg+'T12:00:00Z')-Date.parse(t+'T12:00:00Z'))/864e5);opsSaatCiz();});
+  el.querySelectorAll('[data-se]').forEach(b=>b.onclick=()=>opsSaatAc(k,v,null,b.dataset.se));
+  el.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{const i=b.dataset.sd;if(i.indexOf('g:')===0)opsGorevAc(opsG[i.slice(2)]);else opsSaatAc(k,v,v.l.find(x=>x.id===i));});
+  el.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{const i=b.dataset.st,x=v.l.find(y=>y.id===i),gid=i.indexOf('g:')===0?i.slice(2):x&&x.g;
+    if(x){x.ok=!x.ok;await sSet('d:gun:'+k,v);}
+    if(gid&&opsG[gid])await opsDurum(opsG[gid],(x?x.ok:opsG[gid].durum!=='completed')?'completed':'planned');else opsSaatCiz();});
+  const sg=document.getElementById('opsSg');if(sg)sg.onclick=()=>{opsSaatGecen=true;opsSaatCiz();};
+  document.getElementById('opsSh').onclick=async()=>{const r=opsGunDoldur(v,SLOTS,gunSched(k),opsId);if(!r.eklenen){toastGoster('Eklenecek boş saat yok.');return;}
+    const once=v.l;v.l=r.l;await yaz();toastGoster(r.eklenen+' kayıt eklendi.',{ad:'Geri al',f:()=>{v.l=once;yaz();}});};
+}
+function opsSaatAc(k,v,x,saat){
+  const y=x||{b:saat,s:opsSaatYaz(Math.min(1439,opsDkya(saat)+60)),ad:'',g:''},acik=opsGorevler().filter(g=>opsAcik(g)&&g.atanan==='dogukan').sort(opsSirala);
+  opsSheet(x?'Düzenle':'Günüme ekle',opsGunYaz(k),'<div class="op-form"><label class="tam">Ne yapacaksın?<input id="opsSa" maxlength="200" value="'+esc(y.ad)+'"></label><label>Başlangıç<input type="time" id="opsSb" value="'+y.b+'"></label><label>Bitiş<input type="time" id="opsSs" value="'+(y.s==='24:00'?'23:59':y.s)+'"></label>'+
+    (acik.length?'<label class="tam">ya da görevlerinden seç<select id="opsSq">'+opsSec([['','Görev bağlı değil']].concat(acik.map(g=>[g.id,g.baslik+((opsP[g.proje]||{}).ad?' · '+opsP[g.proje].ad:'')])),y.g)+'</select></label>':'')+'</div><button class="op-ana" id="opsSk">Kaydet</button>'+(x?'<button class="op-sade" id="opsSil" style="width:100%;margin-top:10px">Günümden çıkar</button>':''));
+  const $=id=>document.getElementById(id),yaz=async()=>{await sSet('d:gun:'+k,opsGunNormal(v));qkKapat();opsSaatCiz();};
+  if(!x)$('opsSa').focus();
+  if($('opsSq'))$('opsSq').onchange=e=>{const g=opsG[e.target.value];if(g){$('opsSa').value=g.baslik;if(opsSaatMi($('opsSb').value))$('opsSs').value=opsSaatYaz(Math.min(1439,opsDkya($('opsSb').value)+g.dk));}};
+  $('opsSk').onclick=()=>{const ad=$('opsSa').value.trim(),b=$('opsSb').value,s=$('opsSs').value;
+    if(!ad||!opsSaatMi(b)){toastGoster('Ne yapacağını ve başlangıç saatini yaz.');return;}if(!opsSaatMi(s)||s<=b){toastGoster('Bitiş, başlangıçtan sonra olmalı.');return;}
+    const n={id:x?x.id:opsId(),b,s,ad,ok:x?x.ok:false,g:$('opsSq')?$('opsSq').value:''};v.l=v.l.filter(z=>z!==x).concat(n);yaz();};
+  if($('opsSil'))$('opsSil').onclick=()=>{v.l=v.l.filter(z=>z!==x);yaz();};
+}
 /* --- Projeler sekmesi --- */
 function opsProjeCiz(){
   const el=document.getElementById('opsProje');if(!el)return;
@@ -2588,7 +2707,7 @@ function opsProjeCiz(){
   if($('opsPYeni'))$('opsPYeni').onclick=()=>opsProjeForm(null);
   if($('opsGYeni'))$('opsGYeni').onclick=()=>opsYeni({proje:opsSuz.proje});
   const ayarYaz=async()=>{await sSet('d:opsAyar',opsAyar);opsBugunCiz();toastGoster('Haftalık düzen kaydedildi.');};
-  if($('opsKap'))$('opsKap').onchange=e=>{opsAyar=opsAyarNormal({kapasite:e.target.value,gunler:opsAyar.gunler});e.target.value=opsAyar.kapasite;ayarYaz();};
+  if($('opsKap'))$('opsKap').onchange=e=>{opsAyar=opsAyarNormal(Object.assign({},opsAyar,{kapasite:e.target.value}));e.target.value=opsAyar.kapasite;ayarYaz();};
   el.querySelectorAll('[data-gun]').forEach(x=>x.onchange=()=>{opsAyar.gunler[x.dataset.gun]=x.value;ayarYaz();});
   if($('opsDosya'))$('opsDosya').onchange=async e=>{const f=e.target.files[0];if(f)$('opsYapistir').value=await f.text();};
   if($('opsAktar'))$('opsAktar').onclick=opsAktar;
@@ -8712,7 +8831,7 @@ function uzakEksik(data){
    sayfa yenilenmez. */
 function uzakUygula(adlar){
   if(!adlar||!adlar.length)return;
-  if(adlar.every(k=>/^d:(?:g:|p:|opsAyar$)/.test(k))){opsYukle();return;}
+  if(adlar.every(k=>/^d:(?:g:|p:|gun:|opsAyar$)/.test(k))){opsYukle();return;}
   syncReload();
 }
 async function ghApi(yol,opt){
@@ -9417,7 +9536,8 @@ function qkCiz(ekran){
   if(ekran==='menu'){
     b.textContent='Hızlı kayıt';alt.textContent='Ne eklemek istiyorsun?';
     g.innerHTML='<div class="qk-menu">'+Object.keys(QK).filter(k=>QK[k].menu!==false).map(k=>'<button class="qk-opt" data-qk-sec="'+k+'">'+
-      ikon(QK[k].ik)+'<span>'+QK[k].ad+'</span></button>').join('')+'</div>';
+      ikon(QK[k].ik)+'<span>'+QK[k].ad+'</span></button>').join('')+'<button class="qk-opt" id="qkMail">'+ikon('kalem')+'<span>E-posta yaz</span></button></div>';
+    document.getElementById('qkMail').onclick=()=>opsMailAc(null);
     g.querySelectorAll('[data-qk-sec]').forEach(x=>x.onclick=()=>qkCiz(x.dataset.qkSec));
     const ilk=g.querySelector('button');if(ilk)ilk.focus({preventScroll:true});
     return;

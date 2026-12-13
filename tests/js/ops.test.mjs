@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* OPS-SAF-BAŞ'),b=html.indexOf('/* OPS-SAF-SON */');
 assert.ok(a>0&&b>a,'OPS-SAF bloğu bulunamadı');
-const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsIceAktar,opsAyarNormal,opsFiil};')();
+const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsIceAktar,opsAyarNormal,opsFiil,opsMailOner,opsMailto,opsGorevNormal,opsGunNormal,opsGunCizelge,opsGunDoldur};')();
 const BUGUN='2026-12-14';                         // Pazartesi
 const P=[{id:'ev',ad:'Ev hayatı',alan:'kisisel'},{id:'mavi',ad:'MAVİ',alan:'girisim'},{id:'sir',ad:'Kuruluş',alan:'girisim',takma:['mali müşavir']}];
 
@@ -58,4 +58,23 @@ test('içe aktarma: var olanı ezmez, bozuk alanı temizler',()=>{
   assert.equal(r.projeler.length,1);assert.equal(r.hatali,1);assert.equal(r.atlanan,1);
   assert.equal(r.gorevler[0].tip,'genel');assert.equal(r.gorevler[0].durum,'planned');assert.equal(r.gorevler[0].baglar.length,0);assert.equal(r.ayar.gunler[1],'mavi');
   assert.equal(O.opsIceAktar(p,()=>true,()=>true,1).gorevler.length,0);
+});
+
+test('e-posta şablonu: notları yerleştirir, bilinmeyeni boş bırakır',()=>{
+  const r=O.opsMailOner({amac:'gorusme',proje:'MAVİ',kisi:'Ayşe Hanım',not:'ilk sürüm hazır\nprogram takvimini öğrenmek istiyorum',imza:''});
+  assert.equal(r.konu,'MAVİ için görüşme talebi');assert.match(r.govde,/^Merhaba Ayşe Hanım,/);assert.match(r.govde,/İlk sürüm hazır\. Program takvimini/);assert.match(r.govde,/\[adın\]$/);
+  assert.ok(!/[—–]/.test(r.govde));
+  assert.equal(O.opsMailto({kime:'a@b.co',konu:'x & y',govde:'1\n2'}),'mailto:a@b.co?subject=x%20%26%20y&body=1%0D%0A2');
+});
+test('yanıt bekleyen e-posta günü gelince takibe düşer',()=>{
+  const l=[g('a',{durum:'waiting_response',takip:BUGUN}),g('b',{durum:'waiting_response',takip:'2026-12-20'})],r=O.opsGunPlanla(l,BUGUN,120,'');
+  assert.deepEqual(r.takip.map(x=>x.id),['a']);assert.deepEqual(r.yanit.map(x=>x.id),['b']);
+  const n=O.opsGorevNormal({id:'q1',baslik:'x',eposta:{kime:'a@b.co'},takip:'bozuk'},1);assert.equal(n.eposta.kime,'a@b.co');assert.equal(n.takip,'');assert.equal(O.opsGorevNormal({id:'q',baslik:'x'},1).eposta,null);
+});
+test('günüm: sıralama, bozuk kayıt, saatli görev, doldurma',()=>{
+  const v={l:[{id:'2',b:'14:00',s:'13:00',ad:'B'},{id:'1',b:'09:00',s:'10:00',ad:'A'},{id:'3',b:'99:00',ad:'X'}]};
+  assert.deepEqual(O.opsGunNormal(v).l.map(x=>x.ad+x.s),['A10:00','B14:30']);
+  const c=O.opsGunCizelge(v,[g('t',{saat:'12:00',son:BUGUN,dk:45}),g('u',{saat:'12:00',son:'2026-12-15'})],BUGUN);assert.deepEqual(c.map(x=>x.b+'-'+x.s),['09:00-10:00','12:00-12:45','14:00-14:30']);
+  const d=O.opsGunDoldur(v,[['08:00','08:30'],['08:30','09:00'],['09:00','12:15'],['12:15','13:45'],['23:30','24:00']],['Koşu','Koşu','İş','Antrenman','Kitap'],()=>'k');
+  assert.equal(d.eklenen,3);assert.deepEqual(d.l.map(x=>x.ad+' '+x.b+'-'+x.s),['Koşu 08:00-09:00','A 09:00-10:00','Antrenman 12:15-13:45','B 14:00-14:30','Kitap 23:30-24:00']);
 });

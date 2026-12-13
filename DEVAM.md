@@ -41,6 +41,11 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
   gösterilmez, kayıt silinmez.
 - **Senkron:** `syncPush` önce okuyup birleştiriyor (eskiden uzaktaki yeni kaydı
   ezebiliyordu). Yalnızca görev/proje değiştiyse sayfa yenilenmez.
+- **E-posta yaz** (`opsMailAc`): taslak görevde `eposta` alanında. Öneri şablon
+  (`opsMailOner`), yapay zekâ değil. Panel göndermez; `mailto:` ile mail
+  uygulamasını açar. "Gönderdim" → yanıt bekliyor + 5 gün sonra `takip`.
+- **Günüm** (`opsSaatCiz`): `d:gun:<tarih>` saat saat plan; saati olan görevler
+  kopyalanmadan gösterilir, haftalık programdan doldurulabilir.
 - **Sırada:** Phase 2 ajan koordinasyonu (özel depoda Issues, girişli küçük
   sunucu), 3 Gmail taslağı + takvim, 4 brifing, 5 finans. Kişisel görev, sağlık,
   e-posta içeriği ve finans GitHub'a yazılmaz.
