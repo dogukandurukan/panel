@@ -2379,7 +2379,7 @@ function opsGunPlanla(gorevler,bugun,kapasite,gunProje){
   const bekler=g=>['waiting_approval','waiting_response','blocked'].includes(g.durum);
   const benim=l.filter(g=>g.atanan==='dogukan'&&!bekler(g));
   const gunu=g=>(g.plan&&g.son)?(g.plan<g.son?g.plan:g.son):(g.plan||g.son||'');
-  const aday=benim.filter(g=>gunu(g)&&gunu(g)<=bugun).sort((a,b)=>(b.durum==='in_progress')-(a.durum==='in_progress')||a.oncelik-b.oncelik||opsSirala(a,b));
+  const aday=benim.filter(g=>gunu(g)&&gunu(g)<=bugun&&!(g.durum==='inbox'&&g.hazirlayan&&g.hazirlayan!=='dogukan')).sort((a,b)=>(b.durum==='in_progress')-(a.durum==='in_progress')||a.oncelik-b.oncelik||opsSirala(a,b));
   const biten=gorevler.filter(g=>g.durum==='completed'&&g.bitti===bugun),harcanan=biten.reduce((a,g)=>a+(+g.dk||0),0);
   const plan=[],sigmayan=[];let dk=harcanan;
   aday.forEach(g=>{const s=+g.dk||0;if(!plan.length&&!harcanan||dk+s<=kapasite){plan.push(g);dk+=s;}else sigmayan.push(g);});
@@ -2389,7 +2389,9 @@ function opsGunPlanla(gorevler,bugun,kapasite,gunProje){
   return {plan,sigmayan,oneri,biten,dk:dk-harcanan,harcanan,gecikmis:aday.filter(g=>g.son&&g.son<bugun).length,
     yarin:benim.filter(g=>gunu(g)===yarin).sort(opsSirala),onay:l.filter(g=>g.durum==='waiting_approval'),
     takip:l.filter(g=>g.durum==='waiting_response'&&g.takip&&g.takip<=bugun),yanit:l.filter(g=>g.durum==='waiting_response'&&!(g.takip&&g.takip<=bugun)),engel:l.filter(g=>g.durum==='blocked'),
-    ajan:l.filter(g=>g.atanan!=='dogukan'&&g.durum!=='waiting_approval'),inbox:benim.filter(g=>g.durum==='inbox'&&!gunu(g))};
+    hazir:l.filter(g=>g.hazirlayan&&g.hazirlayan!=='dogukan'&&g.durum==='inbox'),eposta:l.filter(g=>g.eposta&&!bekler(g)),
+    ajan:l.filter(g=>g.atanan!=='dogukan'&&g.durum!=='waiting_approval'&&!(g.durum==='inbox'&&g.hazirlayan&&g.hazirlayan!=='dogukan')),
+    inbox:benim.filter(g=>g.durum==='inbox'&&!gunu(g)&&(!g.hazirlayan||g.hazirlayan==='dogukan'))};
 }
 const opsMetin=(x,n)=>String(x==null?'':x).slice(0,n);
 const opsTarihMi=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?x:'';
@@ -2400,13 +2402,13 @@ function opsGorevNormal(g,t){
     tip:OPS_TIP[g.tip]?g.tip:'genel',alan:OPS_ALAN[g.alan]?g.alan:'genel',durum:OPS_DURUM[g.durum]?g.durum:'planned',
     oncelik:[1,2,3].includes(+g.oncelik)?+g.oncelik:2,son:opsTarihMi(g.son),plan:opsTarihMi(g.plan),saat:/^\d{2}:\d{2}$/.test(g.saat||'')?g.saat:'',
     dk:Math.min(1440,Math.max(0,Math.round(+g.dk)||0))||30,atanan:OPS_KIM[g.atanan]?g.atanan:'dogukan',kisi:opsMetin(g.kisi,120),iletisim:opsMetin(g.iletisim,200),
-    aksiyon:opsMetin(g.aksiyon,300),baglar:(Array.isArray(g.baglar)?g.baglar:[]).map(b=>({ad:opsMetin(b&&b.ad,120),url:opsUrl(b&&b.url)})).filter(b=>b.url),
+    aksiyon:opsMetin(g.aksiyon,300),beklenen:opsMetin(g.beklenen,300),hazirlayan:OPS_KIM[g.hazirlayan]?g.hazirlayan:'dogukan',baglar:(Array.isArray(g.baglar)?g.baglar:[]).map(b=>({ad:opsMetin(b&&b.ad,120),url:opsUrl(b&&b.url)})).filter(b=>b.url),
     eposta:opsMailNormal(g.eposta),takip:opsTarihMi(g.takip),bitti:opsTarihMi(g.bitti),gecmis:Array.isArray(g.gecmis)&&g.gecmis.length?g.gecmis.slice(-80):[{t,kim:'Doğukan',ne:'İçe aktarıldı'}]};
 }
 function opsProjeNormal(p,t){
   const l=x=>Array.isArray(x)?x:[];
   return {id:opsMetin(p.id,60),ad:opsMetin(p.ad,80).trim(),alan:OPS_PALAN[p.alan]?p.alan:'girisim',durum:OPS_PDURUM[p.durum]?p.durum:'aktif',oncelik:[1,2,3].includes(+p.oncelik)?+p.oncelik:2,
-    hedef:opsMetin(p.hedef,500),sonraki:opsMetin(p.sonraki,300),yayin:opsMetin(p.yayin,120),takma:l(p.takma).map(x=>opsMetin(x,60)).filter(Boolean),sira:+p.sira||0,
+    hedef:opsMetin(p.hedef,500),sonraki:opsMetin(p.sonraki,300),yayin:opsMetin(p.yayin,120),prDepo:/^[\w.-]+\/[\w.-]+$/.test(p.prDepo||'')?p.prDepo:'',takma:l(p.takma).map(x=>opsMetin(x,60)).filter(Boolean),sira:+p.sira||0,
     hedefler:l(p.hedefler).map(h=>({donem:opsMetin(h&&h.donem,10),metin:opsMetin(h&&h.metin,300),ok:!!(h&&h.ok)})).filter(h=>h.metin),
     kararlar:l(p.kararlar).filter(x=>x&&x.metin),engeller:l(p.engeller).filter(x=>x&&x.metin),
     baglar:l(p.baglar).map(b=>({ad:opsMetin(b&&b.ad,120),url:opsUrl(b&&b.url)})).filter(b=>b.url),
@@ -2423,7 +2425,7 @@ function opsIceAktar(paket,gVar,pVar,t){
   return o;
 }
 function opsAyarNormal(a){a=a||{};const g={};for(let d=0;d<7;d++)g[d]=opsMetin(a.gunler&&a.gunler[d],60);
-  return {imza:opsMetin(a.imza,120),kapasite:Math.min(960,Math.max(15,Math.round(+a.kapasite)||120)),gunler:g};}
+  return {imza:opsMetin(a.imza,120),depo:/^[\w.-]+\/[\w.-]+$/.test(a.depo||'')?a.depo:'',kapasite:Math.min(960,Math.max(15,Math.round(+a.kapasite)||120)),gunler:g};}
 /* --- E-posta taslağı: ŞABLON, yapay zekâ değil. Kullanıcının notlarını
    amaca uygun kalıba yerleştirir; bilmediğini uydurmaz, [köşeli] bırakır. */
 const OPS_AMAC={gorusme:'Görüşme iste',bilgi:'Bilgi sor',basvuru:'Başvuru yap',takip:'Cevap hatırlat',tesekkur:'Teşekkür et',serbest:'Serbest'};
@@ -2463,17 +2465,90 @@ function opsGunDoldur(v,dilim,plan,id){
     if(son&&son.ad===ad&&son.s===b)son.s=s;else ek.push({id:id()+i,b,s,ad,ok:false,g:''});});
   return {l:opsGunNormal({l:l.concat(ek)}).l,eklenen:ek.length};
 }
+/* --- ORTAK KAYNAK: GitHub Issues (Phase 2, 14 Ara) ---
+   Girişim görevlerinin TEK kaynağı özel bir depodaki Issues. Issue = görev:
+   başlık, etiketler (proje:/durum:/oncelik:/sorumlu:), gövde = açıklama +
+   "### Cockpit" altında `Alan: değer` satırları. Tanınmayan satır ve etiket
+   KORUNUR (ajanlar ekleyebilir). Kişi, iletişim ve e-posta GitHub'a GİTMEZ. */
+const OPS_GHAD='### Cockpit';
+const OPS_GHONC={1:'yuksek',2:'orta',3:'dusuk'};
+const OPS_GHSAT=[['aksiyon','Sonraki aksiyon'],['beklenen','Beklenen yanıt'],['son','Son tarih'],['plan','Çalışma günü'],['saat','Saat'],['takip','Takip tarihi'],['dk','Süre (dk)'],['tip','Tür'],['alan','Proje alanı'],['hazirlayan','Hazırlayan'],['baglar','Bağlantılar'],['kimlik','Kimlik']];
+const OPS_GHALAN=['baslik','aciklama','proje','tip','alan','durum','oncelik','son','plan','saat','dk','atanan','aksiyon','beklenen','takip','baglar','hazirlayan'];
+const opsDuz=s=>opsKucuk(s).replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9_]+/g,' ').trim();
+/* Ajan "Tür: Telefon görüşmesi" de yazabilir, "telefon" da. */
+const opsAnahtar=(o,v,i)=>{const d=opsDuz(v);return d?Object.keys(o).find(k=>opsDuz(k)===d||opsDuz(i==null?o[k]:o[k][i])===d)||'':'';};
+function opsGhOku(is,projeler){
+  const tum=String(is.body||'').replace(/\r\n/g,'\n'),i=tum.lastIndexOf(OPS_GHAD),s={},ek=[];
+  const AD={};OPS_GHSAT.forEach(x=>{AD[opsDuz(x[1])]=x[0];});['Proje','Durum','Öncelik','Sorumlu'].forEach(x=>{AD[opsDuz(x)]=opsDuz(x);});
+  if(i>-1)tum.slice(i+OPS_GHAD.length).split('\n').forEach(l=>{const m=/^\s*(?:[-*]\s+)?\**([^:*]{2,40}?)\**\s*:\**\s*(.*)$/.exec(l),k=m&&AD[opsDuz(m[1])];
+    if(k)s[k]=m[2].trim();else if(l.trim())ek.push(l);});
+  const et=(is.labels||[]).map(x=>typeof x==='string'?x:x.name),E=o=>{const x=et.find(y=>y.indexOf(o+':')===0);return x?x.slice(o.length+1).trim():'';};
+  const pv=E('proje')||s.proje||'',p=(projeler||[]).find(x=>[x.id,x.ad].concat(x.takma||[]).some(a=>opsDuz(a)===opsDuz(pv)));
+  let durum=opsAnahtar(OPS_DURUM,E('durum')||s.durum)||'inbox';
+  if(is.state==='closed')durum=is.state_reason==='not_planned'||is.state_reason==='duplicate'?'cancelled':'completed';
+  else if(durum==='completed'||durum==='cancelled')durum='planned';
+  const kapan=is.state==='closed'&&is.closed_at?new Date(new Date(is.closed_at).getTime()+3*36e5).toISOString().slice(0,10):'';
+  const g=opsGorevNormal({id:/^[A-Za-z0-9_-]{2,60}$/.test(s.kimlik||'')?s.kimlik:'i'+is.number,baslik:is.title,aciklama:(i>-1?tum.slice(0,i):tum).trim(),proje:p?p.id:'',durum,
+    oncelik:+opsAnahtar(OPS_GHONC,E('oncelik')||s.oncelik)||+opsAnahtar(OPS_ONC,E('oncelik')||s.oncelik)||2,atanan:opsAnahtar(OPS_KIM,E('sorumlu')||s.sorumlu)||'dogukan',
+    tip:opsAnahtar(OPS_TIP,s.tip,0),alan:opsAnahtar(OPS_ALAN,s.alan),son:s.son,plan:s.plan,saat:s.saat,takip:s.takip,dk:parseInt(s.dk,10),aksiyon:s.aksiyon,beklenen:s.beklenen,
+    hazirlayan:opsAnahtar(OPS_KIM,s.hazirlayan)||'dogukan',baglar:(String(s.baglar||'').match(/https?:\/\/[^\s<>)\]]+/g)||[]).map(url=>({ad:'',url})),bitti:kapan,gecmis:[]},0);
+  return Object.assign(g,{gecmis:[],gh:is.number,ghEk:ek,ghEt:et.filter(x=>!/^(?:proje|durum|oncelik|sorumlu):/.test(x)),olusturma:Date.parse(is.created_at)||0,guncel:Date.parse(is.updated_at)||0,ghProje:p?'':pv});
+}
+function opsGhYaz(g){
+  const deg={baglar:(g.baglar||[]).map(b=>b.url).join(' '),kimlik:g.id,tip:g.tip,alan:g.alan,hazirlayan:OPS_KIM[g.hazirlayan]||OPS_KIM.dogukan};
+  const tek=x=>String(x==null?'':x).replace(/\s*\n\s*/g,' ').trim();
+  const body=(g.aciklama?g.aciklama.trim()+'\n\n':'')+OPS_GHAD+'\n'+OPS_GHSAT.map(([k,ad])=>'- '+ad+': '+tek(k in deg?deg[k]:g[k])).concat(g.ghEk||[]).join('\n');
+  const kapali=!opsAcik(g),pr=g.proje||g.ghProje||'';
+  const o={title:g.baslik,body,labels:(g.ghEt||[]).concat(pr?['proje:'+pr]:[],['durum:'+g.durum,'oncelik:'+OPS_GHONC[g.oncelik],'sorumlu:'+g.atanan]),state:kapali?'closed':'open'};
+  if(kapali)o.state_reason=g.durum==='cancelled'?'not_planned':'completed';
+  return o;
+}
+const opsGhDeger=(g,k)=>k==='baglar'?(g.baglar||[]).map(b=>b.url).join(' '):String(g[k]==null?'':g[k]).trim();
+/* {alan:[eski,yeni]} — yalnızca değişenler. */
+function opsGhFark(eski,yeni){const d={};OPS_GHALAN.forEach(k=>{if(opsGhDeger(eski,k)!==opsGhDeger(yeni,k))d[k]=[eski[k],yeni[k]];});return d;}
+/* Sıradaki değişikliği GÜNCEL uzak görevin üstüne uygula. Uzakta aynı alan da
+   değiştiyse dokunma, çakışma olarak döndür. */
+function opsGhUygula(uzak,deg){
+  const g=Object.assign({},uzak),cak={};
+  Object.keys(deg).forEach(k=>{const u=opsGhDeger(uzak,k),e=opsGhDeger({[k]:deg[k][0]},k),y=opsGhDeger({[k]:deg[k][1]},k);
+    if(u===e||u===y)g[k]=deg[k][1];else cak[k]=[uzak[k],deg[k][1]];});
+  return {g,cak};
+}
+/* Aynı görev için bekleyen iki değişiklik tek kayıtta birleşir: ilk eski, son yeni. */
+function opsGhBirles(a,b){const o=Object.assign({},a);Object.keys(b).forEach(k=>{o[k]=o[k]?[o[k][0],b[k][1]]:b[k];if(opsGhDeger({[k]:o[k][0]},k)===opsGhDeger({[k]:o[k][1]},k))delete o[k];});return o;}
+/* Benzer başlık uyarısı: ortak anlamlı kelime oranı. Birleştirme YOK. */
+function opsBenzer(baslik,gorevler,haric){
+  const K=s=>opsDuz(s).split(' ').filter(x=>x.length>2).map(x=>x.slice(0,5)),a=[...new Set(K(baslik))];if(a.length<2)return null;
+  return gorevler.find(g=>{if(g.id===haric||!opsAcik(g))return false;const b=new Set(K(g.baslik)),n=a.filter(x=>b.has(x)).length;return n>=2&&n/Math.min(a.length,b.size)>=0.75;})||null;
+}
+/* Yorum: "KARAR: …", "RAPOR: …", "ENGEL: …" → proje geçmişi. İmza satırı "— Claude" / "Claude:" yazanı belirtir. */
+function opsYorumOku(y){
+  const m=String(y.body||'').trim(),r=/^\**(KARAR|RAPOR|ENGEL)\**\s*(?:\((\p{L}[\p{L} ]{1,20})\))?\s*:\**\s*/iu.exec(m);
+  const kim=r&&r[2]&&opsAnahtar(OPS_KIM,r[2]);
+  return {id:y.id,no:+String(y.issue_url||'').split('/').pop(),t:Date.parse(y.created_at)||0,tur:r?r[1].toLocaleUpperCase('tr-TR'):'',kim:kim?OPS_KIM[kim]:'GitHub',metin:opsMetin(r?m.slice(r[0].length):m,2000)};
+}
 /* OPS-SAF-SON */
 
 /* ===== OPERASYON MERKEZİ — ekranlar ===== */
 let opsG={},opsP={},opsAyar=opsAyarNormal(),opsGor='projeler',opsProjeId='',opsSuz={durum:'acik',proje:'',atanan:'',ara:''},opsMetinTaslak='',opsAcikDet={};
 async function opsYukle(){
-  const g={},p={};
-  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
-    if(k.indexOf('d:g:')!==0&&k.indexOf('d:p:')!==0)continue;
-    try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.id){if(k[2]==='g')g[v.id]=opsGorevNormal(v,0);else p[v.id]=opsProjeNormal(v,0);}}catch(e){}}
-  opsG=g;opsP=p;opsAyar=opsAyarNormal(await sGet('d:opsAyar'));
-  opsCiz();
+  const g={},p={},gx={};
+  if(!opsGhOkundu){const v=await sGet('d:gh');if(v&&v.k)opsGh=Object.assign(opsGh,v);opsGh.sira.forEach(x=>{delete x.gidiyor;});opsEposta=await sGet('d:eposta')||{};opsGhOkundu=true;}
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^d:(g|p|gx):(.+)$/.exec(k);if(!m)continue;
+    try{const v=JSON.parse(localStorage.getItem(k));if(m[1]==='gx')gx[m[2]]=v||{};else if(v&&v.id)(m[1]==='g'?g:p)[v.id]=v;}catch(e){}}
+  opsAyar=opsAyarNormal(await sGet('d:opsAyar'));
+  for(const i in p)p[i]=opsProjeNormal(p[i],0);opsP=p;
+  for(const i in g){
+    /* 14 Ara: e-posta metni senkrona girmez — eski kaydın içindeki bu cihaza taşınır. */
+    if(g[i].eposta){if(!opsEposta[i]){opsEposta[i]=opsMailNormal(g[i].eposta);await sSet('d:eposta',opsEposta);}const y=Object.assign({},g[i]);delete y.eposta;await sSet('d:g:'+i,y);}
+    g[i]=opsGorevNormal(g[i],0);}
+  opsGunluk={};
+  new Set(Object.keys(opsGh.k).concat(opsGh.sira.filter(x=>x.g).map(x=>x.id))).forEach(i=>{const v=opsGhGor(i);if(!v)return;
+    if(!v.proje&&v.ghProje){const pr=Object.values(p).find(x=>[x.id,x.ad].concat(x.takma).some(a=>opsDuz(a)===opsDuz(v.ghProje)));if(pr)v.proje=pr.id;}
+    if((v.ghEt||[]).includes('tur:gunluk')){opsGunluk[v.proje]=v.gh;delete g[i];return;}
+    const es=g[i]||{},x=gx[i]||{kisi:es.kisi,iletisim:es.iletisim};v.kisi=x.kisi||'';v.iletisim=x.iletisim||'';g[i]=v;});
+  for(const i in g)g[i].eposta=opsEposta[i]||null;
+  opsG=g;opsCiz();
 }
 const opsId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const opsProjeler=arsiv=>Object.values(opsP).filter(p=>arsiv||p.durum!=='arsiv').sort((a,b)=>a.sira-b.sira||a.oncelik-b.oncelik||a.ad.localeCompare(b.ad,'tr'));
@@ -2482,7 +2557,14 @@ const opsDk=n=>n<60?n+' dk':Math.floor(n/60)+' sa'+(n%60?' '+n%60+' dk':'');
 const opsGunYaz=k=>{if(!k)return '';const t=todayKey();if(k===t)return 'bugün';if(k===opsGunEkle(t,1))return 'yarın';
   return new Date(k+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short',year:k.slice(0,4)===t.slice(0,4)?undefined:'numeric'});};
 const opsIz=(k,ne)=>{k.gecmis=(k.gecmis||[]).concat({t:Date.now(),kim:'Doğukan',ne}).slice(-80);};
-async function opsGorevYaz(g){opsG[g.id]=g;await sSet('d:g:'+g.id,g);}
+async function opsGorevYaz(g){
+  opsG[g.id]=g;
+  if(JSON.stringify(opsEposta[g.id]||null)!==JSON.stringify(g.eposta||null)){if(g.eposta)opsEposta[g.id]=g.eposta;else delete opsEposta[g.id];await sSet('d:eposta',opsEposta);}
+  if(opsOrtak(g)){
+    const x=await sGet('d:gx:'+g.id)||{};if((x.kisi||'')!==g.kisi||(x.iletisim||'')!==g.iletisim)await sSet('d:gx:'+g.id,{kisi:g.kisi,iletisim:g.iletisim});
+    await opsGhDegis(g);return;}
+  const y=Object.assign({},g);delete y.eposta;await sSet('d:g:'+g.id,y);
+}
 async function opsProjeYaz(p){opsP[p.id]=p;await sSet('d:p:'+p.id,p);}
 async function opsDurum(g,d){
   if(g.durum===d)return;
@@ -2521,18 +2603,131 @@ function opsBugunCiz(){
   const t=todayKey(),gp=opsP[opsAyar.gunler[new Date().getDay()]],r=opsGunPlanla(opsGorevler(),t,opsAyar.kapasite,gp&&gp.durum!=='arsiv'?gp.id:'');
   const al=g=>'<button class="op-sade op-sag" data-op-al="'+esc(g.id)+'">Bugüne al</button>',top=l=>opsDk(l.reduce((a,g)=>a+g.dk,0));
   let h='<div class="op-kutu"><div class="op-ust"><h3>Bugünün işleri</h3><span>'+(r.gecikmis?'<span class="op-gec">'+r.gecikmis+' gecikmiş</span> · ':'')+opsDk(r.dk+r.harcanan)+' / '+opsDk(opsAyar.kapasite)+'</span></div>';
-  h+=r.plan.map(g=>opsSatir(g)).join('');
+  h+=opsGhDurumHTML();
+  if(r.plan.length>3)h+='<p class="op-tar" style="margin:10px 0 0">En önemli üç</p>';
+  h+=r.plan.slice(0,3).map(g=>opsSatir(g)).join('');
+  if(r.plan.length>3)h+='<p class="op-tar" style="margin:10px 0 0">Sonra</p>'+r.plan.slice(3).map(g=>opsSatir(g)).join('');
   if(!r.plan.length)h+='<p class="op-bos">'+(r.biten.length?'Bugün için planlanan her şey bitti.':'Bugüne planlanmış iş yok. Yukarıya yaz ya da aşağıdan seç.')+'</p>';
   h+=opsDet('sigmayan','Bugüne sığmayan',r.sigmayan,r.sigmayan.length+' iş · '+top(r.sigmayan));
   if(r.oneri.length)h+='<details data-op-det="oneri"'+(opsAcikDet.oneri===false?'':' open')+'><summary><span>'+esc('Günün projesi: '+gp.ad)+'</span><small>öneri</small></summary>'+r.oneri.map(g=>opsSatir(g,al(g))).join('')+'</details>';
   if(r.takip.length)h+='<details data-op-det="takip"'+(opsAcikDet.takip===false?'':' open')+'><summary><span>Cevap gelmedi, hatırlat</span><small>'+r.takip.length+'</small></summary>'+r.takip.map(g=>opsSatir(g)).join('')+'</details>';
-  h+=opsDet('onay','Onayını bekleyen',r.onay)+opsDet('yanit','Yanıt beklenen',r.yanit)+opsDet('engel','Engelli',r.engel)+
+  const ks=g=>'<button class="op-sade op-sag" data-op-kb="'+esc(g.id)+'">Kabul et</button>';
+  if(r.hazir.length)h+='<details data-op-det="hazir"'+(opsAcikDet.hazir===false?'':' open')+'><summary><span>ChatGPT ve Claude’un önerdikleri</span><small>'+r.hazir.length+'</small></summary>'+r.hazir.map(g=>{const b=opsBenzer(g.baslik,opsGorevler(),g.id);return opsSatir(g,ks(g))+(b?'<p class="op-bos" style="margin:0 0 8px 34px">Benzer görev var: '+esc(b.baslik)+'</p>':'');}).join('')+'</details>';
+  h+=opsDet('eposta','Onay bekleyen e-posta taslağı',r.eposta)+opsDet('onay','Onayını bekleyen',r.onay)+opsDet('yanit','Yanıt beklenen',r.yanit)+opsDet('engel','Engelli',r.engel)+
     opsDet('ajan','Claude ve ChatGPT’de',r.ajan)+opsDet('yarin','Yarın',r.yarin,r.yarin.length+' iş · '+top(r.yarin))+opsDet('inbox','Tarihsiz, Inbox’ta',r.inbox,'',al)+opsDet('biten','Bugün biten',r.biten);
   const mail=opsMailSay();
   if(mail)h+='<details data-op-mail><summary><span>Cevap bekleyen e-posta</span><small>'+mail+'</small></summary></details>';
-  el.innerHTML=h+'</div>';opsBagla(el);
+  el.innerHTML=h+'</div>';opsBagla(el);opsCakBagla(el);
+  el.querySelectorAll('[data-op-kb]').forEach(b=>b.onclick=()=>opsDurum(opsG[b.dataset.opKb],'planned'));
   const m=el.querySelector('[data-op-mail]');if(m)m.querySelector('summary').onclick=e=>{e.preventDefault();kartaGit(document.querySelector('[data-k="gmail"]'));};
 }
+/* ===== ORTAK KAYNAK İSTEMCİSİ (14 Ara) =====
+   Bağlıyken girişim görevinin kaynağı Issues; d:gh yalnızca bu cihazın
+   önbelleği + gönderilmeyi bekleyen değişiklikleri (SYNC_SKIP). k = uzaktaki
+   hâl, ekrandaki görev = k + sıradaki değişiklik. Kişi/iletişim d:gx:<id>'de
+   (panel verisi), e-posta metni d:eposta'da (yalnız bu cihaz, SYNC_SKIP).
+   Aynı kimlikte eski d:g: kaydı SİLİNMEZ, gösterilmez. */
+let opsGh={k:{},y:[],sira:[],cak:{},pr:{},since:'',hazir:0,hata:'',son:0},opsGhOkundu=false,opsGhMesgul=false,opsGhZaman=null,opsGunluk={},opsEposta={};
+const opsGhYol=()=>opsAyar.depo&&typeof syncCfg==='object'&&syncCfg&&syncCfg.token?'/repos/'+opsAyar.depo:'';
+const opsGhSakla=()=>sSet('d:gh',opsGh);
+const opsGhSira=id=>opsGh.sira.filter(s=>s.id===id);
+function opsGhGor(id){
+  const s=opsGhSira(id),y=s.find(x=>x.g);let g=opsGh.k[id]?JSON.parse(JSON.stringify(opsGh.k[id])):y?JSON.parse(JSON.stringify(y.g)):null;
+  if(g)s.forEach(x=>{if(x.deg)Object.keys(x.deg).forEach(a=>{g[a]=x.deg[a][1];});});
+  return g;
+}
+const opsOrtak=g=>!!opsGh.hazir&&(!!opsGh.k[g.id]||opsGhSira(g.id).length>0||(opsP[g.proje]||{}).alan==='girisim');
+async function opsGhApi(yol,opt){
+  const r=await fetch('https://api.github.com'+yol,Object.assign({cache:'no-store'},opt,{headers:{Authorization:'Bearer '+syncCfg.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}}));
+  if(!r.ok){const e=new Error(r.status===401?'anahtar geçersiz ya da süresi dolmuş':r.status===403||r.status===404?'anahtarın bu depoya izni yok (gereken: Issues, okuma ve yazma)':'GitHub '+r.status);e.kod=r.status;throw e;}
+  return r.json();
+}
+/* Aynı "Kimlik" iki Issue'da varsa (ajan şablonu kopyaladı) küçük numara korur. */
+function opsGhAl(k,g){
+  for(const i in k)if(k[i].gh===g.gh&&i!==g.id)delete k[i];
+  const v=k[g.id];if(v&&v.gh!==g.gh){if(v.gh<g.gh)g.id='i'+g.gh;else{delete k[g.id];v.id='i'+v.gh;k[v.id]=v;}}
+  k[g.id]=g;
+}
+async function opsGhSayfa(yol,al){for(let n=1;n<=30;n++){const l=await opsGhApi(yol+'&per_page=100&page='+n);l.forEach(al);if(l.length<100)return;}}
+async function opsGhCek(tam){
+  const y=opsGhYol(),bas=new Date(Date.now()-120000).toISOString(),s=!tam&&opsGh.since?'&since='+opsGh.since:'',k=tam||!opsGh.since?{}:opsGh.k,ym={};
+  if(s)opsGh.y.forEach(x=>{ym[x.id]=x;});
+  await opsGhSayfa(y+'/issues?state=all&sort=created&direction=asc'+s,i=>{if(!i.pull_request)opsGhAl(k,opsGhOku(i,opsProjeler(true)));});
+  await opsGhSayfa(y+'/issues/comments?sort=created&direction=asc'+s,c=>{ym[c.id]=opsYorumOku(c);});
+  opsGh.k=k;opsGh.y=Object.values(ym).sort((a,b)=>b.t-a.t).slice(0,500);opsGh.since=bas;opsGh.son=Date.now();
+}
+async function opsGhGonder(){
+  const y=opsGhYol();let s;
+  while((s=opsGh.sira[0])){
+    s.gidiyor=1;
+    try{
+      let i=null;
+      if(s.yorum){const no=s.no||(opsGh.k[s.id]||{}).gh;if(no)opsGh.y.unshift(opsYorumOku(await opsGhApi(y+'/issues/'+no+'/comments',{method:'POST',body:JSON.stringify({body:s.yorum})})));}
+      else{
+        const v=opsGh.k[s.id];
+        if(!v&&s.g){const g=opsGhYaz(s.g);i=await opsGhApi(y+'/issues',{method:'POST',body:JSON.stringify({title:g.title,body:g.body,labels:g.labels})});
+          if(g.state==='closed')i=await opsGhApi(y+'/issues/'+i.number,{method:'PATCH',body:JSON.stringify({state:g.state,state_reason:g.state_reason})});}
+        else if(v){const uz=opsGhOku(await opsGhApi(y+'/issues/'+v.gh),opsProjeler(true)),deg=s.deg||{},r=opsGhUygula(uz,deg);uz.id=s.id;r.g.id=s.id;
+          if(Object.keys(r.cak).length)opsGh.cak[s.id]=Object.assign(opsGh.cak[s.id]||{},r.cak);
+          i=Object.keys(opsGhFark(uz,r.g)).length?await opsGhApi(y+'/issues/'+v.gh,{method:'PATCH',body:JSON.stringify(opsGhYaz(r.g))}):null;if(!i)opsGhAl(opsGh.k,uz);}
+      }
+      if(i)opsGhAl(opsGh.k,opsGhOku(i,opsProjeler(true)));
+      opsGh.sira.shift();await opsGhSakla();
+    }catch(e){delete s.gidiyor;
+      if(e.kod===422||e.kod===410){opsGh.sira.shift();opsGh.sira.push(Object.assign(s,{red:(s.red||0)+1}));if(s.red>2){opsGh.sira.pop();toastGoster('GitHub bir değişikliği kabul etmedi: '+((s.g||opsG[s.id]||{}).baslik||'yorum'));}continue;}
+      throw e;}
+  }
+}
+/* Tur: önce çek (mükerrer açmamak için), sonra sıradakini gönder. */
+async function opsGhTur(tam){
+  if(!opsGhOkundu||!opsGhYol())return;
+  if(opsGhMesgul){opsGhPlanla();return;}
+  opsGhMesgul=true;
+  try{await opsGhCek(tam);opsGh.hazir=1;opsGhEsle();await opsGhGonder();opsGh.hata='';}
+  catch(e){opsGh.hata=e.kod?e.message:'bağlantı yok; değişiklikler sırada bekliyor';}
+  finally{opsGhMesgul=false;}
+  await opsGhSakla();await opsYukle();
+}
+const opsGhPlanla=()=>{clearTimeout(opsGhZaman);opsGhZaman=setTimeout(()=>opsGhTur(),1200);};
+/* Bağlanmadan önce panelde yapılanlar: Issue'su olmayan açık girişim görevi
+   Issue olur; Issue'dan YENİ bir panel değişikliği (tarih, durum…) taşınır. */
+function opsGhEsle(){
+  for(let i=0;i<localStorage.length;i++){const a=localStorage.key(i);if(a.indexOf('d:g:')!==0)continue;let g;try{g=opsGorevNormal(JSON.parse(localStorage.getItem(a)),0);}catch(e){continue;}
+    const v=opsGh.k[g.id],t=Math.max(0,...g.gecmis.map(x=>+x.t||0));
+    if(!v){if(opsAcik(g)&&(opsP[g.proje]||{}).alan==='girisim'&&!opsGhSira(g.id).length)opsGh.sira.push({id:g.id,g});continue;}
+    if(t>v.guncel&&!(opsGh.esle||{})[g.id]){const d=opsGhFark(v,g);Object.keys(d).forEach(k=>{if(!['baslik','durum','son','plan','saat','dk','oncelik','takip'].includes(k))delete d[k];});if(Object.keys(d).length&&!opsGhSira(g.id).length)opsGh.sira.push({id:g.id,deg:d});}
+    (opsGh.esle=opsGh.esle||{})[g.id]=1;}
+}
+async function opsGhDegis(g){
+  const s=opsGhSira(g.id).find(x=>!x.gidiyor&&!x.yorum),eski=opsGhGor(g.id);
+  if(!eski)opsGh.sira.push({id:g.id,g});
+  else if(s&&s.g)s.g=g;
+  else{const d=opsGhFark(eski,g);if(!Object.keys(d).length)return;if(s)s.deg=opsGhBirles(s.deg,d);else opsGh.sira.push({id:g.id,deg:d});}
+  await opsGhSakla();opsGhPlanla();
+}
+async function opsYorumYaz(o){opsGh.sira.push(o);await opsGhSakla();opsGhPlanla();opsCiz();}
+/* Yorumlar: GitHub'dakiler + sırada bekleyenler. f(no, id) → bu kayda mı ait */
+const opsYorumlar=f=>opsGh.sira.filter(s=>s.yorum&&f(s.no||(opsGh.k[s.id]||{}).gh,s.id)).map(s=>Object.assign(opsYorumOku({body:s.yorum}),{t:Date.now(),sirada:1})).concat(opsGh.y.filter(y=>f(y.no)));
+const opsYorumSatir=y=>({t:y.t,kim:(y.kim||'')+(y.sirada?' · gönderiliyor':''),ne:(y.tur?({KARAR:'Karar: ',RAPOR:'Rapor: ',ENGEL:'Engel: '})[y.tur]:'')+y.metin});
+function opsProjeYorum(p){const n={};Object.values(opsGh.k).forEach(g=>{if(g.proje===p.id)n[g.gh]=g;});return opsYorumlar(no=>!!n[no]).map(y=>Object.assign({gorev:(n[y.no]||{}).baslik&&y.no!==opsGunluk[p.id]?n[y.no].baslik:''},y));}
+async function opsPrGetir(p){
+  const c=opsGh.pr[p.id];if(!p.prDepo||!opsGhYol()||(c&&Date.now()-c.t<6e5))return;
+  opsGh.pr[p.id]={t:Date.now(),l:c?c.l:[],hata:''};
+  try{const l=await opsGhApi('/repos/'+p.prDepo+'/pulls?state=all&sort=created&direction=desc&per_page=7');opsGh.pr[p.id].l=l.map(x=>({no:x.number,ad:opsMetin(x.title,160),url:opsUrl(x.html_url),t:Date.parse(x.created_at),d:x.merged_at?'birleştirildi':x.state==='open'?'onay bekliyor':'kapatıldı'}));}
+  catch(e){opsGh.pr[p.id].hata=e.kod?'Anahtarın bu depoda “Pull requests: okuma” izni yok.':'Bağlantı yok.';}
+  await opsGhSakla();if(opsProjeId===p.id)opsProjeCiz();
+}
+function opsGhDurumHTML(){
+  if(!opsAyar.depo)return '';
+  if(!(typeof syncCfg==='object'&&syncCfg&&syncCfg.token))return '<p class="op-bos">Ortak görevler için önce senkronu aç.</p>';
+  const n=opsGh.sira.length;
+  return (opsGh.hata?'<p class="op-bos"><b class="op-gec">GitHub:</b> '+esc(opsGh.hata)+'</p>':'')+(n&&!opsGh.hata?'<p class="op-bos">GitHub’a '+n+' değişiklik gönderiliyor…</p>':'')+
+    Object.keys(opsGh.cak).map(id=>{const g=opsG[id]||opsGh.k[id];if(!g)return '';return Object.keys(opsGh.cak[id]).map(a=>{const c=opsGh.cak[id][a],y=x=>esc(opsMetin(a==='durum'?OPS_DURUM[x]:opsGhDeger({[a]:x},a),90)||'boş');
+      return '<div class="op-not"><b>'+esc(g.baslik)+'</b><br>Bu alan iki yerde birden değişmiş. Hangisi kalsın?<div class="op-dug" style="margin:8px 0 0"><button class="op-sade" data-cak="'+esc(id)+'|'+a+'|1">Benimki: '+y(c[1])+'</button><button class="op-sade" data-cak="'+esc(id)+'|'+a+'|0">GitHub: '+y(c[0])+'</button></div></div>';}).join('');}).join('');
+}
+function opsCakBagla(el){el.querySelectorAll('[data-cak]').forEach(b=>b.onclick=async()=>{const [id,a,ben]=b.dataset.cak.split('|'),c=opsGh.cak[id][a];
+  delete opsGh.cak[id][a];if(!Object.keys(opsGh.cak[id]).length)delete opsGh.cak[id];
+  if(ben==='1')opsGh.sira.push({id,deg:{[a]:[opsGh.k[id][a],c[1]]}});await opsGhSakla();await opsYukle();opsGhPlanla();});}
 /* --- Smart Inbox --- */
 function opsSheet(baslik,alt,html){
   const qk=document.getElementById('qk');
@@ -2547,6 +2742,7 @@ const opsCift=(o,i)=>Object.entries(o).map(([k,v])=>[k,i==null?v:v[i]]);
 function opsAyir(){
   const ta=document.getElementById('opsMetin'),l=opsAyristir(ta.value,todayKey(),opsProjeler());
   if(!l.length){toastGoster('Önce yapılacakları yaz.');ta.focus();return;}
+  l.forEach(o=>{const b=opsBenzer(o.baslik,opsGorevler());if(b)o.varsayim.unshift('Benzer görev zaten var: '+b.baslik);});
   const alan=(i,ad,etiket,ic,tam)=>'<label'+(tam?' class="tam"':'')+'>'+etiket+ic.replace('%','data-i="'+i+'" data-a="'+ad+'"')+'</label>';
   const el=opsSheet(l.length+' görev önerisi','Kontrol et, düzelt. Onaylamadan hiçbir şey kaydedilmez.',l.map((o,i)=>
     '<div class="op-on" data-oneri="'+i+'"><div class="op-on-ust"><input type="checkbox" checked data-sec="'+i+'" aria-label="Bu öneriyi kaydet"><input type="text" data-i="'+i+'" data-a="baslik" value="'+esc(o.baslik)+'" aria-label="Başlık"></div><div class="op-form">'+
@@ -2572,16 +2768,18 @@ const opsBoy=t=>{t.style.height='auto';t.style.height=Math.min(180,t.scrollHeigh
 function opsGorevAc(g,yeni){
   if(!g)return;
   const f=(ad,etiket,ic,tam)=>'<label'+(tam?' class="tam"':'')+'>'+etiket+ic.replace('%','data-f="'+ad+'"')+'</label>';
-  const el=opsSheet(yeni?'Yeni görev':'Görev',yeni?'Başlık yeterli; gerisi sonra da eklenir.':'No: '+g.id,(yeni||g.tip!=='eposta'?'':'<button class="op-ana" id="opsMy" style="margin:12px 0 0">'+(g.eposta?'E-posta taslağını aç':'E-posta yaz')+'</button>')+'<div class="op-form">'+
+  const el=opsSheet(yeni?'Yeni görev':'Görev',yeni?'Başlık yeterli; gerisi sonra da eklenir.':(g.gh?'GitHub #'+g.gh:'No: '+g.id),(yeni||g.tip!=='eposta'?'':'<button class="op-ana" id="opsMy" style="margin:12px 0 0">'+(g.eposta?'E-posta taslağını aç':'E-posta yaz')+'</button>')+'<div class="op-form">'+
     f('baslik','Başlık','<input maxlength="200" % value="'+esc(g.baslik)+'">',1)+f('durum','Durum','<select %>'+opsSec(Object.entries(OPS_DURUM),g.durum)+'</select>')+f('proje','Proje','<select %>'+opsProjeSec(g.proje)+'</select>')+
     f('son','Son tarih','<input type="date" % value="'+g.son+'">')+f('plan','Çalışacağım gün','<input type="date" % value="'+g.plan+'">')+f('saat','Saat','<input type="time" % value="'+g.saat+'">')+f('dk','Süre (dk)','<input type="number" inputmode="numeric" min="1" max="1440" % value="'+g.dk+'">')+
     f('tip','Tür','<select %>'+opsSec(opsCift(OPS_TIP,0),g.tip)+'</select>')+f('alan','Proje alanı','<select %>'+opsSec(Object.entries(OPS_ALAN),g.alan)+'</select>')+
     f('oncelik','Öncelik','<select %>'+opsSec(Object.entries(OPS_ONC),g.oncelik)+'</select>')+f('atanan','Atanan','<select %>'+opsSec(Object.entries(OPS_KIM),g.atanan)+'</select>')+
     f('kisi','Kişi','<input maxlength="120" % value="'+esc(g.kisi)+'">')+f('iletisim','İletişim bilgisi','<input maxlength="200" % value="'+esc(g.iletisim)+'">')+(g.durum==='waiting_response'?f('takip','Cevap gelmezse hatırlat','<input type="date" % value="'+g.takip+'">',1):'')+
-    f('aksiyon','Gerekli aksiyon','<input maxlength="300" % value="'+esc(g.aksiyon)+'">',1)+f('aciklama','Açıklama, hazırlanan mesaj','<textarea maxlength="4000" %>'+esc(g.aciklama)+'</textarea>',1)+
+    f('aksiyon','Gerekli aksiyon','<input maxlength="300" % value="'+esc(g.aksiyon)+'">',1)+f('beklenen','Beklenen yanıt','<input maxlength="300" % value="'+esc(g.beklenen)+'">',1)+f('aciklama','Açıklama, hazırlanan mesaj','<textarea maxlength="4000" %>'+esc(g.aciklama)+'</textarea>',1)+
     f('baglar','Bağlantılar (satır başına bir adres: e-posta, takvim, belge)','<textarea %>'+esc(g.baglar.map(b=>b.url).join('\n'))+'</textarea>',1)+'</div>'+
     '<button class="op-ana" id="opsGk">Kaydet</button>'+(g.baglar.length?'<div style="margin-top:12px">'+g.baglar.map(b=>'<div class="op-not"><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.ad||b.url)+'</a></div>').join('')+'</div>':'')+
-    (yeni?'':'<div class="op-ay">Geçmiş</div>'+opsGecmis(g.gecmis)));
+    (yeni?'':(g.gh?'<div class="op-ay">Ajanlarla ortak not</div><div class="op-ekle"><input id="opsYr" maxlength="1500" placeholder="Claude ve ChatGPT de görür" aria-label="Ortak not"><button class="op-sade" id="opsYb">Ekle</button></div><p class="op-bos"><a href="https://github.com/'+esc(opsAyar.depo)+'/issues/'+g.gh+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub’da aç</a></p>':'')+
+      '<div class="op-ay">Geçmiş</div>'+opsGecmis(g.gecmis.concat(g.olusturma?[{t:g.olusturma,kim:OPS_KIM[g.hazirlayan],ne:'Oluşturuldu'}]:[],g.guncel&&g.guncel-g.olusturma>6e4?[{t:g.guncel,kim:'GitHub',ne:'Son güncelleme'}]:[],g.gh?opsYorumlar((no,id)=>no===g.gh||id===g.id).map(opsYorumSatir):[]).sort((a,b)=>a.t-b.t))));
+  const yb=document.getElementById('opsYb');if(yb)yb.onclick=async()=>{const m=document.getElementById('opsYr').value.trim();if(!m)return;await opsYorumYaz({id:g.id,yorum:m});qkKapat();toastGoster('Not eklendi.');};
   const my=document.getElementById('opsMy');if(my)my.onclick=()=>opsMailAc(g);
   document.getElementById('opsGk').onclick=async()=>{
     const y=Object.assign({},g);el.querySelectorAll('[data-f]').forEach(x=>{y[x.dataset.f]=x.value;});
@@ -2589,7 +2787,9 @@ function opsGorevAc(g,yeni){
     const n=opsGorevNormal(y,Date.now());
     if(!n.baslik){toastGoster('Başlık gerekli.');return;}
     if(n.baglar.length<ham.length){toastGoster('Bağlantılar http:// ya da https:// ile başlamalı.');return;}
-    const AD={baslik:'Başlık',proje:'Proje',son:'Son tarih',plan:'Gün',dk:'Süre',tip:'Tür',alan:'Alan',oncelik:'Öncelik',atanan:'Atanan',kisi:'Kişi',saat:'Saat',aksiyon:'Aksiyon',aciklama:'Açıklama',iletisim:'İletişim',takip:'Hatırlatma'};
+    if(g.gh&&n.proje&&(opsP[n.proje]||{}).alan!=='girisim'){toastGoster('Ortak görev kişisel projeye taşınamaz: GitHub’da kalırdı. Kişisel için yeni görev aç.');return;}
+    ['gh','ghEk','ghEt','ghProje','olusturma','guncel'].forEach(k=>{if(g[k]!==undefined)n[k]=g[k];});n.eposta=g.eposta;
+    const AD={baslik:'Başlık',proje:'Proje',son:'Son tarih',plan:'Gün',dk:'Süre',tip:'Tür',alan:'Alan',oncelik:'Öncelik',atanan:'Atanan',kisi:'Kişi',saat:'Saat',aksiyon:'Aksiyon',beklenen:'Beklenen yanıt',aciklama:'Açıklama',iletisim:'İletişim',takip:'Hatırlatma'};
     const deg=Object.keys(AD).filter(k=>String(n[k])!==String(g[k]));AD.baglar='Bağlantılar';if(JSON.stringify(n.baglar)!==JSON.stringify(g.baglar))deg.push('baglar');
     n.gecmis=g.gecmis;n.bitti=g.bitti;const yd=n.durum;n.durum=g.durum;
     if(!yeni&&deg.length)opsIz(n,'Değişti: '+deg.map(k=>AD[k]).join(', '));
@@ -2695,6 +2895,7 @@ function opsProjeCiz(){
     const G=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],ps=opsProjeler();
     h='<div class="op-kutu"><div class="op-ust"><h3>Haftalık düzen</h3></div><p class="op-bos">Günün işleri kapasiteyi doldurmazsa Bugün ekranı bu projeden öneri çıkarır. Dinlenme gününde öneri gelmez.</p><div class="op-form"><label class="tam">Günlük kapasite (dk)<input type="number" inputmode="numeric" min="15" max="960" id="opsKap" value="'+opsAyar.kapasite+'"></label>'+
       [1,2,3,4,5,6,0].map(d=>'<label>'+G[d]+'<select data-gun="'+d+'">'+opsSec([['','Dinlenme / serbest']].concat(ps.map(p=>[p.id,p.ad])),opsAyar.gunler[d])+'</select></label>').join('')+'</div></div>'+
+      '<div class="op-kutu"><div class="op-ust"><h3>Ortak görev deposu</h3>'+(opsGh.son?'<span>son '+esc(new Date(opsGh.son).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}))+'</span>':'')+'</div><p class="op-bos">Girişim görevleri bu özel GitHub deposundaki Issues’ta durur; ChatGPT ve Claude da oradan çalışır. Kişisel görevler, kişi bilgileri ve e-posta metinleri gitmez.</p><div class="op-form"><label class="tam">Depo<input id="opsDepo" placeholder="kullanici/depo" autocapitalize="off" value="'+esc(opsAyar.depo)+'"></label></div>'+opsGhDurumHTML()+(opsGh.hazir&&!opsGh.hata&&opsAyar.depo?'<p class="op-bos">Bağlı: '+Object.keys(opsGh.k).length+' kayıt.</p>':'')+'<button class="op-sade" id="opsDepoB" style="width:100%;margin-top:10px">Kaydet ve bağlantıyı dene</button></div>'+
       '<div class="op-kutu"><div class="op-ust"><h3>Plan aktar</h3></div><p class="op-bos">JSON dosyasını seç ya da içeriğini yapıştır. Aynı dosyayı tekrar aktarmak kayıtları ikilemez, değiştirdiklerini ezmez.</p><div class="op-form"><label class="tam">Dosya<input type="file" id="opsDosya" accept=".json,application/json,text/plain"></label><label class="tam">ya da metin<textarea id="opsYapistir" placeholder="{&quot;projeler&quot;:[…],&quot;gorevler&quot;:[…]}"></textarea></label></div><button class="op-ana" id="opsAktar">İçe aktar</button>'+
       '<button class="op-sade" id="opsYedek" style="width:100%;margin-top:10px">Proje ve görevleri dışa aktar</button></div>';
   }
@@ -2709,6 +2910,11 @@ function opsProjeCiz(){
   const ayarYaz=async()=>{await sSet('d:opsAyar',opsAyar);opsBugunCiz();toastGoster('Haftalık düzen kaydedildi.');};
   if($('opsKap'))$('opsKap').onchange=e=>{opsAyar=opsAyarNormal(Object.assign({},opsAyar,{kapasite:e.target.value}));e.target.value=opsAyar.kapasite;ayarYaz();};
   el.querySelectorAll('[data-gun]').forEach(x=>x.onchange=()=>{opsAyar.gunler[x.dataset.gun]=x.value;ayarYaz();});
+  if($('opsDepoB'))$('opsDepoB').onclick=async()=>{const d=$('opsDepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),y=opsAyarNormal(Object.assign({},opsAyar,{depo:d}));
+    if(d&&!y.depo){toastGoster('Biçim: kullanici/depo');return;}if(d!==opsAyar.depo){if(opsGh.sira.length&&!confirm('Gönderilmemiş değişiklikler silinecek. Devam?'))return;opsGh={k:{},y:[],sira:[],cak:{},pr:{},since:'',hazir:0,hata:'',son:0};await opsGhSakla();}
+    opsAyar=y;await sSet('d:opsAyar',opsAyar);if(!y.depo){await opsYukle();return;}if(!opsGhYol()){toastGoster('Önce senkronu aç.');return;}
+    toastGoster('Deneniyor…');await opsGhTur(true);toastGoster(opsGh.hata?'Bağlanamadı: '+opsGh.hata:'Bağlandı.');};
+  opsCakBagla(el);
   if($('opsDosya'))$('opsDosya').onchange=async e=>{const f=e.target.files[0];if(f)$('opsYapistir').value=await f.text();};
   if($('opsAktar'))$('opsAktar').onclick=opsAktar;
   if($('opsYedek'))$('opsYedek').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({projeler:opsProjeler(true),gorevler:opsGorevler(),ayar:opsAyar},null,1)],{type:'application/json'}));a.download='operasyon-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
@@ -2724,11 +2930,11 @@ async function opsAktar(){
   opsGor='projeler';opsCiz();window.scrollTo(0,0);toastGoster(r.projeler.length+' proje, '+r.gorevler.length+' görev eklendi.');
 }
 function opsProjeForm(p){
-  const y=p||{ad:'',alan:'girisim',durum:'aktif',oncelik:2,hedef:'',sonraki:'',yayin:'',takma:[]};
+  const y=p||{prDepo:'',ad:'',alan:'girisim',durum:'aktif',oncelik:2,hedef:'',sonraki:'',yayin:'',takma:[]};
   const f=(ad,etiket,ic,tam)=>'<label'+(tam?' class="tam"':'')+'>'+etiket+ic.replace('%','data-f="'+ad+'"')+'</label>';
   const el=opsSheet(p?'Projeyi düzenle':'Yeni proje','','<div class="op-form">'+f('ad','Ad','<input maxlength="80" % value="'+esc(y.ad)+'">',1)+f('durum','Durum','<select %>'+opsSec(Object.entries(OPS_PDURUM),y.durum)+'</select>')+f('oncelik','Öncelik','<select %>'+opsSec(Object.entries(OPS_ONC),y.oncelik)+'</select>')+
     f('alan','Alan','<select %>'+opsSec(Object.entries(OPS_PALAN),y.alan)+'</select>')+f('yayin','Yayın hedefi','<input maxlength="120" % value="'+esc(y.yayin)+'">')+f('hedef','Güncel hedef','<textarea maxlength="500" %>'+esc(y.hedef)+'</textarea>',1)+
-    f('sonraki','Sonraki aksiyon (boşsa sıradaki görev)','<input maxlength="300" % value="'+esc(y.sonraki)+'">',1)+f('takma','Inbox’ta tanınacak diğer adlar (virgülle)','<input % value="'+esc(y.takma.join(', '))+'">',1)+'</div><button class="op-ana" id="opsPk">Kaydet</button>');
+    f('sonraki','Sonraki aksiyon (boşsa sıradaki görev)','<input maxlength="300" % value="'+esc(y.sonraki)+'">',1)+f('takma','Inbox’ta tanınacak diğer adlar (virgülle)','<input % value="'+esc(y.takma.join(', '))+'">',1)+f('prDepo','Günlük üretim deposu (isteğe bağlı, kullanici/depo)','<input autocapitalize="off" % value="'+esc(y.prDepo)+'">',1)+'</div><button class="op-ana" id="opsPk">Kaydet</button>');
   document.getElementById('opsPk').onclick=async()=>{
     const d={};el.querySelectorAll('[data-f]').forEach(x=>{d[x.dataset.f]=x.value;});d.takma=d.takma.split(',').map(x=>x.trim());
     if(!d.ad.trim()){toastGoster('Proje adı gerekli.');return;}
@@ -2737,6 +2943,7 @@ function opsProjeForm(p){
     qkKapat();await opsProjeYaz(n);opsCiz();toastGoster('Kaydedildi.');};
 }
 function opsProjeDetay(el,p){
+  const yr=opsProjeYorum(p),tr=t=>yr.filter(y=>y.tur===t),gn=opsGunluk[p.id],pr=opsGh.pr[p.id]||{l:[]};opsPrGetir(p);
   const gs=opsGorevler().filter(g=>g.proje===p.id).sort(opsSirala),ac=gs.filter(opsAcik),sn=p.sonraki||(ac[0]&&ac[0].baslik)||'—';
   const ekle=(id,yer)=>'<div class="op-ekle"><input id="'+id+'" maxlength="300" placeholder="'+yer+'" aria-label="'+yer+'"><button class="op-sade" data-ekle="'+id+'">Ekle</button></div>';
   const tarih=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
@@ -2752,10 +2959,11 @@ function opsProjeDetay(el,p){
     '<span class="op-et">'+OPS_PDURUM[p.durum]+'</span><span class="op-et">'+OPS_ONC[p.oncelik]+' öncelik</span><span class="op-et">'+OPS_PALAN[p.alan]+'</span><span class="op-et">'+ac.length+' açık görev</span></div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Roadmap</h3></div>'+(road||'<p class="op-bos">Tarihli görev ya da hedef yok.</p>')+'<div class="op-ekle"><input type="month" id="opsHd" aria-label="Hedef ayı" value="'+todayKey().slice(0,7)+'" style="flex:0 0 44%"><input id="opsHm" maxlength="300" placeholder="Aylık hedef" aria-label="Aylık hedef"></div><button class="op-sade" id="opsHk" style="width:100%;margin-top:8px">Hedef ekle</button></div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Görevler</h3><span>'+ac.length+' açık</span></div>'+Object.keys(OPS_ALAN).map(a=>opsDet('a'+p.id+a,OPS_ALAN[a],ac.filter(g=>g.alan===a))).join('')+opsDet('k'+p.id,'Kapananlar',gs.filter(g=>!opsAcik(g)))+(gs.length?'':'<p class="op-bos">Bu projede görev yok.</p>')+'</div>'+
-    '<div class="op-kutu"><div class="op-ust"><h3>Engeller</h3></div>'+p.engeller.map((x,i)=>'<div class="op-r op-a-'+p.alan+(x.ok?' bitti':'')+'"><button class="op-tik" data-eng="'+i+'" aria-pressed="'+!!x.ok+'" aria-label="'+esc('Çözüldü: '+x.metin)+'">'+OPS_TIKSVG+'</button><span class="op-is"><span class="op-ad">'+esc(x.metin)+'</span><span class="op-alt">'+esc(tarih(x.t))+'</span></span></div>').join('')+ekle('opsEn','Engel yaz')+'</div>'+
-    '<div class="op-kutu"><div class="op-ust"><h3>Alınan kararlar</h3></div>'+p.kararlar.slice().reverse().map(x=>'<div class="op-not"><span class="op-tar">'+esc(tarih(x.t))+'</span><br>'+esc(x.metin)+'</div>').join('')+ekle('opsKr','Karar yaz')+'</div>'+
+    (p.prDepo?'<div class="op-kutu"><div class="op-ust"><h3>Günlük üretim PR’ları</h3></div>'+(pr.hata?'<p class="op-bos">'+esc(pr.hata)+'</p>':'')+(pr.l.map(x=>'<div class="op-not"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.ad)+'</a><br><span class="op-tar">#'+x.no+' · '+esc(tarih(x.t))+' · '+x.d+'</span></div>').join('')||(pr.hata?'':'<p class="op-bos">'+(opsGhYol()?'Yükleniyor…':'Senkron kapalı.')+'</p>'))+'</div>':'')+
+    '<div class="op-kutu"><div class="op-ust"><h3>Engeller</h3></div>'+tr('ENGEL').map(y=>'<div class="op-not"><span class="op-tar">'+esc(tarih(y.t)+' · '+y.kim)+'</span><br>'+esc(y.metin)+'</div>').join('')+p.engeller.map((x,i)=>'<div class="op-r op-a-'+p.alan+(x.ok?' bitti':'')+'"><button class="op-tik" data-eng="'+i+'" aria-pressed="'+!!x.ok+'" aria-label="'+esc('Çözüldü: '+x.metin)+'">'+OPS_TIKSVG+'</button><span class="op-is"><span class="op-ad">'+esc(x.metin)+'</span><span class="op-alt">'+esc(tarih(x.t))+'</span></span></div>').join('')+ekle('opsEn','Engel yaz')+'</div>'+
+    '<div class="op-kutu"><div class="op-ust"><h3>Alınan kararlar</h3></div>'+tr('KARAR').concat(p.kararlar).sort((a,b)=>b.t-a.t).map(x=>'<div class="op-not"><span class="op-tar">'+esc(tarih(x.t)+(x.kim?' · '+x.kim:''))+'</span><br>'+esc(x.metin)+'</div>').join('')+ekle('opsKr','Karar yaz')+'</div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Dosyalar ve bağlantılar</h3></div>'+p.baglar.map((b,i)=>'<div class="op-not" style="display:flex;align-items:center;gap:8px"><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0">'+esc(b.ad||b.url)+'</a><button class="op-sade" data-bsil="'+i+'" aria-label="'+esc('Bağlantıyı kaldır: '+(b.ad||b.url))+'">Kaldır</button></div>').join('')+ekle('opsBg','Ad ve https:// adresi')+'</div>'+
-    '<div class="op-kutu"><details data-op-det="gec'+p.id+'"'+(opsAcikDet['gec'+p.id]?' open':'')+' style="border-top:0"><summary><span>Proje geçmişi</span><small>'+p.gecmis.length+'</small></summary>'+opsGecmis(p.gecmis)+'</details></div>';
+    '<div class="op-kutu"><details data-op-det="gec'+p.id+'"'+(opsAcikDet['gec'+p.id]?' open':'')+' style="border-top:0"><summary><span>Proje geçmişi</span><small>'+(p.gecmis.length+yr.length)+'</small></summary>'+opsGecmis(p.gecmis.concat(yr.map(y=>{const s=opsYorumSatir(y);if(y.gorev)s.ne=y.gorev+' · '+s.ne;return s;})).sort((a,b)=>a.t-b.t))+'</details></div>';
   opsBagla(el);
   const $=id=>document.getElementById(id),yaz=async ne=>{if(ne)opsIz(p,ne);await opsProjeYaz(p);opsCiz();};
   $('opsGeri').onclick=()=>{opsProjeId='';opsProjeCiz();window.scrollTo(0,0);};$('opsDuz').onclick=()=>opsProjeForm(p);$('opsPg').onclick=()=>opsYeni({proje:p.id});
@@ -2763,7 +2971,8 @@ function opsProjeDetay(el,p){
   el.querySelectorAll('[data-eng]').forEach(b=>b.onclick=()=>{const x=p.engeller[+b.dataset.eng];x.ok=!x.ok;yaz('Engel '+(x.ok?'çözüldü: ':'yeniden açıldı: ')+x.metin);});
   el.querySelectorAll('[data-bsil]').forEach(b=>b.onclick=()=>{const x=p.baglar.splice(+b.dataset.bsil,1)[0];yaz('Bağlantı kaldırıldı: '+(x.ad||x.url));});
   $('opsHk').onclick=()=>{const m=$('opsHm').value.trim(),d=$('opsHd').value;if(!m||!/^\d{4}-\d{2}$/.test(d)){toastGoster('Ay ve hedef gerekli.');return;}p.hedefler.push({donem:d,metin:m,ok:false});yaz('Hedef eklendi: '+m);};
-  const E={opsEn:m=>{p.engeller.push({t:Date.now(),metin:m,ok:false});return 'Engel eklendi: '+m;},opsKr:m=>{p.kararlar.push({t:Date.now(),metin:m});return 'Karar: '+m;},
+  const ort=(t,m)=>{opsYorumYaz({no:gn,yorum:t+' (Doğukan): '+m});return '';};
+  const E={opsEn:m=>{if(gn)return ort('ENGEL',m);p.engeller.push({t:Date.now(),metin:m,ok:false});return 'Engel eklendi: '+m;},opsKr:m=>{if(gn)return ort('KARAR',m);p.kararlar.push({t:Date.now(),metin:m});return 'Karar: '+m;},
     opsBg:m=>{const r=/https?:\/\/\S+/i.exec(m);if(!r){toastGoster('https:// ile başlayan bir adres yaz.');return '';}const b={ad:m.replace(r[0],'').trim(),url:r[0]};p.baglar.push(b);return 'Bağlantı eklendi: '+(b.ad||b.url);}};
   el.querySelectorAll('[data-ekle]').forEach(b=>{const i=$(b.dataset.ekle),f=()=>{const m=i.value.trim();if(!m)return;const ne=E[i.id](m);if(ne)yaz(ne);};b.onclick=f;i.onkeydown=e=>{if(e.key==='Enter')f();};});
 }
@@ -8763,7 +8972,7 @@ function openJobsCfg(){
    - Feed onbellekleri (borsa/haber/hava/ajan) senkrona girmez; her cihaz onlari
      kendi ceker, bosuna trafik olmasin. */
 const SYNC_FILE='panel-data.json';
-const SYNC_SKIP=['d:sinyal','d:isSekme','d:altSekme','d:kultur','d:sync','d:mtime','d:resetVer','d:theme','d:tab','d:kultTab','d:news','d:fx','d:agents','d:wx','d:bist','d:altin','d:watch','d:world','d:tr','d:us','d:worldIdx','d:gold','d:facts'];
+const SYNC_SKIP=['d:gh','d:eposta','d:sinyal','d:isSekme','d:altSekme','d:kultur','d:sync','d:mtime','d:resetVer','d:theme','d:tab','d:kultTab','d:news','d:fx','d:agents','d:wx','d:bist','d:altin','d:watch','d:world','d:tr','d:us','d:worldIdx','d:gold','d:facts'];
 const SYNC_POLL=5*60*1000;
 let syncCfg=null,syncTimer=null,syncBusy=false,syncMsg='';
 const syncable=k=>k&&k.indexOf('d:')===0&&SYNC_SKIP.indexOf(k)<0;
@@ -8831,7 +9040,7 @@ function uzakEksik(data){
    sayfa yenilenmez. */
 function uzakUygula(adlar){
   if(!adlar||!adlar.length)return;
-  if(adlar.every(k=>/^d:(?:g:|p:|gun:|opsAyar$)/.test(k))){opsYukle();return;}
+  if(adlar.every(k=>/^d:(?:g:|gx:|p:|gun:|opsAyar$)/.test(k))){opsYukle();return;}
   syncReload();
 }
 async function ghApi(yol,opt){
@@ -9005,11 +9214,11 @@ async function initSync(){
   renderYok();
   document.getElementById('syncBtn').onclick=openSyncBox;
   if(!syncCfg||!syncCfg.token)return;
-  await syncPull();
+  await syncPull();opsGhTur();setInterval(()=>opsGhTur(),SYNC_POLL);
   renderYok();renderAdim();
   await syncPush();                                    // bu cihazda biriken yenilikleri de gönder
   setInterval(()=>syncPull(),SYNC_POLL);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPull();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncPull();opsGhTur();}});
   window.addEventListener('beforeunload',()=>{if(syncTimer){clearTimeout(syncTimer);syncPush();}});
   await pushPlanTazele();
 }

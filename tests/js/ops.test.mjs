@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* OPS-SAF-BAŞ'),b=html.indexOf('/* OPS-SAF-SON */');
 assert.ok(a>0&&b>a,'OPS-SAF bloğu bulunamadı');
-const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsIceAktar,opsAyarNormal,opsFiil,opsMailOner,opsMailto,opsGorevNormal,opsGunNormal,opsGunCizelge,opsGunDoldur};')();
+const O=new Function(html.slice(a,b)+';return {opsTarihBul,opsParcala,opsAyristir,opsGunPlanla,opsIceAktar,opsAyarNormal,opsFiil,opsMailOner,opsMailto,opsGorevNormal,opsGunNormal,opsGunCizelge,opsGunDoldur,opsGhOku,opsGhYaz,opsGhFark,opsGhUygula,opsGhBirles,opsBenzer,opsYorumOku};')();
 const BUGUN='2026-12-14';                         // Pazartesi
 const P=[{id:'ev',ad:'Ev hayatı',alan:'kisisel'},{id:'mavi',ad:'MAVİ',alan:'girisim'},{id:'sir',ad:'Kuruluş',alan:'girisim',takma:['mali müşavir']}];
 
@@ -77,4 +77,44 @@ test('günüm: sıralama, bozuk kayıt, saatli görev, doldurma',()=>{
   const c=O.opsGunCizelge(v,[g('t',{saat:'12:00',son:BUGUN,dk:45}),g('u',{saat:'12:00',son:'2026-12-15'})],BUGUN);assert.deepEqual(c.map(x=>x.b+'-'+x.s),['09:00-10:00','12:00-12:45','14:00-14:30']);
   const d=O.opsGunDoldur(v,[['08:00','08:30'],['08:30','09:00'],['09:00','12:15'],['12:15','13:45'],['23:30','24:00']],['Koşu','Koşu','İş','Antrenman','Kitap'],()=>'k');
   assert.equal(d.eklenen,3);assert.deepEqual(d.l.map(x=>x.ad+' '+x.b+'-'+x.s),['Koşu 08:00-09:00','A 09:00-10:00','Antrenman 12:15-13:45','B 14:00-14:30','Kitap 23:30-24:00']);
+});
+
+const GP=[{id:'mavi',ad:'MAVİ',takma:['mavi app']},{id:'sir',ad:'Kuruluş'}];
+test('Issue ↔ görev gidiş dönüş; kişi, iletişim ve e-posta GitHub’a gitmez',()=>{
+  const t=O.opsGorevNormal({id:'p1-a',baslik:'Yaz',aciklama:'İlk satır\n\nikinci',proje:'mavi',tip:'eposta',alan:'hukuk',durum:'waiting_response',oncelik:1,son:'2026-12-21',takip:'2026-12-21',dk:30,atanan:'claude',aksiyon:'Takip et',beklenen:'Tarih',
+    baglar:[{ad:'',url:'https://example.com/a'}],kisi:'GİZLİKİŞİ',iletisim:'0500GİZLİ',eposta:{kime:'gizli@example.com',konu:'k',govde:'GİZLİMETİN'}},1);
+  const y=O.opsGhYaz(t);assert.ok(!/GİZLİ|gizli/.test(JSON.stringify(y)));
+  const g=O.opsGhOku({number:7,title:y.title,body:y.body.replace(/\n/g,'\r\n'),labels:y.labels.map(name=>({name})),state:'open',created_at:'2026-12-14T10:00:00Z',updated_at:'2026-12-14T11:00:00Z'},GP);
+  assert.equal(g.id,'p1-a');assert.equal(g.gh,7);assert.deepEqual(O.opsGhFark(t,g),{});assert.equal(g.beklenen,'Tarih');
+});
+test('ajanın serbest yazdığı Issue okunur; tanınmayan satır ve etiket korunur',()=>{
+  const g=O.opsGhOku({number:9,title:'Araştır',state:'open',labels:['bug'],body:'Metin\n\n### Cockpit\n**Proje:** MAVİ app\n- Öncelik: Yüksek\nSorumlu: ChatGPT\nTür: Telefon görüşmesi\nSüre (dk): 45 dk\nHazırlayan: ChatGPT\nSon tarih: yarın\nÖzel alan: kalsın'},GP);
+  assert.equal(g.id,'i9');assert.equal(g.proje,'mavi');assert.equal(g.oncelik,1);assert.equal(g.atanan,'chatgpt');assert.equal(g.tip,'telefon');assert.equal(g.dk,45);assert.equal(g.hazirlayan,'chatgpt');assert.equal(g.durum,'inbox');assert.equal(g.son,'');
+  const y=O.opsGhYaz(g);assert.ok(y.labels.includes('bug'));assert.match(y.body,/Özel alan: kalsın/);assert.match(y.body,/Kimlik: i9/);
+  const b=O.opsGhOku({number:3,title:'x',state:'open',labels:[]},GP);assert.equal(b.durum,'inbox');assert.equal(b.proje,'');
+  assert.equal(O.opsGhOku({number:4,title:'x',state:'open',labels:['proje:yeni'],body:''},GP).ghProje,'yeni');
+});
+test('kapalı Issue tamamlandı ya da iptal; yeniden açılan görev açık',()=>{
+  const k=(o)=>O.opsGhOku(Object.assign({number:1,title:'x',labels:['durum:planned'],body:''},o),GP);
+  const t=k({state:'closed',state_reason:'completed',closed_at:'2026-12-14T22:30:00Z'});assert.equal(t.durum,'completed');assert.equal(t.bitti,'2026-12-15');
+  assert.equal(k({state:'closed',state_reason:'not_planned'}).durum,'cancelled');assert.equal(k({state:'open',labels:['durum:completed']}).durum,'planned');
+  assert.equal(O.opsGhYaz(t).state_reason,'completed');
+});
+test('çakışma: farklı alanlar birleşir, aynı alan sorulur',()=>{
+  const e=O.opsGorevNormal({id:'a1',baslik:'A',dk:30,oncelik:2},1),y={...e,dk:60,durum:'completed'},d=O.opsGhFark(e,y);
+  assert.deepEqual(Object.keys(d).sort(),['dk','durum']);
+  let r=O.opsGhUygula({...e,baslik:'Uzakta'},d);assert.equal(r.g.baslik,'Uzakta');assert.equal(r.g.dk,60);assert.deepEqual(r.cak,{});
+  r=O.opsGhUygula({...e,dk:45},d);assert.equal(r.g.dk,45);assert.equal(r.g.durum,'completed');assert.deepEqual(r.cak,{dk:[45,60]});
+  assert.deepEqual(O.opsGhBirles({dk:[30,60]},{dk:[60,90],son:['','2026-12-20']}),{dk:[30,90],son:['','2026-12-20']});assert.deepEqual(O.opsGhBirles({dk:[30,60]},{dk:[60,30]}),{});
+});
+test('benzer başlık ve yorum okuma',()=>{
+  const l=[g('a',{baslik:'Mali müşavir adaylarıyla görüşme ayarla'}),g('b',{baslik:'Soru havuzunu genişlet'})];
+  assert.equal(O.opsBenzer('İki mali müşavir ile görüşme ayarla',l).id,'a');assert.equal(O.opsBenzer('Kapak tasarımını seç',l),null);assert.equal(O.opsBenzer('Mali müşavir görüşme ayarla',l,'a'),null);
+  const y=O.opsYorumOku({id:1,issue_url:'https://api.github.com/repos/a/b/issues/12',created_at:'2026-12-14T10:00:00Z',body:'**RAPOR (Claude):** Giriş ekranı bitti'});
+  assert.equal(y.no,12);assert.equal(y.tur,'RAPOR');assert.equal(y.kim,'Claude');assert.equal(y.metin,'Giriş ekranı bitti');assert.equal(O.opsYorumOku({body:'merhaba'}).tur,'');
+});
+
+test('gün planı: ajan önerisi onaysız plana girmez, e-posta taslağı ayrı listede',()=>{
+  const r=O.opsGunPlanla([g('a',{son:BUGUN,durum:'inbox',hazirlayan:'chatgpt'}),g('b',{durum:'planned',eposta:{konu:'x'}}),g('c',{durum:'planned',son:BUGUN,hazirlayan:'claude'})],BUGUN,120,'');
+  assert.deepEqual(r.plan.map(x=>x.id),['c']);assert.deepEqual(r.hazir.map(x=>x.id),['a']);assert.deepEqual(r.eposta.map(x=>x.id),['b']);assert.equal(r.inbox.length,0);
 });

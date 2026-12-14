@@ -46,9 +46,18 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
   uygulamasını açar. "Gönderdim" → yanıt bekliyor + 5 gün sonra `takip`.
 - **Günüm** (`opsSaatCiz`): `d:gun:<tarih>` saat saat plan; saati olan görevler
   kopyalanmadan gösterilir, haftalık programdan doldurulabilir.
-- **Sırada:** Phase 2 ajan koordinasyonu (özel depoda Issues, girişli küçük
-  sunucu), 3 Gmail taslağı + takvim, 4 brifing, 5 finans. Kişisel görev, sağlık,
-  e-posta içeriği ve finans GitHub'a yazılmaz.
+- **Ortak kaynak (Phase 2):** girişim görevlerinin tek kaynağı özel bir depodaki
+  GitHub Issues (`d:opsAyar.depo`). Biçim `opsGhOku`/`opsGhYaz`; kurallar o
+  deponun AGENTS.md'sinde, değişirse ikisi birlikte değişir. `d:gh` = cihazın
+  önbelleği + gönderim sırası (SYNC_SKIP). Önce çekilir sonra gönderilir; aynı
+  alan iki yerde değiştiyse kullanıcıya sorulur. Bağlanınca eski `d:g:` kopyası
+  gösterilmez, silinmez (eşleşme `Kimlik` satırıyla).
+- **GitHub'a gitmeyenler:** kişisel projeler, kişi/iletişim (`d:gx:<id>`), e-posta
+  metni (`d:eposta`, senkrona da girmez, yalnız o cihaz).
+- Ajan yorumları `KARAR|RAPOR|ENGEL (Ad): …` proje geçmişine düşer; projenin
+  geneli `tur:gunluk` etiketli Issue'da.
+- **Sırada:** 3 Gmail taslağı + takvim (girişli küçük sunucuyla; anahtar hâlâ
+  tarayıcıda), 4 brifing, 5 finans.
 
 ---
 
