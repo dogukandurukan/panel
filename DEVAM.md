@@ -56,6 +56,10 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
   metni (`d:eposta`, senkrona da girmez, yalnız o cihaz).
 - Ajan yorumları `KARAR|RAPOR|ENGEL (Ad): …` proje geçmişine düşer; projenin
   geneli `tur:gunluk` etiketli Issue'da.
+- **Antrenman akışı (15 Ara):** sabit alt çubukta tek ana düğme = sıradaki adım
+  (seti kaydet → sıradaki harekete geç → bitir) + dinlenme sayacı. Dinlenme
+  süresi harekete göre (`dinlenVarsayilan`), kullanıcının seçtiği `d:dinlen`.
+  Unutulan seans son setin saatiyle biter (`bitisSaati`), Bugün hatırlatır.
 - **Sırada:** 3 Gmail taslağı + takvim (girişli küçük sunucuyla; anahtar hâlâ
   tarayıcıda), 4 brifing, 5 finans.
 

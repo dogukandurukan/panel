@@ -1316,7 +1316,7 @@
   .as-bas h3{margin:0;font-family:var(--sans);font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.01em;}
   .as-bas p{margin:4px 0 0;font-size:12.5px;color:var(--text-secondary);line-height:1.35;}
   .seg3{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--surface-0);}
-  .seg3 button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--text-primary);font:500 14px var(--sans);cursor:pointer;}
+  .seg3 button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--text-primary);font:500 14px var(--sans);cursor:pointer;}
   .seg3 button.on{background:var(--accent);color:var(--on-accent);font-weight:600;}
   .as-alt summary,.as-ayr summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13px;color:var(--text-secondary);}
   .as-alt{margin-top:6px;} .as-ayr{margin:2px 0 10px;}
@@ -1480,6 +1480,30 @@
   .op-dug{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;} .op-ay{margin:14px 0 2px;font:600 13px var(--sans);color:var(--text-secondary);}
   @media (max-width:640px){.tabbtn{font-size:10.5px;}}
   @media (prefers-reduced-motion:reduce){.op-kutu summary::after{transition:none;}}
+  /* ===== Antrenman akışı (15 Ara): üst şerit, adımlayıcı, sabit alt çubuk ===== */
+  .as-ust-d{display:flex;gap:8px;flex:none!important;} .as-dur{min-height:44px;}
+  .as-hs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;position:relative;} .as-hs button{flex:1 0 36px;height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text-secondary);font:600 15px var(--sans);cursor:pointer;}
+  .as-hs .bitti{color:var(--success);} .as-hs .atl{opacity:.45;} .as-hs .on{border:2px solid var(--accent);color:var(--text-primary);background:var(--surface-1);}
+  .as-setler{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;} .as-setler span{flex:1 0 72px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px dashed var(--line);border-radius:12px;color:var(--text-secondary);} .as-setler small{font-size:11.5px;} .as-setler b{font:600 15px var(--sans);}
+  .as-setler .dolu{border-style:solid;color:var(--text-primary);background:var(--surface-0);} .as-setler .as-simdi{border:2px solid var(--accent);color:var(--accent);}
+  .as-adim{display:flex;align-items:stretch;gap:8px;margin-top:10px;} .as-adim>button{flex:0 0 60px;min-height:60px;border:1px solid var(--line);border-radius:14px;background:var(--surface-0);color:var(--text-primary);font:400 28px/1 var(--sans);cursor:pointer;touch-action:manipulation;} .as-adim>button:active{background:var(--surface-2);}
+  .as-adim label{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surface-0);} .as-adim small{font-size:11.5px;color:var(--text-secondary);margin-top:7px;}
+  .as-adim select{appearance:none;-webkit-appearance:none;width:100%;border:0;background:none;color:var(--text-primary);font:700 21px var(--sans)!important;text-align:center;text-align-last:center;min-height:36px;padding:0;cursor:pointer;} .as-adim select:focus-visible{outline:2px solid var(--focus-ring);border-radius:12px;} .as-adim option{background:var(--surface-1);color:var(--text-primary);}
+  .as-oner{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text-primary);text-align:left;font:15px var(--sans);cursor:pointer;} .as-oner span{flex:1;min-width:0;} .as-oner small{display:block;font-size:12.5px;line-height:1.4;color:var(--text-secondary);} .as-oner em{font-style:normal;font-weight:600;color:var(--accent);} .as-oner .ic{width:20px;height:20px;flex:none;}
+  .as-cubuk{position:sticky;bottom:12px;z-index:25;margin-top:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 -6px 24px rgba(0,0,0,.14);}
+  .as-cub-d{display:flex;gap:8px;} .as-cub-d .as-kaydet{margin:0;flex:1;min-width:0;} .as-cub-d .as-kaydet span{min-width:0;line-height:1.25;} .as-cub-d small{display:block;font:500 13.5px var(--sans);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .as-ek{flex:none;min-height:56px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--text-primary);font:600 15px var(--sans);cursor:pointer;}
+  .as-din{margin-bottom:10px;} .as-din-c{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;} .as-din-c i{display:block;height:100%;width:0;background:var(--water);transition:width 1s linear;} .as-din.bitti .as-din-c i{background:var(--success);}
+  .as-din-s{display:flex;align-items:center;gap:6px;margin-top:8px;} .as-din-s>div{flex:1;min-width:0;} .as-din-s small{display:block;font-size:12.5px;line-height:1.3;color:var(--text-secondary);} .as-din-s b{font:700 30px/1.05 var(--sans);font-variant-numeric:tabular-nums;} .as-din.bitti small{color:var(--success);font-weight:600;} .as-din.bitti b{display:none;}
+  .as-din-s button{flex:none;min-width:50px;min-height:46px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text-primary);font:600 15px var(--sans);cursor:pointer;}
+  .as-ozet{display:flex;gap:8px;margin-top:14px;} .as-ozet div{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;} .as-ozet b{display:block;font:700 20px var(--sans);} .as-ozet span{font-size:12.5px;color:var(--text-secondary);}
+  @media (max-width:640px){
+    .as-cubuk{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));margin:0;border-width:1px 0 0;border-radius:18px 18px 0 0;padding:10px 14px;}
+    #tabAntrenman.seans>.sayfa-bas{display:none;} #tabAntrenman.seans .ss-gb{margin-top:10px;}
+    html.seans-acik body[data-sekme="antrenman"]{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 190px);}
+    html.seans-acik body[data-sekme="antrenman"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 168px);}
+  }
+  @media (prefers-reduced-motion:reduce){.as-din-c i{transition:none;}}
   /* HUD -> kömür / mint / mavi (mockup yönü). Almanak değişmedi. */
   html[data-theme="hud"]{
     --surface-0:#121417;--surface-1:#1B1E22;--surface-2:#24282D;
@@ -1861,6 +1885,24 @@ function seansHazir(setler,r,taban){
   const son=c.slice(-r.set);
   if(!son.every(x=>sf(x.rep)>=r.hi))return false;
   return artisIzni(son).ok;
+}
+/* Set arası dinlenme, harekete göre (15 Ara): plan büyük harekette 2-3 dk,
+   izolasyonda 60-90 sn, core'da 45-60 sn diyor. Eskiden hepsi 45 sn'ydi. */
+function dinlenVarsayilan(ad){
+  const a=String(ad||'').toLocaleLowerCase('tr-TR');
+  if(/dead bug|pallof|plank/.test(a))return 60;
+  if(/curl|extension|raise|pushdown|fly|deck|pull-apart|skull/.test(a))return 75;
+  if(/squat|press|deadlift|row|pulldown|barfiks|pull-up|thrust|lunge|dips|step-up/.test(a))return 150;
+  return 75;
+}
+/* Sırada yapılacak hareket: önce sonrakiler, yoksa geride kalan; -1 = hepsi bitti.
+   gerek[j]: j setle yapılan, bitmemiş ve atlanmamış mı. */
+function sonrakiHareket(gerek,i){const s=gerek.findIndex((x,j)=>x&&j>i);return s>-1?s:gerek.findIndex((x,j)=>x&&j!==i);}
+/* Bitirme saati: son setten 20 dk'dan fazla sonra basıldıysa son setin saati
+   (unutulup akşam bitirilen seans 3 saat sürmüş görünmesin). */
+function bitisSaati(setler,simdi){
+  const dk=h=>+h.slice(0,2)*60+ +h.slice(3,5),t=Object.values(setler||{}).flat().map(x=>x&&x.t).filter(x=>/^\d{2}:\d{2}$/.test(x||'')).sort().pop();
+  return t&&dk(simdi)-dk(t)>20?t:simdi;
 }
 /* Öneri: {kg, tekrar, neden}. Girdi:
    ar {set,lo,hi} | null, recete (bugünkü reçete kg), bugun (bugünkü setler,
@@ -3810,7 +3852,7 @@ async function renderRun(){const km=await sGet('d:runkm:'+todayKey())||'';runKmT
 /* workout (today) */
 let exDone={},wtlog={};
 async function loadWorkout(){exDone=await sGet('d:ex:'+todayKey())||{};wtlog=await sGet('d:wtlog')||{};
-  prog=await sGet(PROG_KEY)||{};vol=await sGet(VOL_KEY)||{};varGecmis=await sGet('d:varGecmis')||{};a1a2=await sGet('d:a1a2')||{};ekipman=await sGet('d:ekipman')||{};renderEkipman();
+  prog=await sGet(PROG_KEY)||{};vol=await sGet(VOL_KEY)||{};varGecmis=await sGet('d:varGecmis')||{};a1a2=await sGet('d:a1a2')||{};dinlen=await sGet('d:dinlen')||{};ekipman=await sGet('d:ekipman')||{};renderEkipman();
   await volGeriDoldur();await loadSess();
   document.getElementById('wkTitle').textContent=DAYNAMES[dow];
   document.getElementById('wkSub').textContent=gunBugun().title;renderEx();}
@@ -3833,7 +3875,10 @@ function prevWeight(name){let best=null;const tk=todayKey();for(const dk in wtlo
 /* Varsayılan 90 -> 60 -> 45 (30 Ağu, kullanıcı isteği). 45 sn yardımcı
    hareketler için yeterli; ağır bileşikte (4 × 5-8 bench/squat) kısa kalır,
    o yüzden 90/120/180 düğmeleri duruyor. */
-const REST_SEC=[45,60,90,120,180];
+const REST_SEC=[45,60,75,90,120,150,180];
+let dinlen={};                                   // d:dinlen {hareket: sn} — kullanıcının seçtiği
+const dinlenSn=ad=>num(dinlen[ad])||dinlenVarsayilan(ad);
+const dinlenYaz=sn=>sn<120?sn+' sn':String(sn/60).replace('.',',')+' dk';
 let sess={},restBip=false;
 
 /* '4 × 5-8' -> {set:4,tekrar:'5-8'} ; '3 set', '20-30 dk' gibi olanlar null */
@@ -4035,10 +4080,11 @@ const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 function restTick(){
   const el=document.getElementById('ssRestN');if(!el)return;
   const k=restKalan();el.textContent=mmss(k);
-  const kut=document.getElementById('ssRest');
+  const kut=document.getElementById('ssRest'),c=document.getElementById('ssRestC');
+  if(c)c.style.width=(sess.restT?Math.min(100,Math.max(0,100-k/num(sess.restT)*100)):100)+'%';
   if(k===0&&kut&&!kut.classList.contains('bitti')){
     kut.classList.add('bitti');
-    const rk=document.getElementById('ssRestK');if(rk)rk.textContent='dinlenme bitti';
+    const rk=document.getElementById('ssRestK');if(rk)rk.textContent='Dinlenme bitti, hazırsan başla';
     const at=document.getElementById('ssAtla');if(at)at.textContent='Kapat';
     if(!restBip){restBip=true;beep();dinlenmeBildir();}
   }
@@ -4245,13 +4291,13 @@ function renderEkipman(){
 
 async function sessBaslat(){
   if(aktifTab!=='antrenman')tabGec('antrenman',true,true);else window.scrollTo(0,0);
-  sess.on=true;restBip=false;
+  sess.on=true;restBip=false;delete sess.bitti;ekranAcikTut(true);
   if(!sess.bas)sess.bas=new Date().toTimeString().slice(0,5);
   if(sess.i===undefined)sess.i=0;
   if(!sess.s)sess.s={};
   await saveSess();renderEx();
 }
-async function sessCik(){sess.on=false;await saveSess();renderEx();}
+async function sessCik(){sess.on=false;ekranAcikTut(false);await saveSess();renderEx();}
 
 async function sessSetKaydet(kg,tekrar){
   const ex=gununEx(),i=sess.i,ad=ex[i][0];
@@ -4274,7 +4320,7 @@ async function sessSetKaydet(kg,tekrar){
   /* Hedef setler dolduysa çift ilerleme kuralını uygula; tonaj yemek hedefini besliyor. */
   if(!v)await progIsle(ad,ex[i][1],sess.s[i].filter(x=>!x.v));
   await volKaydet();
-  sess.rest=Date.now()+(sess.restSn||45)*1000;restBip=false;
+  sess.restT=dinlenSn(ad);sess.rest=Date.now()+sess.restT*1000;restBip=false;
   /* A1/A2: A1'in setinden sonra dinlenmeden A2'ye; A2'den sonra dinlenip A1'e. */
   const es=a1a2Es(ex,i);
   if(es){const hj=setHedef(ex[es.j][1]),nj=(sess.s[es.j]||[]).length;
@@ -4354,10 +4400,38 @@ async function sessGit(yon){
   sess.i=Math.min(n-1,Math.max(0,(sess.i||0)+yon));
   sess.rest=null;restBip=false;await saveSess();renderEx();
 }
-async function sessRestAyar(sn){sess.restSn=sn;sess.rest=Date.now()+sn*1000;restBip=false;await saveSess();renderEx();}
-async function sessRestUzat(sn){if(!sess.rest)return;sess.rest+=sn*1000;await saveSess();restTick();}
+async function sessRestAyar(sn){
+  const ad=gununEx()[sess.i||0][0];
+  if(sess.rest&&restKalan()>0){sess.rest+=(sn-num(sess.restT||dinlenSn(ad)))*1000;sess.restT=sn;}
+  dinlen[ad]=sn;await sSet('d:dinlen',dinlen);await saveSess();renderEx();
+}
+async function sessRestUzat(sn){
+  if(!sess.rest)return;
+  const b=Math.max(sess.rest,Date.now());sess.rest=Math.max(Date.now(),b+sn*1000);sess.restT=Math.max(num(sess.restT),Math.ceil((sess.rest-Date.now())/1000));
+  if(sess.rest>Date.now())restBip=false;await saveSess();renderEx();
+}
 async function sessRestAtla(){sess.rest=null;restBip=false;await saveSess();renderEx();}
-async function sessBitir(){sess.on=false;sess.bitti=new Date().toTimeString().slice(0,5);sess.rest=null;await saveSess();renderEx();}
+async function sessBitir(){
+  sess.on=false;sess.bitti=bitisSaati(sess.s,new Date().toTimeString().slice(0,5));sess.rest=null;ekranAcikTut(false);await saveSess();renderEx();bugunTazele();
+  toastGoster('Antrenman bitti · '+sess.bitti,{ad:'Geri al',f:async()=>{sess.on=true;delete sess.bitti;await saveSess();renderEx();}});
+}
+/* Bitirme özeti: ne yapıldı, ne eksik. confirm() yerine (15 Ara). */
+function sessBitirSor(){
+  const ex=gununEx(),l=Object.values(sess.s||{}).flat(),eksik=ex.filter((x,j)=>setHedef(x[1])&&!exDone[j]).map((x)=>{const j=ex.indexOf(x),n=((sess.s||{})[j]||[]).length;return x[0]+(sess.atla&&sess.atla[j]?' · atlandı':' · '+n+'/'+setHedef(x[1]).set+' set');});
+  const b=bitisSaati(sess.s,new Date().toTimeString().slice(0,5)),dk=sess.bas?hhmm(b)-hhmm(sess.bas):0,t=gunTonaj();
+  opsSheet('Antrenmanı bitir',eksik.length?'Eksik kalanlar var; kaydettiğin setler durur.':'Bütün hareketler tamam.','<div class="as-ozet"><div><b>'+l.length+'</b><span>set</span></div>'+(dk>0?'<div><b>'+opsDk(dk)+'</b><span>süre</span></div>':'')+(t?'<div><b>'+t.toLocaleString('tr-TR')+'</b><span>kg toplam</span></div>':'')+'</div>'+
+    (eksik.length?'<div class="op-ay">Eksik</div>'+eksik.map(x=>'<div class="op-not">'+esc(x)+'</div>').join(''):'')+
+    '<button class="op-ana" id="sbEvet">Antrenmanı bitir</button><button class="op-sade" id="sbHayir" style="width:100%;margin-top:10px">Devam et</button>');
+  document.getElementById('sbEvet').onclick=async()=>{qkKapat();await sessBitir();window.scrollTo(0,0);};document.getElementById('sbHayir').onclick=qkKapat;
+}
+async function sessHareketGit(j){sess.i=j;sess.rest=sess.rest&&restKalan()>0?sess.rest:null;await saveSess();renderEx();window.scrollTo(0,0);}
+/* Seans sürerken ekran kararmasın (destekleyen tarayıcıda; yoksa sessizce geçer). */
+let ekranKilidi=null;
+async function ekranAcikTut(ac){
+  try{if(!ac){if(ekranKilidi)await ekranKilidi.release();ekranKilidi=null;return;}
+    if(!navigator.wakeLock||document.hidden||(ekranKilidi&&!ekranKilidi.released))return;ekranKilidi=await navigator.wakeLock.request('screen');}catch(e){ekranKilidi=null;}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sess.on)ekranAcikTut(true);});
 
 /* ===== 14 GÜNLÜK PROGRAM =====
    Ne göründüğünü gün gelmeden bilmek ve ileri tarihli bir günü muaf
@@ -4529,7 +4603,7 @@ function ssTamGoster(ac){
      Seans yokken aynı yerde günün başlatma kartı durur. */
   const t=document.getElementById('antAktif');if(!t)return;
   t.hidden=false;
-  const g=document.getElementById('tabAntrenman');if(g)g.classList.toggle('seans',!!ac);
+  const g=document.getElementById('tabAntrenman');if(g)g.classList.toggle('seans',!!ac);document.documentElement.classList.toggle('seans-acik',!!ac);
   if(!ac)antHero();
 }
 function antHero(){
@@ -4633,12 +4707,14 @@ function barbellSVG(taraf,bar){
     '<text x="60" y="108" text-anchor="middle">'+kgY(ts)+' kg</text><text x="150" y="100" text-anchor="middle">'+kgY(bar)+' kg</text>'+
     '<text x="150" y="114" text-anchor="middle" class="bb-k">(bar)</text><text x="240" y="108" text-anchor="middle">'+kgY(ts)+' kg</text></svg>';
 }
+let ssTaslak=null,ssDinAcik=false;       // seçilmiş ama kaydedilmemiş kg/tekrar (yeniden çizimde kaybolmasın)
 function renderSess(el,ex){
   const kok=document.getElementById('ssTamIc');if(!kok)return;
   const i=Math.max(0,Math.min(sess.i||0,ex.length-1)),e=ex[i];
   const prg=gunBugun(),bitenN=Object.values(exDone).filter(Boolean).length;
-  let html='<div class="as-ust"><div><b>'+esc(prg.title||DAYNAMES[dow])+'</b><span>'+bitenN+' / '+ex.length+' hareket tamam'+(sess.bas?' · başlangıç '+esc(sess.bas):'')+'</span></div>'+
-    '<button class="as-dur" id="ssCik" aria-label="Duraklat, listeye dön">Duraklat</button></div>';
+  let html='<div class="as-ust"><div><b>'+esc(String(prg.title||DAYNAMES[dow]).split(' — ')[0])+'</b><span>'+bitenN+' / '+ex.length+' tamam'+(sess.bas?' · '+esc(sess.bas):'')+'</span></div>'+
+    '<div class="as-ust-d"><button class="as-dur" id="ssCik" aria-label="Duraklat, listeye dön">Duraklat</button><button class="as-dur" id="ssBitir">Bitir</button></div></div>'+
+    '<div class="as-hs" role="group" aria-label="Hareketler">'+ex.map((x,j)=>'<button data-hs="'+j+'" class="'+(exDone[j]?'bitti ':'')+(sess.atla&&sess.atla[j]?'atl ':'')+(j===i?'on':'')+'"'+(j===i?' aria-current="step"':'')+' aria-label="'+esc((j+1)+'. '+x[0]+(exDone[j]?', tamam':''))+'">'+(exDone[j]?'✓':j+1)+'</button>').join('')+'</div>';
   if(!e){kok.innerHTML=html+'<div class="as-kart">Bugünün programında hareket yok.</div>';
     const c=document.getElementById('ssCik');if(c)c.onclick=sessCik;return;}
   const ad=e[0],h=setHedef(e[1]);
@@ -4647,8 +4723,10 @@ function renderSess(el,ex){
   const gecen=v?varOnceki(ad,v):prevWeight(ad);
   const rec=v?0:progKg(ad),ar=repAralik(e[1]),artis=v?null:progBugun(ad);
   const sonAyni=[...setler].reverse().find(x=>(x.v||'')===v);
-  const kgOner=sonAyni?sonAyni.kg:(rec?String(rec):(gecen?gecen.kg:''));
-  const repOner=sonAyni?sonAyni.rep:(ar?String(ar.lo):(h?String(h.tekrar).split('-')[0]:''));
+  const tas=ssTaslak&&ssTaslak.k===i+'|'+v+'|'+setler.length?ssTaslak:{};
+  const kgOner=tas.kg||(sonAyni?sonAyni.kg:(rec?String(rec):(gecen?gecen.kg:(hEkip(v||ad)==='vc'?'0':''))));   // vücut ağırlığı: ek yük 0
+  const kVar=kgOner!==''&&kgOner!=null;
+  const repOner=tas.rep||(sonAyni?sonAyni.rep:(ar?String(ar.lo):(h?String(h.tekrar).split('-')[0]:'')));
   const ekTur=hEkip(v||ad),kgListe=ulasilabilir(ekTur,ekipman,v||ad);
   let oneri=null;
   if(h){const sonO=v?varOnceki(ad,v):prevWeight(ad),sonL=sonO?sonSetOnbellek[ad+'|'+(v||'')+'|'+sonO.date]:null;
@@ -4662,13 +4740,14 @@ function renderSess(el,ex){
     '<div class="as-bas">'+ikon(ekTur==='bb'||ekTur==='mk'?'bank':'dambil','as-ik')+'<div style="min-width:0"><h3 id="ssAd">'+esc(v||String(ad).split(/\s+(?:veya|ya da)\s+/i)[0])+'</h3>'+
     '<p>hedef '+esc(e[1])+' · '+sonKayitHTML(ad,v)+'</p></div></div>';
   if(h){
+    html+='<div class="as-setler" aria-label="Setler">'+Array.from({length:Math.max(h.set,setler.length)},(_,k)=>{const st=setler[k];
+      return st?'<span class="dolu"><small>'+(k+1)+'. set</small><b>'+(num(st.kg)?esc(st.kg)+' × '+esc(st.rep):esc(st.rep)+' tekrar')+'</b></span>':'<span class="'+(k===setler.length?'as-simdi':'')+'"><small>'+(k+1)+'. set</small><b>'+(k===setler.length?'şimdi':'·')+'</b></span>';}).join('')+'</div>';
+    if(setler.length){const sg=setler[setler.length-1].g||'';
+      html+='<div class="ss-gb" role="group" aria-label="Son set nasıldı (isteğe bağlı)"><span>'+setler.length+'. set nasıldı?</span><div>'+
+        Object.keys(GB_AD).map(k=>'<button class="gb-btn gb-'+k+(sg===k?' on':'')+'" data-gb="'+k+'" aria-pressed="'+(sg===k)+'">'+GB_AD[k]+'</button>').join('')+'</div></div>';}
     const sec=ekipSecenek(ad),turler=['db','bb','mk','vc'].filter(t=>sec[t]!==undefined);
     if(turler.length>1)html+='<div class="seg3" role="group" aria-label="Ekipman">'+turler.map(t=>{const on=(sec[t]||'')===v||(!v&&hEkip(ad)===t&&sec[t]==='');
       return '<button class="'+(on?'on':'')+'" data-ektur="'+t+'" aria-pressed="'+on+'">'+EK_AD[t]+'</button>';}).join('')+'</div>';
-    const vars=varyasyonlar(ad).filter(x=>!Object.values(sec).includes(x));
-    if(vars.length)html+='<details class="as-alt"><summary>Diğer alternatifler</summary><div class="ss-var">'+
-      vars.map(x=>'<button class="vchip'+(v===x?' on':'')+'" data-var="'+esc(x)+'" aria-pressed="'+(v===x)+'">'+esc(x)+'</button>').join('')+
-      (v?'<button class="vchip" data-var="">Programdakine dön</button>':'')+'</div></details>';
     /* kg / tekrar seçicileri (telefonda yerel tekerlek) */
     const adim=kgAdim(ad),k0=num(kgOner)||0;
     /* Ekipman listesi yoksa: 0'dan türün makul tavanına kadar (3 Ara). Eskiden
@@ -4678,33 +4757,26 @@ function renderSess(el,ex){
     if(k0&&!kl.some(x=>Math.abs(x-k0)<1e-6)){kl.push(k0);kl.sort((a,b)=>a-b);}
     const birim=ekTur==='db'?' kg / el':' kg';
     const r0=num(repOner)||0,rl=[];for(let x=1;x<=30;x++)rl.push(x);
-    html+='<div class="as-sec"><label class="pill">'+ikon('terazi')+'<select id="ssKg" aria-label="Ağırlık">'+
-      (k0?'':'<option value="" selected>kg seç</option>')+kl.map(x=>'<option value="'+x+'"'+(Math.abs(x-k0)<1e-6&&k0?' selected':'')+'>'+kgY(x)+birim+'</option>').join('')+'</select></label>'+
-      '<label class="pill">'+ikon('tekrar')+'<select id="ssRep" aria-label="Tekrar">'+(r0?'':'<option value="" selected>tekrar</option>')+
-      rl.map(x=>'<option value="'+x+'"'+(x===r0?' selected':'')+'>'+x+' tekrar</option>').join('')+'</select></label></div>'+
-      '<div class="ss-plaka" id="ssPlaka" aria-live="polite"></div>'+
-      '<button class="as-kaydet" id="ssKaydet">'+ikon('tik')+'Seti kaydet</button>';
+    const adimci=(id,ad2,ic)=>'<div class="as-adim"><button data-ad="'+id+'" data-y="-1" aria-label="'+ad2+' azalt">−</button><label><small>'+ad2+'</small>'+ic+'</label><button data-ad="'+id+'" data-y="1" aria-label="'+ad2+' artır">+</button></div>';
+    html+=adimci('ssKg','Ağırlık','<select id="ssKg" aria-label="Ağırlık">'+
+      (kVar?'':'<option value="" selected>kg seç</option>')+kl.map(x=>'<option value="'+x+'"'+(Math.abs(x-k0)<1e-6&&kVar?' selected':'')+'>'+kgY(x)+birim+'</option>').join('')+'</select>')+
+      adimci('ssRep','Tekrar','<select id="ssRep" aria-label="Tekrar">'+(r0?'':'<option value="" selected>tekrar</option>')+
+      rl.map(x=>'<option value="'+x+'"'+(x===r0?' selected':'')+'>'+x+' tekrar</option>').join('')+'</select>');
+    if(oneri&&(Math.abs(num(oneri.kg)-k0)>1e-6||(oneri.tekrar&&num(oneri.tekrar)!==r0)))html+='<button class="as-oner" id="ssOneri">'+ikon('trend')+'<span>Öneri: <b>'+kgY(oneri.kg)+' kg'+(oneri.tekrar?' × '+oneri.tekrar:'')+'</b><small>'+esc(oneri.neden)+'</small></span><em>Kullan</em></button>';
+    else if(oneri)html+='<p class="as-neden">'+esc(oneri.neden)+'</p>';
     if(ssGeri&&ssGeri.i===i&&Date.now()<ssGeri.until)
       html+='<div class="ss-geri-al" id="ssGeriAlKutu" role="status" style="margin-top:10px"><span>'+esc(ssGeri.metin)+'</span><button id="ssGeriAl">Geri al</button></div>';
-    if(setler.length)html+='<div class="ss-setler" aria-label="Bu hareketin setleri">'+setler.map(st=>'<span class="ss-set"><b>'+esc(st.kg)+'</b>×<b>'+esc(st.rep)+'</b>'+
-      (st.g?'<i>· '+GB_AD[st.g].toLowerCase()+'</i>':'')+'</span>').join('')+'</div>';
-    if(setler.length){const sg=setler[setler.length-1].g||'';
-      html+='<div class="ss-gb" role="group" aria-label="Son set nasıldı (isteğe bağlı)"><span>son set nasıldı? <i>isteğe bağlı</i></span><div>'+
-        Object.keys(GB_AD).map(k=>'<button class="gb-btn gb-'+k+(sg===k?' on':'')+'" data-gb="'+k+'" aria-pressed="'+(sg===k)+'">'+GB_AD[k]+'</button>').join('')+'</div></div>';}
   }else html+='<p class="as-not">Bu hareket set/kg ile kaydedilmiyor.</p>';
+  if(h)html+='<div class="ss-plaka" id="ssPlaka" aria-live="polite"></div><div id="ssBarbell"></div>';
+  if(h){const sec=ekipSecenek(ad),vars=varyasyonlar(ad).filter(x=>!Object.values(sec).includes(x));
+    if(vars.length)html+='<details class="as-nasil"><summary>'+ikon('tekrar')+'<span>Başka hareketle değiştir</span>'+ikon('ileri','ok')+'</summary><div class="ss-var" style="padding:0 14px 14px">'+
+      vars.map(x=>'<button class="vchip'+(v===x?' on':'')+'" data-var="'+esc(x)+'" aria-pressed="'+(v===x)+'">'+esc(x)+'</button>').join('')+
+      (v?'<button class="vchip" data-var="">Programdakine dön</button>':'')+'</div></details>';}
   const nb=hBilgi(v||ad)||hBilgi(ad);
   if(nb)html+='<details class="as-nasil"><summary>'+ikon('oynat')+'<span>Nasıl yapılır?</span>'+ikon('ileri','ok')+'</summary><ol>'+
     nb[2].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p>Ağrı (yanma/yorgunluk değil) hissedersen seti bırak.</p></details>';
   html+='</section>';
 
-  /* --- ekipman ve öneri --- */
-  if(h&&(ekTur==='bb'||oneri)){
-    html+='<section class="as-kart as-onr"><div class="as-k">Ekipman ve öneri</div><div id="ssBarbell"></div>';
-    if(oneri)html+='<button class="as-satir" id="ssOneriAc" aria-expanded="false">'+ikon('trend')+'<span>Sonraki öneri</span><b>'+kgY(oneri.kg)+' kg'+(oneri.tekrar?' × '+oneri.tekrar:'')+'</b>'+ikon('ileri','ok')+'</button>'+
-      '<p class="as-neden" id="ssOneriNeden" hidden>'+esc(oneri.neden)+'</p>'+
-      '<button class="as-kaydet ikincil" id="ssOneri">'+ikon('tik')+'Öneriyi kullan</button>';
-    html+='</section>';
-  }
   /* --- ayrıntı (reçete/tıkanma/fren notları) --- */
   let ayr='';
   if(ar&&rec&&!artis)ayr+='<div class="ss-recete">bugün <b>'+rec+' kg</b> · '+ar.set+' seti de '+ar.hi+' tekrar tamamlar, son seti <b>Temiz</b> işaretlersen ve geçen seans da böyle bittiyse '+
@@ -4715,19 +4787,22 @@ function renderSess(el,ex){
   if(artis)html+='<div class="ss-artis" style="margin-top:10px">↑ '+artis.eski+' → <b>'+artis.kg+' kg</b> · üst ucu temiz tutturdun</div>';
   if(ayr&&!artis)html+='<details class="as-ayr"><summary>Ayrıntı</summary>'+ayr+'</details>';
 
-  /* --- dinlenme --- (2 dk'dan eski bitmiş sayaç gösterilmez) */
-  if(sess.rest&&Date.now()-sess.rest<120000){const k=restKalan();
-    html+='<section class="as-kart"><div class="ss-dinlen'+(k===0?' bitti':'')+'" id="ssRest">'+ikon('saat')+
-      '<div><div class="rk" id="ssRestK">'+(k===0?'dinlenme bitti':'dinlenme')+'</div><div class="rn" id="ssRestN" role="timer">'+mmss(k)+'</div></div>'+
-      '<div class="sag"><button id="ssAtla">'+(k===0?'Kapat':'Sayacı atla')+'</button><button id="ssArti">+30 sn</button></div></div></section>';
-  }else if(h){const sure=sess.restSn||45;
-    html+='<details class="as-kart as-dinlen-ayar"><summary>'+ikon('saat')+'<span>Dinlenme '+(sure<120?sure+' sn':(sure/60)+' dk')+' · set sonrası kendiliğinden</span>'+ikon('ileri','ok')+'</summary>'+
-      '<div class="ss-sure">'+REST_SEC.map(sn=>'<button data-rest="'+sn+'" aria-pressed="'+(sn===sure)+'">'+(sn<120?sn+' sn':(sn/60)+' dk')+'</button>').join('')+'</div></details>';}
-  if(i<ex.length-1){const s=ex[i+1];
-    html+='<button class="as-satir as-sonraki" id="ssSonraki">'+ikon('dambil')+'<span>Sıradaki<b>'+esc(s[0])+'</b></span><em>'+esc(s[1])+'</em>'+ikon('ileri','ok')+'</button>';}
+  if(h){const sure=dinlenSn(ad);
+    html+='<details class="as-kart as-dinlen-ayar"'+(ssDinAcik?' open':'')+'><summary>'+ikon('saat')+'<span>Set arası dinlenme: '+dinlenYaz(sure)+'</span>'+ikon('ileri','ok')+'</summary>'+
+      '<div class="ss-sure">'+REST_SEC.map(sn=>'<button data-rest="'+sn+'" aria-pressed="'+(sn===sure)+'">'+dinlenYaz(sn)+'</button>').join('')+'</div></details>';}
   html+='<div class="as-alt">'+(i>0?'<button class="btn-sade" id="ssOnceki">'+ikon('geri')+'Önceki</button>':'')+
-    (h?'<button class="btn-sade" id="ssHAtla">'+ikon('atla')+'Atla</button>':'')+
-    '<button class="btn-sade" id="ssBitir">'+ikon('bayrak')+'Bitir</button></div>';
+    (h&&!exDone[i]?'<button class="btn-sade" id="ssHAtla">'+ikon('atla')+'Bu hareketi atla</button>':'')+(i<ex.length-1?'<button class="btn-sade" id="ssSonraki">Sonraki'+ikon('ileri')+'</button>':'')+'</div>';
+  /* --- ALT ÇUBUK (15 Ara): hep görünür, tek ana düğme = sıradaki adım.
+     Dinlenme sayacı da burada; set beklemeden kaydedilebilir. */
+  const sj=sonrakiHareket(ex.map((x,j)=>!!setHedef(x[1])&&!exDone[j]&&!(sess.atla&&sess.atla[j])),i),dolu=!h||setler.length>=h.set||!!exDone[i];
+  const kisaAd=j=>String((sess.v&&sess.v[j])||ex[j][0]).split(/\s+(?:veya|ya da)\s+/i)[0];
+  let cub='';
+  if(sess.rest&&Date.now()-sess.rest<120000){const k=restKalan();
+    cub+='<div class="as-din'+(k===0?' bitti':'')+'" id="ssRest"><div class="as-din-c"><i id="ssRestC"></i></div><div class="as-din-s"><div><small id="ssRestK">'+(k===0?'Dinlenme bitti, hazırsan başla':'Dinlen')+'</small><b id="ssRestN" role="timer">'+mmss(k)+'</b></div>'+
+      '<button id="ssEksi" aria-label="15 saniye kısalt">−15</button><button id="ssArti" aria-label="30 saniye uzat">+30</button><button id="ssAtla">'+(k===0?'Kapat':'Geç')+'</button></div></div>';}
+  cub+='<div class="as-cub-d">'+(dolu?(h?'<button class="as-ek" id="ssKaydet">+1 set</button>':'')+(sj>-1?'<button class="as-kaydet" id="ssIleri"><span>Sıradaki harekete geç<small>'+esc(kisaAd(sj))+'</small></span>'+ikon('ileri')+'</button>':'<button class="as-kaydet" id="ssBitir2">'+ikon('bayrak')+'<span>Antrenmanı bitir</span></button>')
+    :'<button class="as-kaydet" id="ssKaydet">'+ikon('tik')+'<span>'+(setler.length+1)+'. seti kaydet<small id="ssOz"></small></span></button>')+'</div>';
+  html+='<div class="as-cubuk" role="region" aria-label="Sıradaki adım">'+cub+'</div>';
   kok.innerHTML=html;
 
   const kg=document.getElementById('ssKg'),rep=document.getElementById('ssRep');
@@ -4746,23 +4821,29 @@ function renderSess(el,ex){
       const ea=bb.querySelector('[data-ekip-ac]');if(ea)ea.onclick=()=>{const bx=document.getElementById('ekipBox');if(bx)bx.hidden=false;kartaGit(document.getElementById('kEkipman'));};}
     const ea=pe&&pe.querySelector('[data-ekip-ac]');if(ea)ea.onclick=()=>{const bx=document.getElementById('ekipBox');if(bx)bx.hidden=false;kartaGit(document.getElementById('kEkipman'));};
   };
-  if(kg)kg.onchange=plakaCiz;
-  plakaCiz();
+  const ozCiz=()=>{const o=document.getElementById('ssOz');if(o&&kg&&rep)o.textContent=kg.value!==''&&rep.value?(num(kg.value)?kgY(num(kg.value))+(ekTur==='db'?' kg / el':' kg')+' × '+rep.value:rep.value+' tekrar'):'kilo ve tekrarı seç';};
+  const taslak=()=>{ssTaslak={k:i+'|'+v+'|'+setler.length,kg:kg.value,rep:rep.value};plakaCiz();ozCiz();};
+  if(kg)kg.onchange=taslak;if(rep)rep.onchange=taslak;
+  kok.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const x=document.getElementById(b.dataset.ad),n=x.selectedIndex+ +b.dataset.y;
+    if(n<0||n>=x.options.length||x.options[n].value==='')return;x.selectedIndex=n;taslak();});
+  plakaCiz();ozCiz();restTick();
   const g=(id,fn)=>{const x=document.getElementById(id);if(x)x.onclick=fn;};
   g('ssKaydet',kaydet);
   g('ssOneri',()=>{if(!oneri||!kg)return;const val=String(oneri.kg);
     if(![...kg.options].some(o=>o.value===val)){const o=document.createElement('option');o.value=val;o.textContent=kgY(oneri.kg)+(ekTur==='db'?' kg / el':' kg');kg.appendChild(o);}
-    kg.value=val;if(rep&&oneri.tekrar)rep.value=String(oneri.tekrar);plakaCiz();toastGoster('Öneri seçildi · kaydetmek için Seti kaydet');});
-  g('ssOneriAc',()=>{const n=document.getElementById('ssOneriNeden'),b=document.getElementById('ssOneriAc');if(n){n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden));}});
+    kg.value=val;if(rep&&oneri.tekrar)rep.value=String(oneri.tekrar);taslak();const o=document.getElementById('ssOneri');if(o)o.hidden=true;});
   kok.querySelectorAll('[data-gb]').forEach(b=>b.onclick=()=>sessGeriBildirim(b.dataset.gb));
   kok.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>sessRestAyar(+b.dataset.rest));
   kok.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>sessVaryasyon(i,b.dataset.var));
   kok.querySelectorAll('[data-ektur]').forEach(b=>b.onclick=()=>{const x=ekipSecenek(ad)[b.dataset.ektur]||'';sessVaryasyon(i,x);});
-  g('ssArti',()=>sessRestUzat(30)); g('ssAtla',sessRestAtla);
+  const da=kok.querySelector('.as-dinlen-ayar');if(da)da.ontoggle=()=>{ssDinAcik=da.open;};
+  g('ssArti',()=>sessRestUzat(30)); g('ssEksi',()=>sessRestUzat(-15)); g('ssAtla',sessRestAtla);
+  g('ssIleri',()=>sessHareketGit(sj)); g('ssBitir2',sessBitirSor);
+  kok.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>sessHareketGit(+b.dataset.hs));
+  const on=kok.querySelector('.as-hs .on');if(on)on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-on.parentNode.clientWidth/2);
   g('ssOnceki',()=>sessGit(-1)); g('ssSonraki',()=>sessGit(1));
   g('ssCik',sessCik); g('ssGeriAl',sessGeriAl); g('ssHAtla',sessHareketAtla);
-  g('ssBitir',()=>{const eksik=ex.some((x,j)=>setHedef(x[1])&&!exDone[j]);
-    if(eksik&&!confirm('Bazı hareketlerin setleri tamamlanmadı. Antrenmanı yine de bitir? Kayıtlı setler silinmez.'))return;sessBitir();});
+  g('ssBitir',sessBitirSor);
 }
 function dateShift(k,days){const d=new Date(k+'T00:00');d.setDate(d.getDate()+days);return d.toLocaleDateString('sv-SE');}
 /* ===== İLERLEME GÖRÜNÜMÜ =====
@@ -9521,7 +9602,9 @@ function adimAdaylari(){
     const atlandi=si>-1&&yok[si]&&yok[si].a==='skip';
     const biten=Object.values(exDone).filter(Boolean).length;
     if(agir&&!muaf&&!atlandi&&!sess.bitti){
-      if(sess.on||sess.bas)out.push({k:'ant',ik:'dambil',bas:'Antrenmanı sürdür',alt:gunBugun().title+' · '+biten+'/'+ex.length+' hareket',
+      const sst=Object.values(sess.s||{}).flat().map(x=>x.t).filter(Boolean).sort().pop();
+      if(sst&&nowMin()-hhmm(sst)>45)out.push({k:'ant',ik:'bayrak',bas:'Antrenmanı bitirmeyi unuttun',alt:'Son set '+sst+' · '+biten+'/'+ex.length+' hareket',d:'Bitir',f:()=>sessBitirSor(),d2:'Sürdür',f2:()=>sessBaslat()});
+      else if(sess.on||sess.bas)out.push({k:'ant',ik:'dambil',bas:'Antrenmanı sürdür',alt:gunBugun().title+' · '+biten+'/'+ex.length+' hareket',
         d:'Sürdür',f:()=>sessBaslat()});
       else if(si>-1&&nowMin()>=hhmm(SLOTS[si][0])-30&&nowMin()<hhmm(SLOTS[si][1])+120)out.push({k:'ant',ik:'dambil',bas:'Antrenman zamanı',
         alt:gunBugun().title+' · '+ex.length+' hareket',d:'Başlat',f:()=>sessBaslat(),

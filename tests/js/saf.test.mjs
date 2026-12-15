@@ -87,3 +87,14 @@ test('iki seans kuralı: seansHazir',()=>{
   assert.equal(S.seansHazir([t(35,12),t(35,12),t(35,12,'temiz')],r,40),false,'reçetenin altında');
   assert.equal(S.seansHazir([],r,40),false);
 });
+
+const D=new Function(html.slice(a,b)+';return {dinlenVarsayilan,sonrakiHareket,bitisSaati};')();
+test('dinlenme süresi hareketin türüne göre',()=>{
+  for(const [ad,sn] of [['Hack squat',150],['Leg press',150],['Romanian deadlift (RDL)',150],['Chest-supported row',150],['Leg curl (yatarak)',75],['Leg extension',75],['Standing calf raise',75],['Tek kol cable triceps extension (taraf başına)',75],['Dead bug (taraf başına)',60],['Pallof press (taraf başına)',60],['Reverse pec deck',75]])assert.equal(D.dinlenVarsayilan(ad),sn,ad);
+});
+test('sıradaki hareket: önce ilerisi, sonra geride kalan',()=>{
+  assert.equal(D.sonrakiHareket([true,true,true],0),1);assert.equal(D.sonrakiHareket([true,false,false],2),0);assert.equal(D.sonrakiHareket([false,true,false],1),-1);assert.equal(D.sonrakiHareket([false,false],0),-1);
+});
+test('unutulan bitirme son setin saatini yazar',()=>{
+  const s={0:[{t:'18:24'},{t:'19:20'}],1:[{t:'18:50'}]};assert.equal(D.bitisSaati(s,'21:43'),'19:20');assert.equal(D.bitisSaati(s,'19:30'),'19:30');assert.equal(D.bitisSaati({},'10:00'),'10:00');
+});
