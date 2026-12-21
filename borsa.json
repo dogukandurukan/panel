@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 18:54",
+  "updated": "2026-12-21 09:00",
   "sinyaller": [
     {
       "code": "AAPL",
@@ -197,7 +197,7 @@
     }
   ],
   "sinyalTarama": {
-    "bist": 36,
+    "bist": 35,
     "abd": 5,
     "bulunan": 8
   },
@@ -267,38 +267,6 @@
       }
     },
     {
-      "code": "TUPRS",
-      "price": "347.50",
-      "chg": "+5.86%",
-      "avg1w": "328.95",
-      "avg1m": "329.79",
-      "hist": [361.75, 368.75, 374.0, 395.5, 395.25, 406.75, 400.5, 373.75, 380.0, 380.75, 396.0, 400.25, 402.75, 392.25, 391.0, 388.5, 394.25, 394.5, 414.25, 416.75, 413.5, 415.75, 412.5, 401.75, 412.0, 417.25, 414.75, 397.0, 411.0, 410.75, 406.0, 398.25, 383.25, 376.25, 387.0, 377.0, 391.25, 379.25, 379.75, 392.25, 386.25, 384.75, 385.75, 391.0, 384.5, 375.5, 356.75, 362.0, 359.25, 352.25, 360.75, 364.5, 361.5, 355.0, 343.5, 337.0, 338.25, 343.25, 331.75, 337.5, 332.25, 331.25, 348.5, 357.0, 359.0, 356.0, 345.25, 345.75, 334.75, 322.75, 324.0, 320.0, 318.0, 323.25, 330.0, 332.0, 346.75, 352.25, 326.5, 334.75, 332.5, 330.0, 338.25, 332.25, 317.5, 323.25, 321.0, 324.75, 328.25, 347.5],
-      "histD": ["08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18"],
-      "ind": {
-        "ma": "MA20 üstünde",
-        "rsiTxt": "nötr",
-        "rsi": 56.2,
-        "volat": 3.4,
-        "volRatio": 1.25
-      },
-      "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": 0,
-        "olaylar": [],
-        "kisa": [],
-        "trend": "yatay",
-        "rsi": 56.2,
-        "destek": 317.5,
-        "direnc": 352.25,
-        "senaryo": {
-          "yukari": "352.25 üstünde kapanış yükselişi teyit eder",
-          "asagi": "317.50 altında kapanış zayıflık işareti"
-        },
-        "ozet": "Trend yatay"
-      }
-    },
-    {
       "code": "HEKTS",
       "price": "1.47",
       "chg": "+3.52%",
@@ -364,6 +332,38 @@
           "asagi": "1.68 altında kapanış zayıflık işareti"
         },
         "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
+      }
+    },
+    {
+      "code": "SMRTG",
+      "price": "3.32",
+      "chg": "+1.84%",
+      "avg1w": "3.31",
+      "avg1m": "3.66",
+      "hist": [10.55, 10.47, 9.79, 9.85, 9.91, 9.81, 10.22, 10.1, 10.31, 10.06, 10.14, 10.31, 10.2, 9.99, 9.0, 8.54, 8.85, 8.45, 8.42, 8.46, 8.35, 8.0, 8.25, 7.43, 6.69, 6.03, 5.43, 5.56, 5.44, 4.9, 5.39, 5.03, 4.92, 4.72, 5.13, 5.32, 5.06, 5.01, 4.82, 4.85, 5.03, 4.81, 4.68, 4.6, 4.58, 4.3, 4.04, 4.11, 3.98, 3.9, 3.79, 4.03, 3.89, 3.83, 3.58, 3.5, 3.82, 3.8, 3.9, 4.05, 4.45, 4.16, 4.17, 4.28, 4.31, 4.39, 4.55, 4.27, 4.22, 4.06, 4.08, 3.97, 3.85, 3.99, 4.01, 3.9, 4.05, 3.91, 3.79, 3.8, 3.42, 3.33, 3.39, 3.36, 3.35, 3.38, 3.35, 3.23, 3.26, 3.32],
+      "histD": ["08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18"],
+      "ind": {
+        "ma": "MA20 & MA50 altında (aşağı eğilim)",
+        "rsiTxt": "nötr",
+        "rsi": 34.4,
+        "volat": 3.4,
+        "volRatio": 0.62
+      },
+      "teknik": {
+        "durum": "notr",
+        "ad": "nötr",
+        "puan": -1,
+        "olaylar": [],
+        "kisa": [],
+        "trend": "düşüş",
+        "rsi": 34.4,
+        "destek": 3.23,
+        "direnc": 4.08,
+        "senaryo": {
+          "yukari": "4.08 üstünde kapanış yükselişi teyit eder",
+          "asagi": "3.23 altında kapanış zayıflık işareti"
+        },
+        "ozet": "Trend düşüş"
       }
     }
   ],
@@ -676,19 +676,19 @@
     },
     {
       "code": "BZ=F",
-      "price": "87.80",
-      "chg": "-2.07%",
-      "avg1w": "86.32",
-      "avg1m": "90.60",
+      "price": "87.86",
+      "chg": "-2.40%",
+      "avg1w": "87.38",
+      "avg1m": "90.51",
       "name": "Brent",
-      "hist": [87.07, 88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 84.77, 84.78, 83.17, 86.18, 89.66, 87.8],
-      "histD": ["08-13", "08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18"],
+      "hist": [88.52, 90.87, 91.02, 91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 84.77, 84.78, 83.17, 86.18, 89.66, 90.02, 87.86],
+      "histD": ["08-14", "08-17", "08-18", "08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
         "rsi": 42.2,
-        "volat": 2.5,
-        "volRatio": 1.41
+        "volat": 2.6,
+        "volRatio": 0.09
       },
       "teknik": {
         "durum": "notr",
@@ -709,8 +709,8 @@
     }
   ],
   "gold": {
-    "price": "6,073.76",
-    "chg": "-1.60%"
+    "price": "6,078.97",
+    "chg": "+0.00%"
   },
   "news": [
     {
@@ -722,88 +722,98 @@
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYy1iSnJDa2NSQ0dmelBoalFXSzRiRnRZR21TeWh1c2U5eFhab1dqSnJnbDE0Yzc1ajZkeWp3WjNzNlFIcDNsbEhYSWV6VktmaUpudktYeTBnMWRCd2x5ZkVYNHNxLVJVR1RUUWVycVZvR0dUejZBTHVSOG81ckd0MWZhYkNSTHpwSEl3Y3ZtS3gwMTFyN1B2VHFWbzItS2xF?oc=5"
     },
     {
-      "t": "⚪ Fitch Ratings, Vestel Elektronik (VESTL) kredi derecelendirme notunu açıkladı  (Rota Borsa)",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRWpqYjJ6Nkd0TERYdVZ3b2VoRmFQQjNjMTB2aDlSTnA5SHA3dllOTTNXODZoMDUyYVMwMXpSTXM3Tm1lUE1hY2Z5OHN4Z2ZPWllxcXRpc0ZwNy1kOWhKZzlhQURQUXZGaTBjY0lkLTRhd3JjQV83S3hRS3lDVVZZWmJtTXR2YS1jZGhncUxIR3FPSnZWZGVTT3g5UXdSd3Qz?oc=5"
+      "t": "⚪ VESTL Hisse Senedi Fiyatı ve Grafiği - Vestel Elektronik Sanayi ve Ticaret A.Ş.  (Sanayi Gazetesi)",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPampoRml5OTc2MkNneTZWVlhtSzlVeDBQcWhqRlJ4NWN4YXZlVVRYOEFtdEJSVHZ1MkRLUmU3QkdaZ3g1UG5iTHEyMUxIUkxKQmd1d0VEOXlndlBQUFdqV2xiTDlQZTRTbUl0Z3VMeWNYQ1BKbHQyZ1hxZTZxX0s4YnZlNXZTcWs3VG8xLTJIQTBPN1U?oc=5"
     },
     {
-      "t": "🟢 Borsa 11 bin puanı aşarken Tüpraş (TUPRS) güçlü yükseldi  (Paratic Haber)",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOX1E4Y2JGMDFwQ3MwamFCejUwc2ZSTTJIeDZ5OVJCb1U2WE93UUNxTUVOdUVEUmRNb1ZNc3RJYk9aMjk3ZlNrTzhaeDhwbGN1enJKcURFSWJKOFlEb0s4aFBFTVN0ZkJfeG1GWF9GRElCalFlaWdxcjRMVmEzdS0tdA?oc=5"
+      "t": "🟢 Astor Enerji, Trench Group ile 63,5 milyon Euro’luk anlaşma imzaladı  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNREVyX1lidkpUa1U1ZEZ3SERDYnFMZTJtbGlhSVVCVXl5NTVvamE3ZmVvcUZSOUxNLWRoTEdQZ2FYRlB0dDJabHBTN1haZk00cFlBQjJfLVBhdENZalBvTURhQmtXSUkwNjZxQ3l3anowRDVIbF95VnpjbG9IcXY3YklXQzdiYnpoZTlBdnYzUQ?oc=5"
+    },
+    {
+      "t": "⚪ Astor Enerji'den Borsa İstanbul'a başvuru: Yıldız Pazar ve BIST 30'da kalmak istiyor  (Foreks.com)",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNdVJ4SkJKYnZPSERTdzRWRUh5LUZ2SW5lMktOT0dyNVZfSFo3dU5SQVQ2eERwZVZucTdFYlpJSFR6R3JTc3N0YTBwZzN0b3B5bjNnOVhYNUdYZ1hBZ2pFcGgydHF2clJtVlNpVVl0b1AwWTZiTEtRcW9YS0dfQ3FpUWgxZ01ESExnVk0xU25aYlRUQWpuSm5xNkM4NEhjZ2R1ZE8zeXBqS0FZOUVXNkx1dUNTWVNuVmVyRTdCSWgyX25uTjhIMkpLTTcxN01WeEJsTjNIejRiWkNKMk0zNmJXZkJreXRJalpKNGt5TEVvT0JNeHN5UGlR?oc=5"
+    },
+    {
+      "t": "⚪ ASTOR Enerji (ASTOR) BIST 30 Endeksinden Çıkarılıyor: Şirketten Yeniden Değerlendirme Başvurusu  (Howl.link)",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE02aGUwQTJUWVlsdkI5RllMSlJRVHRmZ0pPdzZRV2NoYjRDYWljS0dEX1A0dEo1WTFMVjZN?oc=5"
     }
   ],
   "world": [
     {
-      "t": "🌍 Tens of thousands of Hezbollah supporters stage mass protest in central Beirut  (BBC World)",
-      "link": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss"
+      "t": "🌍 Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says  (BBC World)",
+      "link": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss"
     },
     {
       "t": "🌍 Kenya’s Ogiek people accuse scientists of ‘robbery’ over study on self-medicating elephants  (Guardian World)",
       "link": "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research"
     },
     {
-      "t": "🌍 Cuba warns against US invasion: Will Trump topple its communist government?  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/news/2026/12/20/cuba-warns-against-us-invasion-will-trump-topple-its-communist-government?traffic_source=rss"
+      "t": "🌍 Judge gets emotional freeing man wrongly jailed for 16 years  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/21/judge-gets-emotional-freeing-man-wrongly-jailed-for-16-years?traffic_source=rss"
     },
     {
-      "t": "🌍 Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine  (NPR World)",
-      "link": "https://www.npr.org/2026/12/20/g-s1-160583/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine"
+      "t": "🌍 Hunger and child malnutrition worsening in Haiti, aid worker warns  (NPR World)",
+      "link": "https://www.npr.org/2026/12/20/nx-s1-6040029/hunger-and-child-malnutrition-worsening-in-haiti-aid-worker-warns"
     },
     {
-      "t": "🌍 Jordan executes nine people convicted of terrorism offences  (Euronews)",
-      "link": "https://www.euronews.com/2026/12/20/jordan-executes-nine-people-convicted-of-terrorism-offences"
+      "t": "🌍 Death toll in coastal town in western Ecuador battered by El Niño rises to 19 as more victims are located  (Euronews)",
+      "link": "https://www.euronews.com/2026/12/21/death-toll-in-coastal-town-in-western-ecuador-battered-by-el-nino-rises-to-19-as-more-vict"
     },
     {
-      "t": "🌍 Companies exploit lack of labor rights for remote workers in Pakistan  (DW)",
-      "link": "https://www.dw.com/en/companies-exploit-lack-of-labor-rights-for-remote-workers-in-pakistan/a-80253549?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 Ukrainian Holodomor survivor, 102, remembers losing family to famine  (DW)",
+      "link": "https://www.dw.com/en/ukrainian-holodomor-survivor-102-remembers-losing-family-to-famine/a-80266975?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 İran'da enerji tasarrufu kapsamında tüm kamu kurumları salı günü tatil edildi  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/iranda-enerji-tasarrufu-kapsaminda-tum-kamu-kurumlari-sali-gunu-tatil-edildi-967248.html"
+      "t": "🇹🇷 OSD'den \"Türkiye’nin 'Made in Europe' dışında bırakılmasının Gümrük Birliği'ne aykırı olduğu\" açıklaması  (AA)",
+      "link": "https://www.aa.com.tr/tr/ekonomi/osdden-turkiye-nin-made-in-europe-disinda-birakilmasinin-gumruk-birligine-aykiri-oldugu-aciklamasi/4165493"
     },
     {
-      "t": "🇹🇷 'Küba'da muhtemelen bir şeyler olacak' diyen Trump bir ABD işgali sinyali mi veriyor?  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/cw782pzdnm2eo?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Avengers: Doomsday, kötü eleştirilere rağmen gişe rekoru kırdı  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/avengers-doomsday-kotu-elestirilere-ragmen-gise-rekoru-kirdi-967282.html"
     },
     {
-      "t": "🇹🇷 Van'da meydana gelen 5,7 büyüklüğündeki depremde son durum  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/van-da-meydana-gelen-5-7-buyuklugundeki-depremde-son-durum-3936390"
+      "t": "🇹🇷 Made in EU nedir, Türkiye açısından ne anlama geliyor?  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/cmzx99xk0q3no?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Aksaray'da silahlı saldırı: Çocuk hayatını kaybetti, babası yaralandı  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/aksarayda-silahli-saldiri-cocuk-hayatini-kaybetti-babasi-yaralandi-1756461"
+      "t": "🇹🇷 Harun 12 yaşındaydı... 130 metrelik kuyudan kara haber geldi  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/son-dakika-haberi-harun-12-yasindaydi-130-metrelik-kuyudan-kara-haber-geldi-gaziantep-haberleri-3936536"
     },
     {
-      "t": "🇹🇷 Soykırımcı İsrail'in yardım girişini kısıtladığı Gazze'de bir bebek daha soğuktan hayatını kaybetti  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/soykirimci-israilin-yardim-girisini-kisitladigi-gazzede-bir-bebek-daha-soguktan-hayatini-kaybetti-967247.html"
+      "t": "🇹🇷 Yargı suçlu bulundu, cezası kedilere mama almak oldu  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/video-yargi-suclu-bulundu-cezasi-kedilere-mama-almak-oldu-1756499"
     },
     {
-      "t": "🇹🇷 İsrail'de Netanyahu destekli protestolar: Eisenkot'tan 'teslim olmayacağım' sözü  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/c51kk33klgrjo?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Bakan Işıkhan: Emekli aylıklarına refah payı teklifi en kısa sürede TBMM'ye sunulacak  (AA)",
+      "link": "https://www.aa.com.tr/tr/gundem/bakan-isikhan-emekli-ayliklarina-refah-payi-teklifi-en-kisa-surede-tbmmye-sunulacak/4165482"
     }
   ],
   "_teshis": {
     "dunya": [
-      "BBC World: 22 öğe / 2 alındı / 0 elendi | ilk: Tens of thousands of Hezbollah supporters stage mass protest",
+      "BBC World: 22 öğe / 2 alındı / 0 elendi | ilk: Fresh strikes on Putin's Crimean Bridge halt rail traffic, U",
       "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Kenya’s Ogiek people accuse scientists of ‘robbery’ over stu",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Cuba warns against US invasion: Will Trump topple its commun",
-      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Pope welcomes Christmas initiatives of Cuba prisoner release",
-      "Euronews: 50 öğe / 2 alındı / 1 elendi | ilk: Jordan executes nine people convicted of terrorism offences",
-      "DW: 11 öğe / 2 alındı / 0 elendi | ilk: Companies exploit lack of labor rights for remote workers in",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Judge gets emotional freeing man wrongly jailed for 16 years",
+      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Hunger and child malnutrition worsening in Haiti, aid worker",
+      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Death toll in coastal town in western Ecuador battered by El",
+      "DW: 12 öğe / 2 alındı / 0 elendi | ilk: Ukrainian Holodomor survivor, 102, remembers losing family t",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: İran'da enerji tasarrufu kapsamında tüm kamu kurumları salı ",
-      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: 'Küba'da muhtemelen bir şeyler olacak' diyen Trump bir ABD i",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Van'da meydana gelen 5,7 büyüklüğündeki depremde son durum",
-      "NTV: 20 öğe / 2 alındı / 1 elendi | ilk: Aksaray'da silahlı saldırı: Çocuk hayatını kaybetti, babası ",
-      "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
+      "AA: 30 öğe / 2 alındı / 0 elendi | ilk: OSD'den \"Türkiye’nin 'Made in Europe' dışında bırakılmasının",
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Avengers: Doomsday, kötü eleştirilere rağmen gişe rekoru kır",
+      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Made in EU nedir, Türkiye açısından ne anlama geliyor?",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Harun 12 yaşındaydı... 130 metrelik kuyudan kara haber geldi",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Yargı suçlu bulundu, cezası kedilere mama almak oldu",
+      "SONUÇ: 6 haber · veren: AA, BBC Türkçe, Habertürk, NTV, TRT Haber"
     ],
-    "hisse": "4 başlık geldi, 0 elendi",
+    "hisse": "6 başlık geldi, 0 elendi",
     "hisse_ham": [
       "Vestel’in (VESTL) kredi notu C’den CCC’ye yükseldi",
       "Fitch'ten Vestel (VESTL) kararı: Kredi notu yükseldi",
-      "Fitch Ratings, Vestel Elektronik (VESTL) kredi derecelendirme notunu a",
-      "Borsa 11 bin puanı aşarken Tüpraş (TUPRS) güçlü yükseldi"
+      "VESTL Hisse Senedi Fiyatı ve Grafiği - Vestel Elektronik Sanayi ve Tic",
+      "Astor Enerji, Trench Group ile 63,5 milyon Euro’luk anlaşma imzaladı",
+      "Astor Enerji'den Borsa İstanbul'a başvuru: Yıldız Pazar ve BIST 30'da ",
+      "ASTOR Enerji (ASTOR) BIST 30 Endeksinden Çıkarılıyor: Şirketten Yenide"
     ]
   }
 }
