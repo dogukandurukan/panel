@@ -1890,7 +1890,7 @@ function seansHazir(setler,r,taban){
    izolasyonda 60-90 sn, core'da 45-60 sn diyor. Eskiden hepsi 45 sn'ydi. */
 function dinlenVarsayilan(ad){
   const a=String(ad||'').toLocaleLowerCase('tr-TR');
-  if(/dead bug|pallof|plank/.test(a))return 60;
+  if(/dead bug|pallof|plank|diz çekme|bird dog|knee raise/.test(a))return 60;
   if(/curl|extension|raise|pushdown|fly|deck|pull-apart|skull/.test(a))return 75;
   if(/squat|press|deadlift|row|pulldown|barfiks|pull-up|thrust|lunge|dips|step-up/.test(a))return 150;
   return 75;
@@ -2020,12 +2020,20 @@ const WK={
    ['Lat pulldown (nötr tutuş)','3 × 8-12'],['Cable lateral raise','3 × 12-20'],['Reverse pec deck','3 × 12-20'],['EZ bar curl','3 × 8-12'],['Rope triceps pushdown','3 × 10-15']]},
  3:{title:'INTERVAL',run:true,kosu:'interval',ex:[]},
  4:{title:'LOWER B — Tek bacak + kalça',run:false,tip:'hafifBacak',ex:[['Destekli reverse lunge (bacak başına)','3 × 8-10'],['Leg extension','3 × 12-15'],['Hip thrust','3 × 8-12'],
-   ['Leg curl (oturarak)','3 × 10-15'],['Seated calf raise','3 × 12-20'],['Pallof press (taraf başına)','3 × 10-12'],['EZ bar curl','2 × 8-12'],['Rope triceps pushdown','2 × 10-15']]},
+   ['Leg curl (oturarak)','3 × 10-15'],['Seated calf raise','3 × 12-20'],['Diz çekme (dirsek destekli)','3 × 10-12'],['EZ bar curl','2 × 8-12'],['Rope triceps pushdown','2 × 10-15']]},
  5:{title:'UPPER B — Göğüs, sırt, omuz, kol',run:false,tip:'agir',ex:[['Incline DB press','3 × 8-12'],['Cable fly','3 × 12-15'],['Barfiks veya lat pulldown','3 × 8-12'],
    ['Seated cable row','3 × 10-12'],['Lateral raise','3 × 12-20'],['Reverse pec deck','3 × 12-20'],['Hammer curl','3 × 10-15'],['Tek kol cable triceps extension (taraf başına)','3 × 10-15']]},
  6:{title:'EASY RUN',run:true,kosu:'easy',ex:[]},
  0:{title:'DİNLENME',run:false,ex:[['Planlı antrenman yok','—'],['İsteğe bağlı rahat yürüyüş','—'],['Kısa mobilite','~10 dk']]}
 };
+/* Program içinde tek hareket değişimi. d:sess setleri hareket SIRASIYLA tuttuğu
+   için `ilk` tarihinden önceki günler eski hareketle okunur; yoksa geçmiş
+   setler yeni hareketin adına yazılmış görünürdü. */
+const PROG2_DEGISIM=[{ilk:'2026-12-25',yeni:'Diz çekme (dirsek destekli)',eski:['Pallof press (taraf başına)','3 × 10-12']}];
+function hareketTarihi(o,k){
+  const d=PROG2_DEGISIM.filter(x=>k<x.ilk);if(!d.length||!prog2Mi(k)||!(o.ex||[]).some(e=>d.some(x=>x.yeni===e[0])))return o;
+  return Object.assign({},o,{ex:o.ex.map(e=>{const x=d.find(y=>y.yeni===e[0]);return x?x.eski:e;})});
+}
 const prog2Mi=k=>k>=PROG2_BAS;
 const wkFor=k=>prog2Mi(k)?WK:WK_ESKI;
 /* Planın kaçıncı haftası (1'den). Pazartesi başlıyor. */
@@ -2176,6 +2184,7 @@ function gunProg(k){
   if(muafMi(k))return MUAF_GUN;
   let o=progEzme(k)||wkFor(k)[new Date(k+'T12:00:00').getDay()];
   if(o.kosu&&prog2Mi(k))o=kosuProgrami(o,k);
+  o=hareketTarihi(o,k);
   const n=gunNotu(o,k);if(n)o=Object.assign({},o,{not:n});
   return o;
 }
@@ -4103,6 +4112,8 @@ function restTick(){
 const HAREKET_BILGI=[
  /* v3 (14 Ara) yeni hareketler */
  [/^dead bug/i,'vc',['Sırt üstü, bel yere bastırılmış.','Karşı kol ve bacağı yavaşça uzat, beli kaldırmadan geri getir.','Nefesi tutma.'],['Plank']],
+ [/^diz çekme|^hanging knee raise/i,'vc',['Sırtını pede yasla, dirseklerin destekte, omuzların kulaklarından uzak.','Dizlerini göğsüne çekerken kalçanı hafifçe yukarı kıvır, başını öne bükme.','Sallanmadan 2-3 saniyede indir. Kolaylaşınca bacakları daha düz tut.'],['Bird dog','Pallof press']],
+ [/^bird dog/i,'vc',['Eller ve dizler yerde, sırt düz, bakış yerde.','Karşı kol ve bacağı uzat, kalçanı döndürme.','2 sn tut, yavaşça değiştir.'],[]],
  [/^pallof press/i,'mk',['Kablo göğüs hizasında, yana dön.','Tutamağı göğüsten öne it, gövde dönmesin.','2 sn tut, kontrollü geri.'],[]],
  [/^cable fly/i,'mk',['Kablolar omuz hizasının biraz üstünde, bir adım önde dur.','Dirsekler hafif bükük, kolları önde birleştir.','Göğüste gerilmeyi hissederek kontrollü aç.'],['Pec deck','DB fly']],
  [/^pec deck/i,'mk',['Koltuğu kollar göğüs hizasında olacak şekilde ayarla.','Kolları önde birleştir, kontrollü aç.'],[]],

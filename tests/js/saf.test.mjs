@@ -90,7 +90,7 @@ test('iki seans kuralı: seansHazir',()=>{
 
 const D=new Function(html.slice(a,b)+';return {dinlenVarsayilan,sonrakiHareket,bitisSaati};')();
 test('dinlenme süresi hareketin türüne göre',()=>{
-  for(const [ad,sn] of [['Hack squat',150],['Leg press',150],['Romanian deadlift (RDL)',150],['Chest-supported row',150],['Leg curl (yatarak)',75],['Leg extension',75],['Standing calf raise',75],['Tek kol cable triceps extension (taraf başına)',75],['Dead bug (taraf başına)',60],['Pallof press (taraf başına)',60],['Reverse pec deck',75]])assert.equal(D.dinlenVarsayilan(ad),sn,ad);
+  for(const [ad,sn] of [['Hack squat',150],['Leg press',150],['Romanian deadlift (RDL)',150],['Chest-supported row',150],['Leg curl (yatarak)',75],['Leg extension',75],['Standing calf raise',75],['Tek kol cable triceps extension (taraf başına)',75],['Dead bug (taraf başına)',60],['Pallof press (taraf başına)',60],['Diz çekme (dirsek destekli)',60],['Reverse pec deck',75]])assert.equal(D.dinlenVarsayilan(ad),sn,ad);
 });
 test('sıradaki hareket: önce ilerisi, sonra geride kalan',()=>{
   assert.equal(D.sonrakiHareket([true,true,true],0),1);assert.equal(D.sonrakiHareket([true,false,false],2),0);assert.equal(D.sonrakiHareket([false,true,false],1),-1);assert.equal(D.sonrakiHareket([false,false],0),-1);
