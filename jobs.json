@@ -1,9 +1,9 @@
 {
  "version": 2,
- "updated": "2026-12-24 15:07",
+ "updated": "2026-12-25 14:56",
  "ok": true,
  "count": 9,
- "pool": 18,
+ "pool": 20,
  "quota": {
   "tr": 3,
   "de": 3,
@@ -11,582 +11,6 @@
   "uk": 3
  },
  "items": [
-  {
-   "id": "df510dbb1c0c",
-   "title": "Senior Data & Analytics Engineer (m/f/d)",
-   "company": "Agilerobotsse",
-   "location": "Munich, Bavaria",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 2,
-   "rank": 0,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-data-analytics-engineer-munich-bavaria-375895",
-   "publication_date": "2026-12-24",
-   "fit_score": 92,
-   "fit_reason": "rol primary +30; konum +10; beceri 9×5 +30; kıdem senior +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Power BI",
-    "Microsoft Fabric",
-    "ETL",
-    "Databricks",
-    "PySpark",
-    "DAX",
-    "Snowflake"
-   ],
-   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
-   "seniority": "senior",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 16,
-    "pipeline": 22,
-    "business": 4
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "At Agile Robots, we are bridging the gap between AI and robotics. As a Senior Data & Analytics Engineer in our Group BI Function, you will build and own the automated data foundation that powers leadership reporting, financial controlling, and enterprise AI us",
-   "keywords": [
-    "enterprise",
-    "dashboard",
-    "pipeline",
-    "data quality",
-    "governance",
-    "cost",
-    "anomaly",
-    "finance",
-    "supply chain",
-    "stakeholder",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-data-analytics-engineer-munich-bavaria-375895",
-   "skills": [
-    "sql",
-    "python",
-    "power bi",
-    "microsoft fabric",
-    "etl",
-    "databricks",
-    "pyspark",
-    "dax",
-    "snowflake"
-   ],
-   "score": 92,
-   "posted": "2026-12-24",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "9cdaaf24145b",
-   "title": "Application Software Engineer, Data & Analytics (f/m/d)",
-   "company": "isaraerospace",
-   "location": "Parsdorf, Bavaria",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 2,
-   "rank": 1,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/application-software-engineer-data-analytics-parsdorf-bavaria-70139",
-   "publication_date": "2026-12-24",
-   "fit_score": 77,
-   "fit_reason": "rol primary +30; konum +10; beceri 3×5 +15; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "Azure",
-    "Databricks",
-    "Snowflake"
-   ],
-   "location_reason": "Arbeitnow konumu 'Parsdorf, Bavaria'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 1,
-    "bi": 2,
-    "pipeline": 6,
-    "business": 0
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "Mission Brief Our Data Platform consolidates structured and unstructured test, flight, and process data from across the company, so that engineering, analysis, and launch teams can make data-driven decisions from one place. As Application Software Engineer on ",
-   "keywords": [
-    "real-time",
-    "dashboard",
-    "finance"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/application-software-engineer-data-analytics-parsdorf-bavaria-70139",
-   "skills": [
-    "azure",
-    "databricks",
-    "snowflake"
-   ],
-   "score": 77,
-   "posted": "2026-12-24",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "5f864da92c40",
-   "title": "Manager Data & Analytics (f/m/d)",
-   "company": "isaraerospace",
-   "location": "Parsdorf, Bavaria",
-   "country": "DE",
-   "market": "international",
-   "bucket": "de",
-   "label": "DE",
-   "tier": 2,
-   "rank": 2,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/manager-data-analytics-parsdorf-bavaria-421196",
-   "publication_date": "2026-12-24",
-   "fit_score": 69,
-   "fit_reason": "rol primary +30; konum +10; beceri 4×5 +20; kıdem manager -8; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Azure",
-    "ETL"
-   ],
-   "location_reason": "Arbeitnow konumu 'Parsdorf, Bavaria'",
-   "seniority": "manager",
-   "focus": "bi",
-   "focus_scores": {
-    "ml": 1,
-    "bi": 4,
-    "pipeline": 4,
-    "business": 0
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "Mission Brief The team behind our data infrastructure and analytical tools decides how quickly the company can learn from a test campaign - and whether it can trust what it learns. As Manager, Data & Analytics you lead the team responsible for the data infrast",
-   "keywords": [
-    "scalab",
-    "pipeline",
-    "dashboard",
-    "real-time",
-    "finance"
-   ],
-   "url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/manager-data-analytics-parsdorf-bavaria-421196",
-   "skills": [
-    "sql",
-    "python",
-    "azure",
-    "etl"
-   ],
-   "score": 69,
-   "posted": "2026-12-24",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "0c7694f1d1a7",
-   "title": "Data Analyst",
-   "company": "Nebius",
-   "location": "Amsterdam",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 0,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/nebius/data-analyst-amsterdam-353130",
-   "publication_date": "2026-12-23",
-   "fit_score": 94,
-   "fit_reason": "rol primary +30; konum +12; beceri 9×5 +30; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Power BI",
-    "Tableau",
-    "ETL",
-    "Airflow",
-    "PostgreSQL",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Amsterdam'",
-   "seniority": "mid",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 2,
-    "bi": 7,
-    "pipeline": 6,
-    "business": 20
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost",
-   "keywords": [
-    "enterprise",
-    "cost",
-    "optimization",
-    "finance",
-    "stakeholder",
-    "forecast",
-    "pipeline",
-    "data quality"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/nebius/data-analyst-amsterdam-353130",
-   "skills": [
-    "sql",
-    "python",
-    "power bi",
-    "tableau",
-    "etl",
-    "airflow",
-    "postgresql",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 94,
-   "posted": "2026-12-23",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "e7ea3b76a2ea",
-   "title": "Analytics Engineer",
-   "company": "Eichholtz",
-   "location": "Noordwijkerhout, Zuid-Holland, Nederland",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 1,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/eichholtz/analytics-engineer-noordwijkerhout-426990",
-   "publication_date": "2026-12-23",
-   "fit_score": 79,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Power BI"
-   ],
-   "location_reason": "Arbeitnow konumu 'Noordwijkerhout, Zuid-Holland, Nederland'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 3,
-    "bi": 4,
-    "pipeline": 10,
-    "business": 2
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "Eichholtz is an international luxury interior brand with a growing ambition in data, automation and artificial intelligence. We are looking for a pragmatic and ambitious Analytics Engineer who wants to help take our data and AI capabilities to the next level. ",
-   "keywords": [
-    "automation",
-    "pipeline",
-    "scalab",
-    "e-commerce",
-    "data quality",
-    "governance",
-    "finance",
-    "stakeholder"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/eichholtz/analytics-engineer-noordwijkerhout-426990",
-   "skills": [
-    "sql",
-    "python",
-    "power bi"
-   ],
-   "score": 79,
-   "posted": "2026-12-23",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "7b2b9b3065cd",
-   "title": "Analytics Engineer",
-   "company": "BridgeFund",
-   "location": "Amsterdam, Noord-Holland, Nederland",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 2,
-   "reserve": false,
-   "is_new": false,
-   "first_seen": "2026-12-19",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/analytics-engineer-amsterdam-243526",
-   "publication_date": "2026-12-19",
-   "fit_score": 88,
-   "fit_reason": "rol primary +30; konum +12; beceri 6×5 +30; kıdem mid +5; tazelik +4",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Databricks",
-    "PySpark",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Amsterdam, Noord-Holland, Nederland'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 2,
-    "bi": 3,
-    "pipeline": 16,
-    "business": 5
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "Are you ready to turn complex raw data into a trusted foundation for an entire company? As our Analytics Engineer , you’ll build and maintain the core data models that power analytics, reporting, and data science across BridgeFund. Your role As an Analytics En",
-   "keywords": [
-    "pipeline",
-    "stakeholder",
-    "data quality",
-    "dashboard"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/analytics-engineer-amsterdam-243526",
-   "skills": [
-    "sql",
-    "python",
-    "databricks",
-    "pyspark",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 88,
-   "posted": "2026-12-19",
-   "days": 5,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "50c73842e70b",
-   "title": "Data Analyst",
-   "company": "Schonfeld",
-   "location": "London",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 0,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/schonfeld/data-analyst-london-5832",
-   "publication_date": "2026-12-24",
-   "fit_score": 94,
-   "fit_reason": "rol primary +30; konum +12; beceri 8×5 +30; kıdem mid +5; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Power BI",
-    "Tableau",
-    "Airflow",
-    "PySpark",
-    "Snowflake",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
-   "seniority": "mid",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 7,
-    "pipeline": 4,
-    "business": 12
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "About Investment Sciences Investment Sciences aims to be one of the industry’s leading quantitative investment teams. Our mission is to understand investing more deeply and comprehensively than any other market participant. We build that understanding through ",
-   "keywords": [
-    "cost",
-    "governance",
-    "pipeline",
-    "dashboard",
-    "finance",
-    "data quality",
-    "stakeholder"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/schonfeld/data-analyst-london-5832",
-   "skills": [
-    "sql",
-    "python",
-    "power bi",
-    "tableau",
-    "airflow",
-    "pyspark",
-    "snowflake",
-    "dbt"
-   ],
-   "score": 94,
-   "posted": "2026-12-24",
-   "days": 0,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "52a5b26d1c62",
-   "title": "Analytics Engineering Manager",
-   "company": "Deliveroo",
-   "location": "London",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 1,
-   "reserve": false,
-   "is_new": true,
-   "first_seen": "2026-12-24",
-   "workplace_type": "hybrid",
-   "source": "Arbeitnow",
-   "also_on": [
-    "Arbeitnow"
-   ],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/analytics-engineering-manager-london-24615",
-   "publication_date": "2026-12-23",
-   "fit_score": 64,
-   "fit_reason": "rol primary +30; konum +12; beceri 2×5 +10; kıdem manager -8; tazelik +10",
-   "matched_skills": [
-    "SQL",
-    "Python"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
-   "seniority": "manager",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 1,
-    "bi": 2,
-    "pipeline": 4,
-    "business": 7
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "Our Global Structure Deliveroo is now part of DoorDash, bringing together teams with even greater reach, scale, and ambition. Depending on your role, you may collaborate with teammates, systems, and leaders across DoorDash and Wolt. Together, we’re unlocking n",
-   "keywords": [
-    "pipeline",
-    "stakeholder",
-    "experimentation",
-    "data quality",
-    "e-commerce",
-    "retail",
-    "automation"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/deliveroo/analytics-engineering-manager-london-24615",
-   "skills": [
-    "sql",
-    "python"
-   ],
-   "score": 64,
-   "posted": "2026-12-23",
-   "days": 1,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "27413e6322fc",
-   "title": "Senior Data Engineer",
-   "company": "Moneybox",
-   "location": "London",
-   "country": "UK",
-   "market": "international",
-   "bucket": "uk",
-   "label": "UK",
-   "tier": 1,
-   "rank": 2,
-   "reserve": false,
-   "is_new": false,
-   "first_seen": "2026-12-23",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/moneybox/senior-data-engineer-london-192408",
-   "publication_date": "2026-12-22",
-   "fit_score": 91,
-   "fit_reason": "rol primary +30; konum +12; beceri 6×5 +30; kıdem senior +5; tazelik +7",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Azure",
-    "ETL",
-    "Databricks",
-    "PySpark"
-   ],
-   "location_reason": "Arbeitnow konumu 'London'",
-   "seniority": "senior",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 0,
-    "pipeline": 20,
-    "business": 3
-   },
-   "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "About Moneybox At Moneybox, our mission is to give everyone the means to get more out of life. We're guided by our belief that wealth isn't about the money, it's about the means to more - more freedom, opportunities, possibilities, and peace of mind. Moneybox ",
-   "keywords": [
-    "scalab",
-    "pipeline",
-    "data quality",
-    "cost",
-    "stakeholder"
-   ],
-   "url": "https://www.arbeitnow.co.uk/jobs/companies/moneybox/senior-data-engineer-london-192408",
-   "skills": [
-    "sql",
-    "python",
-    "azure",
-    "etl",
-    "databricks",
-    "pyspark"
-   ],
-   "score": 91,
-   "posted": "2026-12-22",
-   "days": 2,
-   "remote": false,
-   "german": false
-  }
- ],
- "reserve": [
   {
    "id": "19d41e7a1598",
    "title": "Senior Data Engineer - Modern Data Platform & AI (all genders) | Berlin, hybrid or remote",
@@ -597,8 +21,8 @@
    "bucket": "de",
    "label": "DE",
    "tier": 1,
-   "rank": 3,
-   "reserve": true,
+   "rank": 0,
+   "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-23",
    "workplace_type": "remote",
@@ -628,7 +52,7 @@
     "business": 6
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Responsibilities With a mission to empower 15.6 million house owners across Germany and the broader DACH region, we at Aroundhome are building a platform where every strategic decision is powered by data. We're a team of around 250 people, and to accelerate ou",
    "keywords": [
     "stakeholder",
@@ -653,7 +77,7 @@
    ],
    "score": 96,
    "posted": "2026-12-22",
-   "days": 2,
+   "days": 3,
    "remote": true,
    "german": false
   },
@@ -667,8 +91,8 @@
    "bucket": "de",
    "label": "DE",
    "tier": 1,
-   "rank": 4,
-   "reserve": true,
+   "rank": 1,
+   "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-23",
    "workplace_type": "onsite",
@@ -692,7 +116,7 @@
     "business": 4
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Why voize? Because we're more than just a job! voize is the voice-based agentic operating system for care. Nurses speak, and voize documents, plans and takes work off their plate, so they get time back for the people they care for . More than 200,000 nurses al",
    "keywords": [
     "experimentation",
@@ -707,7 +131,7 @@
    ],
    "score": 74,
    "posted": "2026-12-22",
-   "days": 2,
+   "days": 3,
    "remote": false,
    "german": false
   },
@@ -721,8 +145,8 @@
    "bucket": "de",
    "label": "DE",
    "tier": 1,
-   "rank": 5,
-   "reserve": true,
+   "rank": 2,
+   "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-22",
    "workplace_type": "onsite",
@@ -747,7 +171,7 @@
     "business": 4
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Company Description We are seeking a technically skilled and passionate Expert Data Scientist with expertise in advanced machine learning methods to join our international and dynamic Data Science department at AUTO1 Group Technology. AUTO1 Group is Europe's l",
    "keywords": [
     "retail",
@@ -763,7 +187,579 @@
    ],
    "score": 56,
    "posted": "2026-12-22",
+   "days": 3,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "0c7694f1d1a7",
+   "title": "Data Analyst",
+   "company": "Nebius",
+   "location": "Amsterdam",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 0,
+   "reserve": false,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/nebius/data-analyst-amsterdam-353130",
+   "publication_date": "2026-12-23",
+   "fit_score": 91,
+   "fit_reason": "rol primary +30; konum +12; beceri 9×5 +30; kıdem mid +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Tableau",
+    "ETL",
+    "Airflow",
+    "PostgreSQL",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam'",
+   "seniority": "mid",
+   "focus": "business",
+   "focus_scores": {
+    "ml": 2,
+    "bi": 7,
+    "pipeline": 6,
+    "business": 20
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost",
+   "keywords": [
+    "enterprise",
+    "cost",
+    "optimization",
+    "finance",
+    "stakeholder",
+    "forecast",
+    "pipeline",
+    "data quality"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/nebius/data-analyst-amsterdam-353130",
+   "skills": [
+    "sql",
+    "python",
+    "power bi",
+    "tableau",
+    "etl",
+    "airflow",
+    "postgresql",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 91,
+   "posted": "2026-12-23",
    "days": 2,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "7b2b9b3065cd",
+   "title": "Analytics Engineer",
+   "company": "BridgeFund",
+   "location": "Amsterdam, Noord-Holland, Nederland",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 1,
+   "reserve": false,
+   "is_new": false,
+   "first_seen": "2026-12-19",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/analytics-engineer-amsterdam-243526",
+   "publication_date": "2026-12-19",
+   "fit_score": 88,
+   "fit_reason": "rol primary +30; konum +12; beceri 6×5 +30; kıdem mid +5; tazelik +4",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Databricks",
+    "PySpark",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam, Noord-Holland, Nederland'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 2,
+    "bi": 3,
+    "pipeline": 16,
+    "business": 5
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Are you ready to turn complex raw data into a trusted foundation for an entire company? As our Analytics Engineer , you’ll build and maintain the core data models that power analytics, reporting, and data science across BridgeFund. Your role As an Analytics En",
+   "keywords": [
+    "pipeline",
+    "stakeholder",
+    "data quality",
+    "dashboard"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/analytics-engineer-amsterdam-243526",
+   "skills": [
+    "sql",
+    "python",
+    "databricks",
+    "pyspark",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 88,
+   "posted": "2026-12-19",
+   "days": 6,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "e7ea3b76a2ea",
+   "title": "Analytics Engineer",
+   "company": "Eichholtz",
+   "location": "Noordwijkerhout, Zuid-Holland, Nederland",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 2,
+   "reserve": false,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/eichholtz/analytics-engineer-noordwijkerhout-426990",
+   "publication_date": "2026-12-23",
+   "fit_score": 76,
+   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +7",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI"
+   ],
+   "location_reason": "Arbeitnow konumu 'Noordwijkerhout, Zuid-Holland, Nederland'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 3,
+    "bi": 4,
+    "pipeline": 10,
+    "business": 2
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Eichholtz is an international luxury interior brand with a growing ambition in data, automation and artificial intelligence. We are looking for a pragmatic and ambitious Analytics Engineer who wants to help take our data and AI capabilities to the next level. ",
+   "keywords": [
+    "automation",
+    "pipeline",
+    "scalab",
+    "e-commerce",
+    "data quality",
+    "governance",
+    "finance",
+    "stakeholder"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/eichholtz/analytics-engineer-noordwijkerhout-426990",
+   "skills": [
+    "sql",
+    "python",
+    "power bi"
+   ],
+   "score": 76,
+   "posted": "2026-12-23",
+   "days": 2,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "3093ba97aa2c",
+   "title": "Senior Data Engineer",
+   "company": "Accurx",
+   "location": "London (Shoreditch)",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 0,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-25",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/accurx/senior-data-engineer-london-12139",
+   "publication_date": "2026-12-25",
+   "fit_score": 94,
+   "fit_reason": "rol primary +30; konum +12; beceri 6×5 +30; kıdem senior +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Azure",
+    "ETL",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'London (Shoreditch)'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 5,
+    "bi": 0,
+    "pipeline": 21,
+    "business": 6
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "💬 Accurx is where conversations happen with and about patients. For decades, the NHS has struggled with fragmented systems that make simple tasks feel impossible. We’re changing that by building a single, system-wide platform that connects everyone through com",
+   "keywords": [
+    "real-time",
+    "pipeline",
+    "governance",
+    "stakeholder",
+    "finance",
+    "startup"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/accurx/senior-data-engineer-london-12139",
+   "skills": [
+    "sql",
+    "python",
+    "azure",
+    "etl",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 94,
+   "posted": "2026-12-25",
+   "days": 0,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "ffeeae42a3f1",
+   "title": "Data Analyst",
+   "company": "Sensor Tower",
+   "location": "London, UK",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 1,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-25",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/sensor-tower/data-analyst-london-177023",
+   "publication_date": "2026-12-25",
+   "fit_score": 84,
+   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Tableau",
+    "PySpark"
+   ],
+   "location_reason": "Arbeitnow konumu 'London, UK'",
+   "seniority": "mid",
+   "focus": "business",
+   "focus_scores": {
+    "ml": 6,
+    "bi": 5,
+    "pipeline": 3,
+    "business": 15
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Sensor Tower’s digital intelligence platform provides unparalleled insight into market trends, advertising, competitor’s strategies, and consumer/user audience across mobile, web, and gaming. Sensor Tower’s insights are trusted by more than 2,500 enterprises w",
+   "keywords": [
+    "enterprise",
+    "retail",
+    "finance",
+    "data quality",
+    "stakeholder",
+    "root cause",
+    "pipeline",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/sensor-tower/data-analyst-london-177023",
+   "skills": [
+    "sql",
+    "python",
+    "tableau",
+    "pyspark"
+   ],
+   "score": 84,
+   "posted": "2026-12-25",
+   "days": 0,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "05c55ea63e75",
+   "title": "Senior Analytics Engineer I",
+   "company": "Legal Counsel - 12 month FTC at Rightmove Greenhouse",
+   "location": "London",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 2,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-25",
+   "workplace_type": "hybrid",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/legal-counsel-12-month-ftc-at-rightmove-greenhouse/senior-analytics-engineer-i-london-363637",
+   "publication_date": "2026-12-24",
+   "fit_score": 77,
+   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem senior -5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Airflow",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'London'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 2,
+    "bi": 8,
+    "pipeline": 16,
+    "business": 5
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Our vision is to give everyone the belief they can make their move. We aim to make moving simpler, by giving everyone the best place to turn to and return to for access to the tools, expertise, trust, and belief to make it happen. We’re home to the UK’s larges",
+   "keywords": [
+    "governance",
+    "scalab",
+    "self-service",
+    "cost",
+    "pipeline",
+    "stakeholder",
+    "dashboard"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/legal-counsel-12-month-ftc-at-rightmove-greenhouse/senior-analytics-engineer-i-london-363637",
+   "skills": [
+    "sql",
+    "python",
+    "airflow",
+    "dbt"
+   ],
+   "score": 77,
+   "posted": "2026-12-24",
+   "days": 1,
+   "remote": false,
+   "german": false
+  }
+ ],
+ "reserve": [
+  {
+   "id": "df510dbb1c0c",
+   "title": "Senior Data & Analytics Engineer (m/f/d)",
+   "company": "Agilerobotsse",
+   "location": "Munich, Bavaria",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 2,
+   "rank": 3,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-data-analytics-engineer-munich-bavaria-375895",
+   "publication_date": "2026-12-24",
+   "fit_score": 92,
+   "fit_reason": "rol primary +30; konum +10; beceri 9×5 +30; kıdem senior +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Microsoft Fabric",
+    "ETL",
+    "Databricks",
+    "PySpark",
+    "DAX",
+    "Snowflake"
+   ],
+   "location_reason": "Arbeitnow konumu 'Munich, Bavaria'",
+   "seniority": "senior",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 16,
+    "pipeline": 22,
+    "business": 4
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "At Agile Robots, we are bridging the gap between AI and robotics. As a Senior Data & Analytics Engineer in our Group BI Function, you will build and own the automated data foundation that powers leadership reporting, financial controlling, and enterprise AI us",
+   "keywords": [
+    "enterprise",
+    "dashboard",
+    "pipeline",
+    "data quality",
+    "governance",
+    "cost",
+    "anomaly",
+    "finance",
+    "supply chain",
+    "stakeholder",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/agilerobotsse/senior-data-analytics-engineer-munich-bavaria-375895",
+   "skills": [
+    "sql",
+    "python",
+    "power bi",
+    "microsoft fabric",
+    "etl",
+    "databricks",
+    "pyspark",
+    "dax",
+    "snowflake"
+   ],
+   "score": 92,
+   "posted": "2026-12-24",
+   "days": 1,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "9cdaaf24145b",
+   "title": "Application Software Engineer, Data & Analytics (f/m/d)",
+   "company": "isaraerospace",
+   "location": "Parsdorf, Bavaria",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 2,
+   "rank": 4,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/application-software-engineer-data-analytics-parsdorf-bavaria-70139",
+   "publication_date": "2026-12-24",
+   "fit_score": 77,
+   "fit_reason": "rol primary +30; konum +10; beceri 3×5 +15; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "Azure",
+    "Databricks",
+    "Snowflake"
+   ],
+   "location_reason": "Arbeitnow konumu 'Parsdorf, Bavaria'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 1,
+    "bi": 2,
+    "pipeline": 6,
+    "business": 0
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Mission Brief Our Data Platform consolidates structured and unstructured test, flight, and process data from across the company, so that engineering, analysis, and launch teams can make data-driven decisions from one place. As Application Software Engineer on ",
+   "keywords": [
+    "real-time",
+    "dashboard",
+    "finance"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/application-software-engineer-data-analytics-parsdorf-bavaria-70139",
+   "skills": [
+    "azure",
+    "databricks",
+    "snowflake"
+   ],
+   "score": 77,
+   "posted": "2026-12-24",
+   "days": 1,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "5f864da92c40",
+   "title": "Manager Data & Analytics (f/m/d)",
+   "company": "isaraerospace",
+   "location": "Parsdorf, Bavaria",
+   "country": "DE",
+   "market": "international",
+   "bucket": "de",
+   "label": "DE",
+   "tier": 2,
+   "rank": 5,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/manager-data-analytics-parsdorf-bavaria-421196",
+   "publication_date": "2026-12-24",
+   "fit_score": 69,
+   "fit_reason": "rol primary +30; konum +10; beceri 4×5 +20; kıdem manager -8; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Azure",
+    "ETL"
+   ],
+   "location_reason": "Arbeitnow konumu 'Parsdorf, Bavaria'",
+   "seniority": "manager",
+   "focus": "bi",
+   "focus_scores": {
+    "ml": 1,
+    "bi": 4,
+    "pipeline": 4,
+    "business": 0
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "Mission Brief The team behind our data infrastructure and analytical tools decides how quickly the company can learn from a test campaign - and whether it can trust what it learns. As Manager, Data & Analytics you lead the team responsible for the data infrast",
+   "keywords": [
+    "scalab",
+    "pipeline",
+    "dashboard",
+    "real-time",
+    "finance"
+   ],
+   "url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/manager-data-analytics-parsdorf-bavaria-421196",
+   "skills": [
+    "sql",
+    "python",
+    "azure",
+    "etl"
+   ],
+   "score": 69,
+   "posted": "2026-12-24",
+   "days": 1,
    "remote": false,
    "german": false
   },
@@ -799,7 +795,7 @@
     "business": 3
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Transform with us the future of energy ⚡ The SGB‑SMIT Group is an international transformer manufacturer with locations in Europe, Asia and America . With reliable transformer technology, the company actively supports the global energy transition in areas such",
    "keywords": [
     "energy",
@@ -812,7 +808,7 @@
    "skills": [],
    "score": 62,
    "posted": "2026-12-22",
-   "days": 2,
+   "days": 3,
    "remote": false,
    "german": false
   },
@@ -835,8 +831,8 @@
    "also_on": [],
    "source_url": "https://www.arbeitnow.com/jobs/companies/hawk/data-scientist-munich-378043",
    "publication_date": "2026-12-21",
-   "fit_score": 57,
-   "fit_reason": "rol secondary +18; konum +10; beceri 2×5 +10; kıdem mid +5; tazelik +7",
+   "fit_score": 54,
+   "fit_reason": "rol secondary +18; konum +10; beceri 2×5 +10; kıdem mid +5; tazelik +4",
    "matched_skills": [
     "SQL",
     "Python"
@@ -851,7 +847,7 @@
     "business": 4
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "About Us Hawk is the leading provider of AI-supported anti-money laundering and fraud detection technology. Banks and payment providers globally are using Hawk’s powerful combination of traditional rules and explainable AI to improve the effectiveness of their",
    "keywords": [
     "cost",
@@ -862,17 +858,17 @@
     "sql",
     "python"
    ],
-   "score": 57,
+   "score": 54,
    "posted": "2026-12-21",
-   "days": 3,
+   "days": 4,
    "remote": false,
    "german": false
   },
   {
-   "id": "326b9f088cbb",
-   "title": "Data Engineer(AI) - 6 to 12 Months Contract",
-   "company": "Belmont Lavan Ltd",
-   "location": "Veldhoven, Netherlands",
+   "id": "c140cc97867d",
+   "title": "Junior Data Analyst",
+   "company": "Careerstrengo",
+   "location": "Utrecht",
    "country": "NL",
    "market": "international",
    "bucket": "nl",
@@ -881,49 +877,52 @@
    "rank": 3,
    "reserve": true,
    "is_new": false,
-   "first_seen": "2026-12-18",
+   "first_seen": "2026-12-16",
    "workplace_type": "onsite",
    "source": "Arbeitnow",
    "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/belmont-lavan-ltd/data-engineerai-6-to-12-months-contract-veldhoven-371201",
-   "publication_date": "2026-12-17",
-   "fit_score": 78,
-   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem mid +5; tazelik +4",
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/careerstrengo/junior-data-analyst-utrecht-282789",
+   "publication_date": "2026-12-25",
+   "fit_score": 64,
+   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem junior -15; tazelik +10",
    "matched_skills": [
     "SQL",
     "Python",
-    "Azure",
-    "Databricks"
+    "ETL",
+    "dbt"
    ],
-   "location_reason": "Arbeitnow konumu 'Veldhoven, Netherlands'",
-   "seniority": "mid",
-   "focus": "pipeline",
+   "location_reason": "Arbeitnow konumu 'Utrecht'",
+   "seniority": "junior",
+   "focus": "business",
    "focus_scores": {
-    "ml": 0,
-    "bi": 0,
-    "pipeline": 15,
-    "business": 3
+    "ml": 2,
+    "bi": 4,
+    "pipeline": 10,
+    "business": 14
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
-   "summary": "We are looking for an experienced Data Engineer with a strong focus on data governance. The role combines hands-on data engineering (around 60%) with data governance (around 40%). You will own enterprise data sources end to end, from ingestion and transformati",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "We're looking for a junior data analyst with 1-2 years of experience who wants to learn broadly. You'll cover the full data lifecycle, from ETL and analytics engineering to analysis, reporting, automation, and AI, at a fast-moving SaaS company, working with ev",
    "keywords": [
-    "governance",
-    "enterprise",
-    "stakeholder",
+    "automation",
+    "saas",
     "pipeline",
-    "automation"
+    "governance",
+    "data quality",
+    "self-service",
+    "experimentation",
+    "stakeholder"
    ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/belmont-lavan-ltd/data-engineerai-6-to-12-months-contract-veldhoven-371201",
+   "url": "https://www.arbeitnow.nl/jobs/companies/careerstrengo/junior-data-analyst-utrecht-282789",
    "skills": [
     "sql",
     "python",
-    "azure",
-    "databricks"
+    "etl",
+    "dbt"
    ],
-   "score": 78,
-   "posted": "2026-12-17",
-   "days": 7,
+   "score": 64,
+   "posted": "2026-12-25",
+   "days": 0,
    "remote": false,
    "german": false
   },
@@ -946,8 +945,8 @@
    "also_on": [],
    "source_url": "https://www.arbeitnow.nl/jobs/companies/cefetra-group-bv/junior-business-data-analyst-alkmaar-83932",
    "publication_date": "2026-12-21",
-   "fit_score": 66,
-   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem junior -15; tazelik +7",
+   "fit_score": 63,
+   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem junior -15; tazelik +4",
    "matched_skills": [
     "SQL",
     "Python",
@@ -965,7 +964,7 @@
     "business": 13
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Start your career as a connector between business, processes and data and make an impact on global trade! Who we are Royal Ingredients Group located in Alkmaar, part of the Cefetra Group, is a dynamic trading company with locations in the United States, India,",
    "keywords": [
     "automation",
@@ -981,9 +980,9 @@
     "microsoft fabric",
     "etl"
    ],
-   "score": 66,
+   "score": 63,
    "posted": "2026-12-21",
-   "days": 3,
+   "days": 4,
    "remote": false,
    "german": false
   },
@@ -1006,8 +1005,8 @@
    "also_on": [],
    "source_url": "https://www.arbeitnow.nl/jobs/companies/insify/data-engineering-analytics-manager-amsterdam-370873",
    "publication_date": "2026-12-21",
-   "fit_score": 63,
-   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem manager -8; tazelik +7",
+   "fit_score": 60,
+   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem manager -8; tazelik +4",
    "matched_skills": [
     "SQL",
     "Databricks",
@@ -1023,7 +1022,7 @@
     "business": 3
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "Insurance is a numbers business, and most of those numbers are harder to trust than they look. You would lead the team that defines the numbers Insify runs on, from the event a customer fires on our website to the report a risk carrier audits months later. Abo",
    "keywords": [
     "finance",
@@ -1035,9 +1034,135 @@
     "databricks",
     "dbt"
    ],
-   "score": 63,
+   "score": 60,
    "posted": "2026-12-21",
-   "days": 3,
+   "days": 4,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "ac5b2e1f1b66",
+   "title": "Data Platform Manager",
+   "company": "Localstack",
+   "location": "United Kingdom",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 3,
+   "reserve": true,
+   "is_new": true,
+   "first_seen": "2026-12-25",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/localstack/data-platform-manager-london-47974",
+   "publication_date": "2026-12-24",
+   "fit_score": 66,
+   "fit_reason": "rol primary +30; konum +12; beceri 3×5 +15; kıdem manager -8; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Snowflake"
+   ],
+   "location_reason": "Arbeitnow konumu 'United Kingdom'",
+   "seniority": "manager",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 2,
+    "pipeline": 13,
+    "business": 2
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "LocalStack - the Local Cloud Sandbox for Developers and AI Agents We are a fast-growing Series A startup building cutting-edge technology to revolutionize cloud development processes and support highly efficient dev&test feedback loops. We’ve closed our last $",
+   "keywords": [
+    "startup",
+    "self-service",
+    "data quality",
+    "pipeline",
+    "real-time"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/localstack/data-platform-manager-london-47974",
+   "skills": [
+    "sql",
+    "python",
+    "snowflake"
+   ],
+   "score": 66,
+   "posted": "2026-12-24",
+   "days": 1,
+   "remote": false,
+   "german": false
+  },
+  {
+   "id": "50c73842e70b",
+   "title": "Data Analyst",
+   "company": "Schonfeld",
+   "location": "London",
+   "country": "UK",
+   "market": "international",
+   "bucket": "uk",
+   "label": "UK",
+   "tier": 1,
+   "rank": 4,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-24",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.co.uk/jobs/companies/schonfeld/data-analyst-london-5832",
+   "publication_date": "2026-12-24",
+   "fit_score": 94,
+   "fit_reason": "rol primary +30; konum +12; beceri 8×5 +30; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Tableau",
+    "Airflow",
+    "PySpark",
+    "Snowflake",
+    "dbt"
+   ],
+   "location_reason": "Arbeitnow konumu 'London'",
+   "seniority": "mid",
+   "focus": "business",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 7,
+    "pipeline": 4,
+    "business": 12
+   },
+   "language": "en",
+   "generated_at": "2026-12-25 14:56",
+   "summary": "About Investment Sciences Investment Sciences aims to be one of the industry’s leading quantitative investment teams. Our mission is to understand investing more deeply and comprehensively than any other market participant. We build that understanding through ",
+   "keywords": [
+    "cost",
+    "governance",
+    "pipeline",
+    "dashboard",
+    "finance",
+    "data quality",
+    "stakeholder"
+   ],
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/schonfeld/data-analyst-london-5832",
+   "skills": [
+    "sql",
+    "python",
+    "power bi",
+    "tableau",
+    "airflow",
+    "pyspark",
+    "snowflake",
+    "dbt"
+   ],
+   "score": 94,
+   "posted": "2026-12-24",
+   "days": 1,
    "remote": false,
    "german": false
   },
@@ -1051,7 +1176,7 @@
    "bucket": "uk",
    "label": "UK",
    "tier": 1,
-   "rank": 3,
+   "rank": 5,
    "reserve": true,
    "is_new": false,
    "first_seen": "2026-12-19",
@@ -1080,7 +1205,7 @@
     "business": 5
    },
    "language": "en",
-   "generated_at": "2026-12-24 15:07",
+   "generated_at": "2026-12-25 14:56",
    "summary": "About us We love pets - which is why we’re on a mission to make the world a better place for pets and their parents. We offer pet insurance policies with generous pet health benefits that are designed with their needs in mind. We’ve helped half a million pets ",
    "keywords": [
     "scalab",
@@ -1101,7 +1226,7 @@
    ],
    "score": 73,
    "posted": "2026-12-24",
-   "days": 0,
+   "days": 1,
    "remote": false,
    "german": false
   }
@@ -1114,8 +1239,8 @@
     "istanbul_onsite": 0
    },
    "de": 8,
-   "nl": 8,
-   "uk": 4
+   "nl": 7,
+   "uk": 7
   },
   "selected": {
    "tr": 0,
@@ -1130,19 +1255,19 @@
    }
   },
   "eliminated": {
-   "rol dışı (hedef rol yok)": 1993,
-   "rol dışı (başlık)": 1055,
-   "Almanca ilan": 16,
-   "ML/DS rolü, beceri örtüşmesi zayıf": 5,
-   "ülke belirlenemedi": 29,
+   "rol dışı (hedef rol yok)": 2005,
+   "rol dışı (başlık)": 980,
+   "Almanca ilan": 17,
+   "ML/DS rolü, beceri örtüşmesi zayıf": 7,
+   "ülke belirlenemedi": 28,
    "tekrar (farklı kaynak)": 1,
-   "Remotive candidate_required_location 'United States'": 3,
-   "Remotive candidate_required_location 'India'": 1,
-   "Remotive candidate_required_location 'Canada'": 1,
+   "Remotive candidate_required_location 'United States'": 2,
+   "Remotive candidate_required_location 'Vietnam'": 1,
+   "Remotive candidate_required_location 'Asia'": 1,
    "Remotive candidate_required_location 'US Only'": 2,
-   "Remotive candidate_required_location 'USA'": 3,
-   "süresi doldu (14 gün)": 1,
-   "süresi doldu (daha önce gösterildi)": 1
+   "Remotive candidate_required_location 'USA'": 1,
+   "süresi doldu (daha önce gösterildi)": 2,
+   "süresi doldu (14 gün)": 1
   }
  },
  "history": {
@@ -1226,11 +1351,6 @@
    "status": "expired",
    "last_seen": "2026-12-02"
   },
-  "a2bb61821f3f": {
-   "first_seen": "2026-11-18",
-   "status": "listed",
-   "last_seen": "2026-11-24"
-  },
   "bcfb5a27fe86": {
    "first_seen": "2026-11-19",
    "status": "listed",
@@ -1281,11 +1401,6 @@
    "status": "listed",
    "last_seen": "2026-11-25"
   },
-  "8e83c3a964a5": {
-   "first_seen": "2026-11-22",
-   "status": "listed",
-   "last_seen": "2026-11-24"
-  },
   "278074f918a8": {
    "first_seen": "2026-11-22",
    "status": "expired",
@@ -1295,11 +1410,6 @@
    "first_seen": "2026-11-22",
    "status": "listed",
    "last_seen": "2026-11-26"
-  },
-  "15a804de87bd": {
-   "first_seen": "2026-11-22",
-   "status": "listed",
-   "last_seen": "2026-11-24"
   },
   "df7c08e2c5e0": {
    "first_seen": "2026-11-23",
@@ -1693,8 +1803,8 @@
   },
   "89640761ef5e": {
    "first_seen": "2026-12-02",
-   "status": "listed",
-   "last_seen": "2026-12-02"
+   "status": "expired",
+   "last_seen": "2026-12-25"
   },
   "2928b7d26fb6": {
    "first_seen": "2026-12-02",
@@ -1834,7 +1944,7 @@
   "ed93e4b922b3": {
    "first_seen": "2026-12-04",
    "status": "expired",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "1fdeef3821f7": {
    "first_seen": "2026-12-04",
@@ -1894,7 +2004,7 @@
   "25b8be6f97ea": {
    "first_seen": "2026-12-05",
    "status": "expired",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "b455569c3645": {
    "first_seen": "2026-12-05",
@@ -2279,7 +2389,7 @@
   "c140cc97867d": {
    "first_seen": "2026-12-16",
    "status": "listed",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-25"
   },
   "f28fd71cc063": {
    "first_seen": "2026-12-16",
@@ -2469,7 +2579,7 @@
   "7b2b9b3065cd": {
    "first_seen": "2026-12-19",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "2c5f14ef3790": {
    "first_seen": "2026-12-19",
@@ -2489,7 +2599,7 @@
   "35c131f79a96": {
    "first_seen": "2026-12-19",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "272cbd830b2b": {
    "first_seen": "2026-12-19",
@@ -2499,7 +2609,7 @@
   "359528adbbda": {
    "first_seen": "2026-12-20",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "a1af546fcc7d": {
    "first_seen": "2026-12-20",
@@ -2509,7 +2619,7 @@
   "96068e3be415": {
    "first_seen": "2026-12-21",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "c89abdce8c61": {
    "first_seen": "2026-12-21",
@@ -2529,22 +2639,22 @@
   "5202ac19fce8": {
    "first_seen": "2026-12-21",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "7409d9b3dadb": {
    "first_seen": "2026-12-22",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "f43ad8dc2ce1": {
    "first_seen": "2026-12-22",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "1aa216acd6a6": {
    "first_seen": "2026-12-22",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "979ebbb474b2": {
    "first_seen": "2026-12-22",
@@ -2559,12 +2669,12 @@
   "19d41e7a1598": {
    "first_seen": "2026-12-23",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "a5046b7d6f1e": {
    "first_seen": "2026-12-23",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "27413e6322fc": {
    "first_seen": "2026-12-23",
@@ -2579,37 +2689,57 @@
   "df510dbb1c0c": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "9cdaaf24145b": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "5f864da92c40": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "0c7694f1d1a7": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "e7ea3b76a2ea": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "50c73842e70b": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
   },
   "52a5b26d1c62": {
    "first_seen": "2026-12-24",
    "status": "listed",
-   "last_seen": "2026-12-24"
+   "last_seen": "2026-12-25"
+  },
+  "3093ba97aa2c": {
+   "first_seen": "2026-12-25",
+   "status": "listed",
+   "last_seen": "2026-12-25"
+  },
+  "ffeeae42a3f1": {
+   "first_seen": "2026-12-25",
+   "status": "listed",
+   "last_seen": "2026-12-25"
+  },
+  "05c55ea63e75": {
+   "first_seen": "2026-12-25",
+   "status": "listed",
+   "last_seen": "2026-12-25"
+  },
+  "ac5b2e1f1b66": {
+   "first_seen": "2026-12-25",
+   "status": "listed",
+   "last_seen": "2026-12-25"
   }
  },
  "note": "Kaynak: Arbeitnow + Remotive. Basvuruyu kullanici kendisi yapar."
