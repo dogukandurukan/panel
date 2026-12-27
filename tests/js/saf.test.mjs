@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -186,4 +186,25 @@ test('hafta hedefleri: hedefi olmayan satır çıkmaz',()=>{
   const g=[{spor:1,sporOk:1},{spor:1},{kosu:1,kosuOk:1,de:1},{},{},{},{}];
   assert.deepEqual(S.haftaHedef(g,{n:0,ok:0},null).map(x=>[x[0],x[2],x[3]]),[['antrenman',1,2],['kosu',1,1],['de',1,5]]);
   assert.equal(S.haftaHedef(g,{n:3,ok:1},{film:2}).length,6);
+});
+
+test('sigara: gün, kaçamak ve tasarruf',()=>{
+  assert.equal(S.sigaraHesap(null,'2027-01-10'),null);
+  assert.deepEqual(S.sigaraHesap({bas:'2027-01-12'},'2027-01-10'),{kala:2});
+  assert.deepEqual(S.sigaraHesap({bas:'2027-01-01',gunluk:100},'2027-01-05'),{gun:4,icilen:0,para:400});
+  assert.deepEqual(S.sigaraHesap({bas:'2027-01-01',gunluk:100,ic:['2027-01-03','2027-01-03']},'2027-01-05'),{gun:2,icilen:1,para:300});
+  assert.equal(S.sigaraHesap({bas:'2027-01-01',ic:['2027-01-05']},'2027-01-05').gun,0);
+});
+test('ölçüm farkı: 21 gün önceki, yoksa ilk kayıt',()=>{
+  assert.equal(S.olcumFark({},'2027-01-10'),null);
+  assert.equal(S.olcumFark({'2027-01-01':80},'2027-01-10').fark,null);
+  const o=S.olcumFark({'2026-11-01':82,'2026-12-10':81,'2027-01-05':80,'2027-01-08':79.6},'2027-01-10');
+  assert.equal(o.ref,'2026-12-10');assert.equal(o.fark,-1.4);
+});
+test('gider grupları, bütçe ve birikim',()=>{
+  const l=[{k:'out',c:'Kira',a:600},{k:'out',c:'Market',a:'300'},{k:'out',c:'Bilinmeyen',a:100},{k:'in',c:'Maaş',a:9999}];
+  const g=S.giderGrup(l);assert.equal(g.top,1000);assert.deepEqual(g.l.map(x=>[x.id,x.y]),[['ev',60],['yas',30],['dig',10]]);
+  assert.deepEqual(S.butceDurum(l,{Market:200,Kira:1000,Fatura:0}).map(x=>x.ad),['Market','Kira']);
+  const b={tur:'aylik',l:[{g:'2027-01-02',a:50},{g:'2026-12-02',a:70}]};
+  assert.equal(S.birikimTop(b,'2027-01'),50);assert.equal(S.birikimTop(Object.assign({},b,{tur:'toplam'}),'2027-01'),120);
 });

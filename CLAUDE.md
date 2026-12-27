@@ -124,6 +124,15 @@ Görevler / Düzen. İlerleme SAKLANMAZ, her çizimde kayıttan sayılır
 getirir), `d:hedefAyar` değişen yıl hedefleri. Listedeki bir eser `d:kultListe`'ye
 yazılır, `d:arsiv`'e değil. Projenin hedef tarihi mevcut `yayin` alanıdır.
 
+**Sağlık ve Para özetleri (V2 Aşama 3).** Sağlık › Genel (`renderSaglikOzet`) ve
+Diğer › Para › Genel/Harcama/Bütçe (`renderParaOzet`). Sayılar mevcut
+kayıtlardan okunur; hesaplar SAF (`sigaraHesap`, `olcumFark`, `giderGrup`,
+`butceDurum`, `birikimTop`), testli. Yeni anahtarlar: `d:bakimList`,
+`d:bakim:TARİH` (ad ile), `d:yaris`, `d:butce`, `d:birikim:<id>` (silme `sil:1`).
+**`d:sigara` ve `d:vucut` yalnız cihazda kalır (`SYNC_SKIP`)**; kullanıcı açıkça
+istemeden senkrona açılmaz. Gider grubunun rengi gruba bağlıdır, sıraya değil.
+Birikim ve kart borcu gidere katılmaz; tutar ve tarih koda yazılmaz.
+
 **Senkron sormadan yeni yedek açmaz.** `syncPush()` yedeği bilmiyorsa önce arar;
 bulamazsa yalnız `syncPush(true)` (kullanıcı onayı) yeni gist oluşturur.
 
