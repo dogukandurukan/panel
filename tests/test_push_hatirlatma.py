@@ -162,7 +162,7 @@ class AkisTest(unittest.TestCase):
             datetime=types.SimpleNamespace(now=lambda tz=None: simdi),
             timezone=dt.timezone, timedelta=dt.timedelta)
         ortam = {"PANEL_GIST_TOKEN": "test", "VAPID_PRIVATE": "test",
-                 "CRON": "", "TETIK": "", "ZORLA": "", "OZET": ""}
+                 "CRON": "", "TETIK": "", "ZORLA": "", "OZET": "", "AKSAM": ""}
         ortam.update(env)
         with mock.patch.dict(os.environ, ortam), \
              mock.patch.object(PF, "dt", sahte_dt), \
@@ -199,8 +199,32 @@ class AkisTest(unittest.TestCase):
         self.assertEqual(g, [])
 
     def test_ozet_kapali_gitmez(self):
-        g, _ = self.calistir(an(21, 5), self.push(), {}, {"CRON": "1 18 * * *"})
+        g, _ = self.calistir(an(21, 5), self.push(), sar({"d:hatAyar": {"uc": 0}}), {"CRON": "1 18 * * *"})
         self.assertEqual(g, [])
+
+    def test_uc_hatirlatma(self):
+        oz = {"tarih": GUN, "ogun": [["Öğle", 780, ""]], "uc": ["para dersi"]}
+        g, y = self.calistir(an(21, 0), self.push(), sar({"d:gunOzet": oz}), {"AKSAM": "1"})
+        self.assertEqual([(x["title"], x["body"], x["url"]) for x in g],
+                         [("Bugünün 3'ü bitmedi", "Kalan: para dersi", "./index.html#uc")])
+        self.assertEqual(y, ["ozet-" + GUN])
+        # bitmişse, kapalıysa, bugün gittiyse ve hedefe saatler varken sessiz
+        for simdi, push, v in (
+                (an(21, 0), self.push(), {"d:gunOzet": dict(oz, uc=[])}),
+                (an(21, 0), self.push(), {"d:gunOzet": oz, "d:hatAyar": {"uc": 0}}),
+                (an(21, 0), self.push(gonderim={"tarih": GUN, "liste": y}), {"d:gunOzet": oz}),
+                (an(12, 0), self.push(), {"d:gunOzet": oz})):
+            self.assertEqual(self.calistir(simdi, push, sar(v), {"AKSAM": "1"})[0], [])
+
+    def test_uc_aksam_ozetine_eklenir(self):
+        v = sar({"d:hatAyar": {"aksam": "21:30"},
+                 "d:gunOzet": {"tarih": GUN, "su": [3000, 3000], "uc": ["Almanca", "kültür"]}})
+        g, _ = self.calistir(an(21, 30), self.push(), v, {"AKSAM": "1"})
+        self.assertEqual([x["body"] for x in g], ["bugünün 3'ü (Almanca, kültür)"])
+
+    def test_uc_panel_acilmadiysa(self):
+        g, _ = self.calistir(an(21, 0), self.push(), {}, {"AKSAM": "1"})
+        self.assertEqual(g[0]["body"], "Kalan: Almanca, para dersi, kültür")
 
     def test_ozet_ikinci_kez_gitmez(self):
         veri = sar({"d:hatAyar": {"aksam": "21:00"}})

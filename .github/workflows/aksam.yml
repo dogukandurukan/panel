@@ -1,0 +1,31 @@
+name: aksam-hatirlatma
+# AKŞAM HATIRLATMASI (27 Ara). GitHub'ın schedule'ı akşam saatlerinde 2-5 saat
+# gecikiyor (21:01 cron'u 23:15'ten sonra çalışıyordu). push.yml'nin 12:00 dış
+# tetiği bunu başlatır; `aksam` ortamının 480 dk bekleme süresi (Settings >
+# Environments) makine harcamadan 20:00'ye getirir, betik de ayardaki saate
+# kadar uyuyup kayıtları taze okur. Ortam kurulu değilse betik hemen çıkar.
+on:
+  workflow_dispatch:
+concurrency:
+  group: aksam-hatirlatma
+  cancel-in-progress: true
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    environment:
+      name: aksam
+    permissions:
+      contents: read
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pywebpush
+      - run: python push_feed.py
+        env:
+          AKSAM: '1'
+          PANEL_GIST_TOKEN: ${{ secrets.PANEL_GIST_TOKEN }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_SUB: ${{ secrets.VAPID_SUB }}

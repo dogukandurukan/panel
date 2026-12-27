@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -62,7 +62,8 @@ test('öğün kalemleri: belirsiz miktar boş kalır',()=>{
 
 const H=new Function(html.slice(a,b)+';return {hatAyarNormal,eksikKayitlar,HAT_OZET_SAAT};')();
 test('hatırlatma ayarı: varsayılan ve kırpma (push_feed.ayar_normal aynası)',()=>{
-  assert.deepEqual(H.hatAyarNormal(null),{antOnceDk:0,aksam:'',sessizBas:'',sessizSon:'',ust:0});
+  assert.deepEqual(H.hatAyarNormal(null),{antOnceDk:0,aksam:'',sessizBas:'',sessizSon:'',ust:0,uc:1});
+  assert.equal(H.hatAyarNormal({uc:0}).uc,0);
   const x=H.hatAyarNormal({antOnceDk:'999',aksam:'19:13',ust:-3,sessizBas:'23:00',sessizSon:'23:00'});
   assert.equal(x.antOnceDk,120);assert.equal(x.aksam,'');assert.equal(x.ust,0);assert.equal(x.sessizBas,'');
   const y=H.hatAyarNormal({aksam:'21:30',sessizBas:'23:00',sessizSon:'07:30',ust:'5'});
@@ -120,4 +121,35 @@ test('para uyarısı: kart 7 gün kala, kapatılan görünmez',()=>{
   assert.deepEqual(S.paraUyari(f,'2026-12-20',['sorun:Dizi:2026-12-06']),[]);
   assert.deepEqual(S.paraUyari(f,'2026-12-31',['sorun:Dizi:2026-12-06']),[]);
   assert.deepEqual(S.paraUyari(null,'2026-12-31'),[]);
+});
+
+test('aralıklı tekrar: yanlış 2 gün sonra, doğrular 5 ve 12, sonra çıkar',()=>{
+  let t=S.tekrarIsle({},'a',false,'2026-12-30');assert.deepEqual(t,{a:{k:0,g:'2027-01-01'}});
+  assert.deepEqual(S.tekrarIsle(t,'a',true,'2026-12-30'),t);      // aynı gün baştan çözmek ilerletmez
+  assert.deepEqual(S.tekrarSirasi(t,'2026-12-31'),[]);assert.deepEqual(S.tekrarSirasi(t,'2027-01-01'),['a']);
+  t=S.tekrarIsle(t,'a',true,'2027-01-01');assert.equal(t.a.g,'2027-01-06');
+  t=S.tekrarIsle(t,'a',true,'2027-01-06');assert.equal(t.a.g,'2027-01-18');
+  assert.deepEqual(S.tekrarIsle(t,'a',true,'2027-01-18'),{});
+  assert.deepEqual(S.tekrarIsle({},'b',true,'2027-01-18'),{});
+});
+test('Bugünün 3 işi: seri ve haftalık sayım',()=>{
+  const T={de:1,para:{i:0},kul:{id:'x'}};
+  assert.deepEqual(S.ucEksik({de:1}),['para dersi','kültür']);assert.deepEqual(S.ucEksik(null).length,3);
+  assert.equal(S.ucSeri([{},T,T,null,T]),2);assert.equal(S.ucSeri([T,T,{de:1}]),2);assert.equal(S.ucSeri([{},{},T]),0);
+  assert.deepEqual(S.ucSay([T,{de:1},null]),{de:2,para:1,kul:1});
+});
+test('kültür önerisi: işaretlenen gelmez, sevilenle ortak olan öne geçer',()=>{
+  const a=[{id:'1',oz:['X']},{id:'2',oz:['X']},{id:'3',oz:['Y']},{id:'4',oz:['Z']}];
+  for(let g=0;g<20;g++){
+    const r=S.kultSec(a,{'1':{d:'bitti',p:3}},g,0,false);assert.equal(r.id,'2');assert.equal(r.neden,'X');
+    assert.notEqual(S.kultSec(a,{'1':{d:'bitti',p:1}},g,0,false).id,'2');
+    assert.equal(S.kultSec(a,{'1':{d:'bitti',p:3}},g,0,true).neden,'');
+  }
+  assert.equal(S.kultSec([a[0]],{'1':{d:'liste'}},1,0,false),null);
+  assert.equal(new Set([0,1,2,3].map(n=>S.kultSec(a,{},5,n,false).id)).size,4);
+});
+test('para dersleri: 36 ders, 3 farklı şık, açıklama',()=>{
+  const P=JSON.parse(readFileSync(new URL('../../kultur.json',import.meta.url),'utf8')).PARA;
+  assert.equal(P.length,36);
+  P.forEach(x=>{assert.ok(x.length>=6);assert.equal(new Set(x[4]).size,3);assert.ok(x[5].length>10);});
 });

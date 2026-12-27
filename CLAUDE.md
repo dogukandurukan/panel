@@ -100,6 +100,14 @@ facts), 08:15/12:15'te borsa, 12:00'de gmail feed'ini başlatır; `schedule`'lar
 yalnız yedek. Boş dönen kaynağın son dolu hâli `borsa.json`'da kalır, tarihi
 `bolum` alanındadır.
 
+**Bugünün 3'ü (27 Ara).** Bugün'ün en üstünde bitirilecek üç iş: Almanca quizi,
+para dersi (`kultur.json` › `PARA`, 36 sıralı ders, DOĞRU şık hep ilk yazılır,
+panel karıştırır), kültür önerisi. Tik elle atılmaz, eylemden doğar. Anahtarlar:
+`d:uc:TARİH`, `d:paraDers`, `d:deTekrar`, `d:kultListe`. Quiz seti başlarken
+donar (`deQuiz.w`). Para dersleri genel eğitimdir; al-sat önerisi yazılmaz.
+Akşam hatırlatması `aksam.yml`: 12:00 tetiği başlatır, `aksam` ortamının 480 dk
+bekleme süresi 20:00'ye taşır.
+
 `jobs_feed.py` kaynaklarının biri hariç hepsi anahtarsız (Arbeitnow, Remotive,
 Himalayas, Remote OK, WeWorkRemotely). **Jooble** Türkiye ilanları için gerekli
 ve tek anahtarlı kaynak: `JOOBLE_API_KEY` yalnızca GitHub Actions secret'ında

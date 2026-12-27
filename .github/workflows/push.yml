@@ -105,6 +105,7 @@ jobs:
             if [ "$g" -eq 1 ]; then baslat facts-feed.yml || true; fi
           elif [ "$s" -ge 1155 ] && [ "$s" -le 1209 ]; then
             baslat gmail-feed.yml || true
+            baslat aksam.yml || true      # 8 saat bekler, akşam hatırlatmasını gönderir
           else
             echo "feed penceresi değil ($s)"
           fi

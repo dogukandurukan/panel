@@ -274,10 +274,13 @@ def oneri_satiri(veri):
 #   ust       : bir günde en fazla kaç bildirim (0 = sınırsız)
 # Ayar hiç yoksa davranış eskisi gibidir: önce-dk 0, sessiz saat yok, sınır yok,
 # akşam özeti KAPALI (kullanıcı açmadan yeni bildirim türü başlamasın).
-AYAR_VARSAYILAN = {"antOnceDk": 0, "aksam": "", "sessizBas": "", "sessizSon": "", "ust": 0}
+AYAR_VARSAYILAN = {"antOnceDk": 0, "aksam": "", "sessizBas": "", "sessizSon": "", "ust": 0,
+                   "uc": 1}   # uc: "Bugünün 3'ü" eksik kalırsa akşam hatırlat
 # Akşam özeti push.yml'deki bu saatlere kurulu cron'larla gelir (dakika 1/31
 # işaret: yoklama cron'ları 25/55'te). Panel de yalnızca bunları sunar.
 OZET_SAATLERI = ("20:00", "20:30", "21:00", "21:30", "22:00", "22:30")
+UC_SAAT = "21:00"    # akşam özeti kapalıyken "Bugünün 3'ü" hatırlatma saati
+AKSAM_BEKLE_DK = 155 # aksam.yml 20:00'de başlar, en geç özet 22:30
 OZET_GEC_DK = 90     # özet bu kadar gecikirse gönderilmez (gece yarısına sarkmasın)
 
 
@@ -303,6 +306,8 @@ def ayar_normal(ham):
     if _saat_mi(ham.get("sessizBas")) and _saat_mi(ham.get("sessizSon")) \
             and ham["sessizBas"] != ham["sessizSon"]:
         a["sessizBas"], a["sessizSon"] = ham["sessizBas"], ham["sessizSon"]
+    if ham.get("uc") == 0:
+        a["uc"] = 0
     try:
         a["ust"] = max(0, min(30, int(ham.get("ust") or 0)))
     except (TypeError, ValueError):
@@ -407,7 +412,19 @@ def eksik_kayitlar(oz, gun_anahtari, su_an, spor_var):
     a = oz.get("ant") or {}
     if isinstance(a, dict) and a.get("plan") and not a.get("bitti") and not a.get("atla"):
         out.append("antrenman")
+    uc = uc_eksik(oz, gun_anahtari)
+    if uc:
+        out.append(f"bugünün 3'ü ({', '.join(uc)})")
     return out
+
+
+def uc_eksik(oz, gun_anahtari):
+    """"Bugünün 3'ü"nden bitmeyenler (panel d:gunOzet.uc'a yazar). Bugüne ait
+    kayıt yoksa panel açılmamış, yani üçü de duruyor demektir."""
+    if not isinstance(oz, dict) or oz.get("tarih") != gun_anahtari:
+        return ["Almanca", "para dersi", "kültür"]
+    l = oz.get("uc")
+    return [str(x)[:20] for x in l[:3]] if isinstance(l, list) else []
 
 
 def ozet_hedefi(ifade):
@@ -426,12 +443,17 @@ def ozet_hedefi(ifade):
     return f"{t // 60:02d}:{t % 60:02d}"
 
 
+def aksam_hedefi(ayar):
+    """Akşam bildiriminin saati ya da None (ikisi de kapalı)."""
+    return ayar["aksam"] or (UC_SAAT if ayar["uc"] else None)
+
+
 def ozet_gonder(token, push, veri, subs, gizli, simdi, hedef, zorla=False):
     """Akşam eksik kayıt özeti. Ayardaki saat bu cron'un saatiyse gönderir."""
     ayar = ayar_oku(push, veri)
-    if not zorla and ayar["aksam"] != hedef:
+    if not zorla and aksam_hedefi(ayar) != hedef:
         print(f"akşam özeti: bu cron {hedef} için, ayar "
-              f"{ayar['aksam'] or 'kapalı'} — gönderilmedi.")
+              f"{aksam_hedefi(ayar) or 'kapalı'} — gönderilmedi.")
         return 0
     su_an = simdi.hour * 60 + simdi.minute
     gec = (su_an - dakika(hedef)) % 1440
@@ -449,15 +471,17 @@ def ozet_gonder(token, push, veri, subs, gizli, simdi, hedef, zorla=False):
     js_gun = (simdi.weekday() + 1) % 7
     bugun = plan.get("t:" + gun) if ("t:" + gun) in plan else plan.get(str(js_gun))
     spor_var = any(len(x) > 3 and x[3] == "spor" for x in (bugun or []))
-    satir = eksik_kayitlar(deger(veri, "d:gunOzet"), gun, su_an, spor_var)
+    oz = deger(veri, "d:gunOzet")
+    yalniz_uc = not ayar["aksam"] and ayar["uc"]
+    satir = uc_eksik(oz, gun) if yalniz_uc else eksik_kayitlar(oz, gun, su_an, spor_var)
     if not satir:
         print("akşam özeti: eksik kayıt yok — gönderilmedi.")
         return 0
     govde = json.dumps({
-        "title": "Akşam özeti · eksik kayıt",
-        "body": " · ".join(satir),
+        "title": "Bugünün 3'ü bitmedi" if yalniz_uc else "Akşam özeti · eksik kayıt",
+        "body": ("Kalan: " + ", ".join(satir)) if yalniz_uc else " · ".join(satir),
         "tag": etiket,
-        "url": "./index.html#ozet",
+        "url": "./index.html#uc" if yalniz_uc else "./index.html#ozet",
         "icon": "icon-192.png",
     }, ensure_ascii=False)
     basarili, olu = hepsine_gonder(govde, subs, gizli, ttl=3600)
@@ -466,6 +490,31 @@ def ozet_gonder(token, push, veri, subs, gizli, simdi, hedef, zorla=False):
     if basarili:
         gonderim_yaz(token, gun, etiket)
     return 0
+
+
+def aksam_kosusu(token, push, veri, gizli):
+    """aksam.yml: 20:00'de başlar, ayardaki saate kadar bekler, kayıtları
+    TAZE okuyup gönderir. GitHub schedule'ı bu saatlerde 2-5 saat gecikiyor."""
+    hedef = aksam_hedefi(ayar_oku(push, veri))
+    if not hedef:
+        print("akşam: kapalı.")
+        return 0
+    simdi = dt.datetime.now(IST)
+    bekle = dakika(hedef) * 60 - (simdi.hour * 3600 + simdi.minute * 60 + simdi.second)
+    if bekle > AKSAM_BEKLE_DK * 60:
+        print("akşam: hedefe çok var (ortam bekleme süresi kurulu değil mi?) — çıkıldı.")
+        return 0
+    if bekle > 0:
+        time.sleep(bekle)
+        try:
+            push_ham, veri_ham = gist_dosyalari(token)
+        except Exception as e:
+            print(f"gist okunamadı: {type(e).__name__}")
+            return 1
+        push = json.loads(push_ham or "{}")
+        veri = json.loads(veri_ham) if veri_ham else {}
+    return ozet_gonder(token, push, veri, push.get("subs") or [], gizli,
+                       dt.datetime.now(IST), hedef)
 
 
 def hepsine_gonder(govde, subs, gizli, ttl=1800):
@@ -541,6 +590,8 @@ def main():
 
     push = json.loads(push_ham)
     veri = json.loads(veri_ham) if veri_ham else {}
+    if os.environ.get("AKSAM", "").strip() == "1":
+        return aksam_kosusu(token, push, veri, gizli)
     oneri = oneri_satiri(veri)
     subs = push.get("subs") or []
     plan = push.get("plan") or {}
