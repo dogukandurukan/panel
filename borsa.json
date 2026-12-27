@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 19:44",
+  "updated": "2026-12-27 13:29",
   "sinyaller": [
     {
       "code": "AMZN",
@@ -150,7 +150,7 @@
     }
   ],
   "sinyalTarama": {
-    "bist": 36,
+    "bist": 35,
     "abd": 5,
     "bulunan": 6
   },
@@ -674,19 +674,19 @@
     },
     {
       "code": "BZ=F",
-      "price": "90.80",
-      "chg": "+0.17%",
-      "avg1w": "91.20",
-      "avg1m": "90.74",
+      "price": "87.94",
+      "chg": "-2.99%",
+      "avg1w": "90.62",
+      "avg1m": "90.60",
       "name": "Brent",
-      "hist": [91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 84.77, 84.78, 83.17, 86.18, 89.66, 90.02, 90.61, 93.9, 90.65, 90.8],
+      "hist": [91.62, 93.78, 94.39, 92.17, 88.58, 87.84, 89.7, 89.31, 90.49, 94.65, 95.63, 95.52, 96.28, 97.92, 101.21, 107.63, 104.61, 105.68, 108.75, 105.83, 104.82, 103.87, 100.34, 99.25, 103.08, 106.6, 104.32, 105.28, 102.59, 103.53, 102.31, 102.25, 100.32, 100.58, 100.2, 104.28, 104.72, 106.65, 105.69, 106.06, 105.92, 109.86, 109.55, 108.79, 108.82, 113.17, 116.72, 115.81, 113.88, 115.32, 114.88, 117.64, 104.77, 103.6, 94.62, 98.29, 98.32, 92.57, 91.49, 92.76, 95.82, 95.84, 92.44, 93.14, 91.95, 91.98, 92.57, 89.37, 91.4, 94.61, 95.44, 95.66, 94.79, 95.33, 92.94, 91.63, 89.89, 90.75, 89.7, 90.18, 84.77, 84.78, 83.17, 86.18, 89.66, 90.02, 90.61, 93.9, 90.65, 87.94],
       "histD": ["08-19", "08-20", "08-21", "08-24", "08-25", "08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-29", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"],
       "ind": {
-        "ma": "MA20 üstünde",
+        "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 47.9,
-        "volat": 2.8,
-        "volRatio": 0.95
+        "rsi": 43.0,
+        "volat": 2.9,
+        "volRatio": 0.81
       },
       "teknik": {
         "durum": "notr",
@@ -695,7 +695,7 @@
         "olaylar": [],
         "kisa": [],
         "trend": "düşüş",
-        "rsi": 47.9,
+        "rsi": 43.0,
         "destek": 83.17,
         "direnc": 95.66,
         "senaryo": {
@@ -707,79 +707,133 @@
     }
   ],
   "gold": {
-    "price": "6,050.94",
-    "chg": "+0.76%"
+    "price": "6,058.91",
+    "chg": "+0.90%"
   },
-  "news": [],
+  "news": [
+    {
+      "t": "⚪ PETKM 29 Temmuz 2025 Gün İçi AKD  (Howl.link)",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE84Q0dJdW1aZjVpY3QxQUVZZmQ4NExiM3E2dG1rZW5uRk9oT2VQYjF5Nlk4S21JN1YyQkJJ?oc=5"
+    },
+    {
+      "t": "⚪ Borsa İstanbul'dan ASTOR ve VESTL için yeni VİOP kararı  (EKOTÜRK)",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcXRKUnVaa1pPRzhZTURDWUtwdUdsV1ZlOFZnT2dVWjBtODFNbGtZSHRudnFWZXB5S005TWJybTZ4Z011VnFUV21kbUNzNUhLTVdKaldhYldxYmdqWVNOMjh2M2dhWmRvN1lSRHpILVNSaW1uT09RX0V5UDhfbXZPd3MyNXp5Vkg3OWlrRw?oc=5"
+    },
+    {
+      "t": "⚪ Borsa İstanbul’dan Astor Enerji (ASTOR) ve Vestel Elektronik (VESTL) duyurusu  (Rota Borsa)",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUXFWN1hSU215d1M2SUNHNTY1YkJNVElIbWpEU0ZtejNoWFBWSS1UWTlzMTZfWHpFSm5EdUd2MFp6YUZGTUJKNnZYUTVQZjJCelBJZUxhSDluS25hcFh1ekYxTTQ3OUExVEhVc01QUy1zMG5Sc0d3ZERVM2dQQzkyc3haOTlsOElWbzZtLXhyQjRpNU9GanZBbk1YQQ?oc=5"
+    },
+    {
+      "t": "🟢 İş Bankası (ISCTR) zirveye yerleşti, Astor Enerji (ASTOR) haftanın kaybedeni oldu  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWFpMN1JGcmUwSVNNeWthMXJIa3VRRWk3U2VtQ1MySGtsYlFhdXRCWHZncDlNZ3JZZDB5UjgzcHcxMkZVMnZXdnhlSlRValpqSVhCMGJSTlRHTXRiVUFtUllsZkhsRU1KMk5UWVZHZk0yaURCcUhNbFZ4VnktTUk1VDdubkpkTTFKSDE2clY2WnNfLWg3X1ZXYTR1YVNfdw?oc=5"
+    },
+    {
+      "t": "⚪ Borsada 68,7 milyon lotluk geri alım: İş Bankası ilk sırada  (EKOTÜRK)",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWW9jUWpaWEMtU0VYRm41WFJMV0VZUGx4c3NfLVRUSHhOcnJ6aVV3YVJjVnZmYk1fT1B5bGxUeDFqakVrX0xUMTJsV194amhQWlhqbnYwNW85bXl2SkVYVGJ3Tk9qbHNmamVVeHI1YS1kU254MDFlelN5VzZTVFNoN3gwQkFhX0pEYlBvR1M1VjNSdw?oc=5"
+    },
+    {
+      "t": "📈 Rus LNG tankerleri yasak öncesi zamanla yarışıyor  (Bloomberg HT)",
+      "link": "https://www.bloomberght.com/rus-lng-tankerleri-yasak-oncesi-zamanla-yarisiyor-3798995"
+    },
+    {
+      "t": "📈 Türkiye altın üretiminde yeni yılda 40 tona yaklaşabilir  (TRT Ekonomi)",
+      "link": "https://www.trthaber.com/haber/ekonomi/turkiye-altin-uretiminde-yeni-yilda-40-tona-yaklasabilir-968028.html"
+    },
+    {
+      "t": "📈 Küresel satın almalara yapay zeka damgası: İşlem hacmi 5,61 trilyon dolara ulaştı  (Dünya)",
+      "link": "https://www.dunya.com/ekonomi/kuresel-satin-almalara-yapay-zeka-damgasi-islem-hacmi-561-trilyon-dolara-ulasti-haberi-852334"
+    }
+  ],
   "world": [
     {
-      "t": "🌍 Russia resumes strikes across Ukraine after ceasefire ends  (BBC World)",
-      "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
+      "t": "🌍 Hezbollah's top military commander killed in Israeli air strike  (BBC World)",
+      "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
     },
     {
       "t": "🌍 Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election  (Guardian World)",
       "link": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu"
     },
     {
-      "t": "🌍 Al Jazeera responds to Pakistan’s closure of its Islamabad bureau  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss"
+      "t": "🌍 Cuba approves homegrown Alzheimer’s drug  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss"
     },
     {
-      "t": "🌍 UNESCO adds Jerusalem's iconic sesame bread, ka'ak al-Quds, to world heritage list  (NPR World)",
-      "link": "https://www.npr.org/2026/12/26/nx-s1-6078171/unesco-adds-jerusalems-iconic-sesame-bread-kaak-al-quds-to-world-heritage-list"
+      "t": "🌍 Quiz: It's our good news in global health exam! Please, no peeking at your phone!  (NPR World)",
+      "link": "https://www.npr.org/2026/12/27/g-s1-160423/quiz-global-health-good-news"
     },
     {
-      "t": "🌍 Japan agrees in principle to raise US troop-hosting payments by 57%  (Euronews)",
-      "link": "https://www.euronews.com/2026/12/26/japan-agrees-in-principle-to-raise-us-troop-hosting-payments-by-57"
+      "t": "🌍 OSCE reaches deal for future chairmanship after diplomatic deadlock  (Euronews)",
+      "link": "https://www.euronews.com/2026/12/27/osce-reaches-deal-for-future-chairmanship-after-diplomatic-deadlock"
     },
     {
-      "t": "🌍 Russians snap up new homes built on Ukraine 'graveyard'  (DW)",
-      "link": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 Serbia votes for president in shadow of factory blasts  (DW)",
+      "link": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 Türkiye'den Çad'daki terör saldırısına tepki  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/gundem/turkiyeden-caddaki-teror-saldirisina-tepki-967989.html"
+      "t": "🇹🇷 Katil İsrail'in Gazze'ye düzenlediği saldırılarda biri çocuk 3 Filistinli hayatını kaybetti  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/katil-israilin-gazzeye-duzenledigi-saldirilarda-biri-cocuk-3-filistinli-hayatini-kaybetti-968033.html"
     },
     {
-      "t": "🇹🇷 Endonezya, Türkiye'den S-400 hava savunma sistemi satın alma haberlerini yalanladı  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/crjee91111wqo?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Filistinli yetkili BBC'ye konuştu: İsrail'in suikast girişimi endişesiyle Türkiye Hamas liderini koruma altına aldı  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/c6j991npv203o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Dört otomobil alev alev yandı  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/antalya-da-dort-otomobil-alev-aldi-ucu-kullanilamaz-hale-geldi-3938056"
+      "t": "🇹🇷 Göl ortasında yangın  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/afyonkarahisar-da-korkutan-yangin-karamik-golu-ndeki-sazlik-alevlere-teslim-oldu-3938155"
     },
     {
-      "t": "🇹🇷 Yavru Akdeniz foku ağlara takıldı  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/galeri-yavru-akdeniz-foku-aglara-takildi-1757390"
+      "t": "🇹🇷 Konya'da çöken binada üç kişi can vermişti. İlk bilirkişi raporu ortaya çıktı  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/galeri-konyada-coken-binada-uc-kisi-can-vermisti-ilk-bilirkisi-raporu-ortaya-cikti-1757475"
     },
     {
-      "t": "🇹🇷 Erdoğan: Türkiye maruz kaldığı onca saldırıya rağmen güven ve istikrarını korudu  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/gundem/erdogan-turkiye-maruz-kaldigi-onca-saldiriya-ragmen-guven-ve-istikrarini-korudu-967988.html"
+      "t": "🇹🇷 F-35'ler neden bu kadar kritik? Türkiye'ye ne katar? F-35'i görünmez yapan Türk mühendis TÜRK TÜRK'te anlattı  (CNN Türk)",
+      "link": "https://www.cnnturk.com/video/turkiye/f-35ler-neden-bu-kadar-kritik-turkiyeye-ne-katar-f-35i-gorunmez-yapan-turk-muhendis-turk-turkte-anlatti-3514164"
     },
     {
-      "t": "🇹🇷 Finlandiya, şüpheli füzenin düşürülmesinden günler sonra Rusya'yı yeni bir hava sahası ihlaliyle suçladı  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/c60qq0994qzvo?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Müzelere bu yıl 11 bin 300 eser daha kazandırıldı  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/kultur-sanat/muzelere-bu-yil-11-bin-300-eser-daha-kazandirildi-968032.html"
     }
   ],
   "_teshis": {
     "dunya": [
-      "BBC World: 27 öğe / 2 alındı / 0 elendi | ilk: Russia resumes strikes across Ukraine after ceasefire ends",
+      "BBC World: 32 öğe / 2 alındı / 0 elendi | ilk: Hezbollah's top military commander killed in Israeli air str",
       "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: Economic hardship bites as Nigeria’s president ‘T-Pain’ seek",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Al Jazeera responds to Pakistan’s closure of its Islamabad b",
-      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: UNESCO adds Jerusalem's iconic sesame bread, ka'ak al-Quds, ",
-      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Japan agrees in principle to raise US troop-hosting payments",
-      "DW: 13 öğe / 2 alındı / 0 elendi | ilk: Russians snap up new homes built on Ukraine 'graveyard'",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Cuba approves homegrown Alzheimer’s drug",
+      "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: Quiz: It's our good news in global health exam! Please, no p",
+      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: OSCE reaches deal for future chairmanship after diplomatic d",
+      "DW: 13 öğe / 2 alındı / 0 elendi | ilk: Serbia votes for president in shadow of factory blasts",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "AA: OKUNAMADI RemoteDisconnected: Remote end closed connection without response",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Türkiye'den Çad'daki terör saldırısına tepki",
-      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Endonezya, Türkiye'den S-400 hava savunma sistemi satın alma",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Dört otomobil alev alev yandı",
-      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Yavru Akdeniz foku ağlara takıldı",
-      "SONUÇ: 6 haber · veren: BBC Türkçe, Habertürk, NTV, TRT Haber · boş dönen: AA"
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Katil İsrail'in Gazze'ye düzenlediği saldırılarda biri çocuk",
+      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Filistinli yetkili BBC'ye konuştu: İsrail'in suikast girişim",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Göl ortasında yangın",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: Konya'da çöken binada üç kişi can vermişti. İlk bilirkişi ra",
+      "CNN Türk: 35 öğe / 2 alındı / 0 elendi | ilk: F-35'ler neden bu kadar kritik? Türkiye'ye ne katar? F-35'i ",
+      "SONUÇ: 6 haber · veren: BBC Türkçe, CNN Türk, Habertürk, NTV, TRT Haber",
+      "Bloomberg HT: 50 öğe / 2 alındı / 0 elendi | ilk: Rus LNG tankerleri yasak öncesi zamanla yarışıyor",
+      "TRT Ekonomi: 60 öğe / 2 alındı / 0 elendi | ilk: Türkiye altın üretiminde yeni yılda 40 tona yaklaşabilir",
+      "Dünya: 25 öğe / 2 alındı / 0 elendi | ilk: Küresel satın almalara yapay zeka damgası: İşlem hacmi 5,61 ",
+      "NTV Ekonomi: 20 öğe / 2 alındı / 0 elendi | ilk: TÜBADEF Yılın Ekonomi Yazarı Ödülü Abdullah Tolu'ya layık gö",
+      "SONUÇ: 8 haber · veren: Bloomberg HT, Dünya, NTV Ekonomi, TRT Ekonomi"
     ],
-    "hisse": "0 başlık geldi, 0 elendi",
-    "hisse_ham": []
+    "hisse": "9 başlık geldi, 0 elendi",
+    "hisse_ham": [
+      "PETKM 29 Temmuz 2025 Gün İçi AKD",
+      "Borsa İstanbul'dan ASTOR ve VESTL için yeni VİOP kararı",
+      "Borsa İstanbul’dan Astor Enerji (ASTOR) ve Vestel Elektronik (VESTL) d",
+      "İş Bankası (ISCTR) zirveye yerleşti, Astor Enerji (ASTOR) haftanın kay",
+      "Borsada 68,7 milyon lotluk geri alım: İş Bankası ilk sırada",
+      "BofA ISCTR, AKBNK ve BRSAN paylarında alım yaptı"
+    ]
+  },
+  "bolum": {
+    "watch": "2026-12-27 13:29",
+    "us": "2026-12-27 13:29",
+    "world_idx": "2026-12-27 13:29",
+    "gold": "2026-12-27 13:29",
+    "news": "2026-12-27 13:29",
+    "world": "2026-12-27 13:29",
+    "tr": "2026-12-27 13:29"
   }
 }
