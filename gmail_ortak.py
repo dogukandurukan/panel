@@ -74,6 +74,9 @@ def access_token():
     return r.json()["access_token"]
 
 
+SILINMIS = object()
+
+
 def _al(url, h, par, deneme=6):
     """GET; Gmail'in kullanıcı başına hız sınırında (403/429) ve 5xx'te
     1-2-4-8-16 sn bekleyip yeniden dener. Kalıcı hata istisna fırlatır."""
@@ -93,8 +96,9 @@ def _al(url, h, par, deneme=6):
 
 
 def oku(sorgu, en_cok):
-    """Sorguya uyan mailler, eskiden yeniye. Dönen: (mailler, okunamayan sayısı).
-    Liste ya da kimlik hatası istisna fırlatır; çağıran eski veriyi korur."""
+    """Sorguya uyan mailler, eskiden yeniye. Dönen: (mailler, silinmiş sayısı).
+    Tek mail bile geçici hatayla eksik kalırsa istisna fırlatır; çağıran eski
+    veriyi korur. (27 Ara: okunamayan 2 mail listeden 2 harcama düşürmüştü.)"""
     import requests
     h = {"Authorization": "Bearer " + access_token()}
     idler, sayfa = [], None
@@ -111,14 +115,23 @@ def oku(sorgu, en_cok):
     def getir(mid):
         try:
             return mail_coz(_al(f"{API}/messages/{mid}", h, {"format": "full"}))
-        except requests.RequestException:
+        except requests.RequestException as e:
+            # 404: listelendikten sonra silinmiş; beklemek geri getirmez.
+            if getattr(e, "response", None) is not None and e.response.status_code == 404:
+                return SILINMIS
             return None
 
-    with ThreadPoolExecutor(3) as ex:
-        hepsi = list(ex.map(getir, idler))
-    tam = sorted((m for m in hepsi if m), key=lambda m: m["ts"])
-    eksik = len(hepsi) - len(tam)
-    if eksik > max(2, len(hepsi) // 20):
-        # Yarım liste, tam listenin üstüne yazılmasın.
-        raise RuntimeError("çok sayıda mail okunamadı")
-    return tam, eksik
+    sonuc, kalan = {}, idler
+    for tur, isci in enumerate((3, 1, 1)):
+        if tur:
+            time.sleep(30)          # dakikalık kota dolsun
+        with ThreadPoolExecutor(isci) as ex:
+            sonuc.update(zip(kalan, ex.map(getir, kalan)))
+        kalan = [i for i in idler if sonuc[i] is None]
+        # Yarıdan çoğu boşsa sorun kota değil; saatlerce denemesin.
+        if not kalan or len(kalan) > len(idler) // 2:
+            break
+    if kalan:
+        raise RuntimeError(f"{len(kalan)} mail okunamadı")
+    tam = sorted((m for m in sonuc.values() if m is not SILINMIS), key=lambda m: m["ts"])
+    return tam, len(sonuc) - len(tam)

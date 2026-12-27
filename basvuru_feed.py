@@ -270,7 +270,7 @@ def main():
          "gunSayisi": GUN, "liste": liste}
     print(gist_io.yaz("d:basvurular", json.dumps(d, ensure_ascii=False)))
     ret = sum(b["durum"] == "Ret" for b in liste)
-    print(f"basvuru: {len(mailler)} mail okundu ({eksik} okunamadı), "
+    print(f"basvuru: {len(mailler)} mail okundu ({eksik} silinmiş), "
           f"{len(olaylar)} başvuru maili, {len(liste)} başvuru, {ret} ret")
     return 0
 

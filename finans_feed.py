@@ -310,7 +310,7 @@ def main():
     d = topla(mailler)
     d.update(v=1, zaman=dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M"), gunSayisi=GUN)
     print(gist_io.yaz("d:finans", json.dumps(d, ensure_ascii=False)))
-    print(f"finans: {len(mailler)} mail okundu ({eksik} okunamadı), {len(d['kayitlar'])} kayıt, "
+    print(f"finans: {len(mailler)} mail okundu ({eksik} silinmiş), {len(d['kayitlar'])} kayıt, "
           f"{len(d['abonelikler'])} abonelik, {len(d['sorunlar'])} ödeme sorunu, "
           f"kart özeti {'var' if d['kart'] else 'yok'}")
     return 0

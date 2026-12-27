@@ -50,6 +50,31 @@ class Al(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 G.oku("q", 50)
 
+    def oku(self, hatalar):
+        """hatalar: {id: [istisna, ...]}, her denemede biri tüketilir."""
+        def al(url, h, par, deneme=6):
+            if url.endswith("/messages"):
+                return {"messages": [{"id": str(i)} for i in range(10)]}
+            mid = url.rsplit("/", 1)[1]
+            if hatalar.get(mid):
+                raise hatalar[mid].pop(0)
+            return {"ts": int(mid)}
+        with mock.patch.object(G, "_al", al), mock.patch.object(G, "access_token", return_value="t"), \
+                mock.patch.object(G, "mail_coz", lambda x: x), mock.patch.object(G.time, "sleep"):
+            return G.oku("q", 50)
+
+    def test_eksik_mail_sonraki_turda_okunur(self):
+        m, silinmis = self.oku({"3": [requests.HTTPError("429")] * 2})
+        self.assertEqual(([x["ts"] for x in m], silinmis), (list(range(10)), 0))
+
+    def test_tek_mail_bile_eksikse_yazilmaz(self):
+        with self.assertRaises(RuntimeError):
+            self.oku({"3": [requests.HTTPError("429")] * 3})
+
+    def test_silinmis_mail_engellemez(self):
+        m, silinmis = self.oku({"3": [requests.HTTPError("404", response=Y(404))]})
+        self.assertEqual((len(m), silinmis), (9, 1))
+
 
 if __name__ == "__main__":
     unittest.main()
