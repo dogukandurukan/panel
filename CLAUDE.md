@@ -138,15 +138,22 @@ Birikim ve kart borcu gidere katılmaz; tutar ve tarih koda yazılmaz.
 birebir, test denetler). Haftanın seçkisi tarihten bulunur (`temaHafta`,
 `seckiBul`), Bugün'deki kültür önerisi de aynı eserle başlar; yalnız "Başka öner"
 `d:kultHafta:<Pzt>`'ye yazılır. Kapak görseli yok (telif), türe göre renkli kutu.
-Dersler: `dersler.json` (elle düzenlenir; AI, İngilizce, gitar, DJ, 12'şer ders;
+Dersler: `dersler.json` (elle düzenlenir; AI, İngilizce, gitar, DJ;
 doğru şık ilk yazılır). Kayıt `d:ders:<alan>-<id>`; ders id'si DEĞİŞTİRİLMEZ.
 Hafta planı `dersHafta`: AI 2 ders + sırayla biri 2 ders. İlerleme biten
-ders / toplamdır, dil seviyesi yüzdesi yazılmaz.
+ders / toplamdır, dil seviyesi yüzdesi yazılmaz. 8. alan ayrıntıdır (yoksa kısa
+ders): AI'da `b` bölüm, `o` örnek, `y` hata, `s` ek soru, projede `g` adım
+(`d:dersAdim:<kod>`, adım adıyla); gitarda `a` = 20-30 dk'lık çalışma adımları
+(akor adı `AKOR` tablosunda olmalı, test denetler). Hız kaydı `d:gitar:<id>`,
+sonraki başlangıç `gitarSonraki`. Metronom gerçek ses vuruşundan yanar.
 
 **Inner World ve Doremi (V2 Aşama 5).** Sorular `kultur.json` › `IC` (13 tema x 4
-soru, `icHafta` ile 52 hafta tekrarsız). Yazılar `d:ic:<TARİH>:<soru>`: **senkrona
-girmez** (`syncable` önek ile eler, test denetler), hiçbir yere gönderilmez; Doremi
-yalnız kaydın varlığına bakar, metni okumaz. Kullanıcı açıkça istemeden değişmez.
+soru, `icHafta` ile 52 hafta tekrarsız). Yazılar `d:ic:<TARİH>:<soru>`: açık hâli
+**senkrona girmez** (`syncable` önek ile eler, test denetler). Kullanıcı isteğiyle
+parolalı yedek var, varsayılan kapalı: yalnız şifreli kopya (`d:icS:<özet>`) ve
+parolayla sarılı anahtar (`d:icAnahtar`) senkrona gider. `d:icDek` (açık anahtar) ve
+`d:icSil` yalnız cihazda (`SYNC_SKIP`). Her değişiklik `icEsitle`'den geçer, son yazan
+kazanır (`icBirles`). Doremi yalnız kaydın varlığına bakar, metni okumaz.
 Doremi (`renderDoremi`, `drmAc`) kural tabanlıdır: model ve istek yok, her cümle
 kayda dayanır, en fazla bir öneri verir (`drmOneri`), spor önerisi `oneriBox`'tadır.
 

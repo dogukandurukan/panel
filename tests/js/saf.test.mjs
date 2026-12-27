@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {icHafta,doremiListe,doremiDun,doremiHafta,suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop,temaHafta,seckiBul,dersHafta,dersDurum};')();
+const S=new Function(html.slice(a,b)+';return {icBirles,gitarSonraki,icHafta,doremiListe,doremiDun,doremiHafta,suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop,temaHafta,seckiBul,dersHafta,dersDurum};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -228,7 +228,7 @@ test('ders haftası dönüşümlü, durum kayıttan',()=>{
 test('dersler.json ve temalar tutarlı',()=>{
   const oku=f=>JSON.parse(readFileSync(new URL('../../'+f,import.meta.url),'utf8')),D=oku('dersler.json').DERS,K=oku('kultur.json');
   for(const a in D){assert.ok(D[a].l.length>=8,a);assert.equal(new Set(D[a].l.map(x=>x[0])).size,D[a].l.length);
-    D[a].l.forEach(x=>{assert.equal(x.length,7,x[0]);assert.ok(/^[a-z]+$/.test(x[0]));if(x[6]){assert.equal(x[6].length,5,x[0]);assert.equal(new Set(x[6].slice(1,4)).size,3);}});}
+    D[a].l.forEach(x=>{assert.ok(x.length===7||x.length===8,x[0]);assert.ok(/^[a-z]+$/.test(x[0]));(x[6]?[x[6]]:[]).concat((x[7]||{}).s||[]).forEach(q=>{assert.equal(q.length,5,x[0]);assert.equal(new Set(q.slice(1,4)).size,3);});});}
   assert.equal(K.TEMA.length,12);
   K.TEMA.forEach(t=>[['FILMS',2,5],['BOOKS',3,3],['ARTISTS',4,5]].forEach(([k,i,n])=>{assert.equal(t[i].length,n);t[i].forEach(ad=>assert.ok(K[k].some(x=>x[0]===ad),ad));}));
 });
@@ -237,7 +237,7 @@ test('Inner World: 52 hafta tekrarsız soru, yazılar senkrona girmez',()=>{
   assert.deepEqual(L[0],{t:0,s:0});assert.equal(new Set(L.map(x=>x.t+'.'+x.s)).size,52);assert.deepEqual(S.icHafta('2026-12-28'),{t:12,s:3});
   const IC=JSON.parse(readFileSync(new URL('../../kultur.json',import.meta.url),'utf8')).IC;assert.equal(IC.length,13);IC.forEach(x=>assert.equal(x[1].length,4));
   const sk=html.match(/const SYNC_SKIP=.*;/)[0],sy=html.match(/const syncable=.*;/)[0],f=new Function(sk+sy+'return syncable;')();
-  ['d:ic:2027-01-04:0.0','d:ic:2027-01-04:x','d:sigara','d:vucut'].forEach(k=>assert.ok(!f(k),k));assert.ok(f('d:uc:2027-01-04'));
+  ['d:ic:2027-01-04:0.0','d:ic:2027-01-04:x','d:icDek','d:icSil','d:sigara','d:vucut'].forEach(k=>assert.ok(!f(k),k));assert.ok(f('d:uc:2027-01-04'));
 });
 test('Doremi cümleleri kayda dayanır',()=>{
   assert.equal(S.doremiDun([]),'');assert.equal(S.doremiDun([['Almanca',false]]),'Dünden kayıt yok.');
@@ -248,4 +248,21 @@ test('Doremi cümleleri kayda dayanır',()=>{
   assert.equal(S.doremiHafta(H,2).metin,'Önce şuna bak: 1 film (0 / 1). Almanca 5 gün bu hafta tamamlanmaz; yapabildiğin kadarı yeter.');
   assert.equal(S.doremiHafta(H,0).metin,'1 / 3 hedef tamam. Yarım kalan: Almanca 5 gün (1 / 5). Hiç başlanmayan: 1 film.');
   assert.ok(S.doremiHafta([['de','Almanca, 5 gün',0,5]],0).bos);
+});
+test('AI dersleri derin, projeler adımlı; gitar adımları geçerli',()=>{
+  const D=JSON.parse(readFileSync(new URL('../../dersler.json',import.meta.url),'utf8')).DERS,A=new Function(html.match(/const AKOR=[^;]*;/)[0]+'return AKOR;')();
+  D.ai.l.forEach(x=>{const d=x[7];if(d.g){assert.equal(d.g.length,6,x[0]);assert.equal(new Set(d.g.map(g=>g[0])).size,6);}else{assert.equal(d.b.length,3,x[0]);assert.equal(d.s.length,3,x[0]);assert.equal(d.y.length,3,x[0]);}assert.equal(d.o.length,2);});
+  Object.keys(A).forEach(k=>{assert.ok(/^[x0-4]{6}$/.test(A[k][0]),k);assert.ok(/^[0-4]{6}$/.test(A[k][1]),k);[...A[k][0]].forEach((p,i)=>assert.equal(p==='x'||p==='0',A[k][1][i]==='0',k));});
+  const H={};D.gitar.l.forEach(x=>{const a=x[7].a;assert.equal(a.reduce((t,s)=>t+s[1],0),x[5],x[0]);a.forEach(s=>{(s[3].ak||[]).forEach(k=>assert.ok(A[k],k));if(s[3].vr)assert.ok(/^[DU-]{8}$/.test(s[3].vr));
+    if(s[3].tab)assert.equal(new Set(s[3].tab.split('\n').map(l=>l.length)).size,1);const h=s[3].hz;if(h){assert.ok(h[2]<h[3]);if(H[h[0]])assert.deepEqual(H[h[0]],h);H[h[0]]=h;}});});
+});
+test('gitar hızı son çalışmadan',()=>{
+  assert.equal(S.gitarSonraki(null,60,'bpm'),60);assert.equal(S.gitarSonraki({b:60,t:1},50,'bpm'),64);assert.equal(S.gitarSonraki({b:60,t:0},50,'bpm'),56);assert.equal(S.gitarSonraki({b:40,t:0},50,'bpm'),40);assert.equal(S.gitarSonraki({b:22,t:1},15,'geçiş'),22);
+});
+test('şifreli yedek: son yazan kazanır, silinen geri gelmez',()=>{
+  const f=(a,b)=>S.icBirles(a,b);
+  assert.deepEqual(f({a:{z:1}},{}),{yaz:['a'],al:[]});assert.deepEqual(f({},{a:{z:1}}),{yaz:[],al:['a']});
+  assert.deepEqual(f({a:{z:2}},{a:{z:1}}),{yaz:['a'],al:[]});assert.deepEqual(f({a:{z:1}},{a:{z:2,sil:1}}),{yaz:[],al:['a']});
+  assert.deepEqual(f({a:{z:3,sil:1}},{a:{z:2}}),{yaz:['a'],al:[]});assert.deepEqual(f({a:{z:2}},{a:{z:2}}),{yaz:[],al:[]});
+  assert.deepEqual(f({a:{z:3,sil:1}},{}),{yaz:[],al:[]});assert.deepEqual(f({},{a:{z:3,sil:1}}),{yaz:[],al:[]});
 });

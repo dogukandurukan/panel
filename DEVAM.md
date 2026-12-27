@@ -26,11 +26,21 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0f. 27 ARALIK — Derin dersler ve parolalı not yedeği
+
+- AI: 17 ders (3'ü adımlı proje), derslerde örnek, sık hatalar, 4 soru. Danışmanlık
+  bölümüne keşif görüşmesi ve teklif eklendi.
+- Gitar: 13 ders, adım adım çalışma; akor şekli, vuruş, süre, metronom, hız kaydı.
+- Inner World › Notlar: isteğe bağlı parolalı yedek. Parola kaybolursa yedek açılmaz;
+  yazıların açık olduğu cihazdan yeni parola konabilir.
+- Gerçek telefonda denenmedi: metronom sesi (sessiz mod susturur) ve iPhone'da şifreleme.
+- Sırada olabilir (onay ister): aynı derinlik İngilizce ve DJ için.
+
 ## 0e. 27 ARALIK — V2, Aşama 5 (son aşama)
 
 - Gelişim › Inner World: haftanın sorusu, temalar, notlar, dosyaya alma.
 - Bugün › Doremi satırı: dünün özeti; dokununca günün odağı, öneri, hafta.
-- V2 planı bitti. Açık fikirler (onay ister): parolalı günlük yedeği, Doremi'ye
+- V2 planı bitti. Açık fikirler (onay ister): Doremi'ye
   yapay zekâ, dersleri günün planına almak, yeni ders içeriği.
 
 ## 0d. 27 ARALIK — V2, Aşama 4
