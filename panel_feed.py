@@ -180,11 +180,20 @@ WORLD_FEEDS = [
 # _cop_mu süzgecine takılıyor (NTV "Şans Topu Sonuçları Sorgulama Ekranı"
 # gibi başlıklar bu yüzden elenmek zorunda).
 TR_FEEDS = [
-    ("AA", "https://www.aa.com.tr/tr/rss/default?cat=guncel"),
     ("TRT Haber", "https://www.trthaber.com/sondakika.rss"),
     ("BBC Türkçe", "https://feeds.bbci.co.uk/turkce/rss.xml"),
     ("Habertürk", "https://www.haberturk.com/rss/gundem.xml"),
     ("NTV", "https://www.ntv.com.tr/gundem.rss"),
+    ("CNN Türk", "https://www.cnnturk.com/feed/rss/turkiye/news"),
+]
+# Ekonomi akışı: Google News'in hisse araması bazı günler tümden boş dönüyor
+# (26 Ara'da 0 başlık); "Piyasa & Şirket" bölümü o gün boş kalıyordu. Hisse
+# haberleri önce gelir, kalan yerler buradan dolar.
+EKONOMI_FEEDS = [
+    ("Bloomberg HT", "https://www.bloomberght.com/rss"),
+    ("TRT Ekonomi", "https://www.trthaber.com/ekonomi_articles.rss"),
+    ("Dünya", "https://www.dunya.com/rss"),
+    ("NTV Ekonomi", "https://www.ntv.com.tr/ekonomi.rss"),
 ]
 # Tek kaynak listeyi doldurmasın
 KAYNAK_BASI_MAX = 2
@@ -351,6 +360,39 @@ def fetch_tr(n=6):
     return _harmanla(TR_FEEDS, n, "🇹🇷")
 
 
+HISSE_MAX, HABER_MAX = 5, 8
+
+
+def fetch_ekonomi(hisse, n=HABER_MAX):
+    """Hisse haberlerini ekonomi akışıyla n'e tamamlar, benzer başlığı atar."""
+    out = list(hisse[:HISSE_MAX])
+    for h in _harmanla(EKONOMI_FEEDS, n, "📈"):
+        if len(out) >= n:
+            break
+        if not any(_benzer(h["t"], o["t"]) for o in out):
+            out.append(h)
+    return out
+
+
+# Kaynak boş dönerse önceki borsa.json'dan korunan bölümler.
+KORUNAN = ("watch", "us", "world_idx", "gold", "news", "world", "tr")
+
+
+def son_iyiyi_koru(yeni, eski):
+    """Boş gelen bölümün yerine son dolu hâlini koyar; tarihi `bolum`da durur.
+    Panel o tarihi gösterir, eski veri yeniymiş gibi görünmez (2. kural)."""
+    eski = eski if isinstance(eski, dict) else {}
+    eski_bolum = eski.get("bolum") or {}
+    yeni["bolum"] = {}
+    for k in KORUNAN:
+        if yeni.get(k):
+            yeni["bolum"][k] = yeni["updated"]
+        elif eski.get(k):
+            yeni[k] = eski[k]
+            yeni["bolum"][k] = eski_bolum.get(k) or eski.get("updated", "")
+    return yeni
+
+
 def build():
     codes = list(dict.fromkeys(
         [h[0] for h in C.HOLDINGS] + list(C.WATCHLIST) + list(C.UNIVERSE)))
@@ -416,7 +458,7 @@ def build():
         "us": us_rows,
         "world_idx": idx_rows,
         "gold": fetch_gold(),
-        "news": news_items[:8],
+        "news": fetch_ekonomi(news_items),
         "world": dunya,
         "tr": turkiye,
         "_teshis": {
@@ -428,7 +470,15 @@ def build():
 
 
 if __name__ == "__main__":
-    d = build()
+    try:
+        with open("borsa.json", encoding="utf-8") as f:
+            onceki = json.load(f)
+    except (OSError, ValueError):
+        onceki = {}
+    d = son_iyiyi_koru(build(), onceki)
+    eskiyen = [k for k, t in d["bolum"].items() if t != d["updated"]]
+    if eskiyen:
+        print("kaynak boş, son iyi veri korundu: " + ", ".join(eskiyen))
     metin = json.dumps(d, ensure_ascii=False, indent=2)
     # indent=2 `hist`/`histD` icindeki her ogeyi ayri satira aliyor: dosya
     # 7 katina cikiyor. Sayi ve KISA metin (tarih) dizileri tek satira

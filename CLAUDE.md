@@ -87,6 +87,19 @@ okunup ilanlar gizli gist'e (`d:linkedinIsler`) yazılır, panel Türkiye bölü
 gösterir. Uyarı maili ilan METNİ taşımadığı için bu ilanlara puan/beceri
 eşleşmesi uygulanmaz; kaynak etiketi "LinkedIn uyarısı" olarak görünür.
 
+**Başvuru ve harcama e-postadan otomatik okunur (27 Ara).** `basvuru_feed.py`
+onay/ret/görüşme maillerini `d:basvurular`'a, `finans_feed.py` fiş, HGS, kart
+özeti ve başarısız ödeme maillerini `d:finans`'a yazar (gizli gist, repo değil).
+Panel bunları elle girilenlerle ÇİZERKEN birleştirir (`basvuruBirlestir`,
+`otoHarcama`); `d:myApps` ve `d:money:*`'a yazmaz. Kart borcu, döviz ve iade
+edilen sipariş gider toplamına katılmaz. Log'a yalnız sayı basılır; koda ve
+testlere gerçek banka/şirket/kişi adı konmaz.
+
+**Zamanlama dış tetikten gelir.** `push.yml` 08:00'de jobs + gmail (Pazartesi
+facts), 08:15/12:15'te borsa, 12:00'de gmail feed'ini başlatır; `schedule`'lar
+yalnız yedek. Boş dönen kaynağın son dolu hâli `borsa.json`'da kalır, tarihi
+`bolum` alanındadır.
+
 `jobs_feed.py` kaynaklarının biri hariç hepsi anahtarsız (Arbeitnow, Remotive,
 Himalayas, Remote OK, WeWorkRemotely). **Jooble** Türkiye ilanları için gerekli
 ve tek anahtarlı kaynak: `JOOBLE_API_KEY` yalnızca GitHub Actions secret'ında

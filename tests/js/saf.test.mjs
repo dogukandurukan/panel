@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -97,4 +97,27 @@ test('sıradaki hareket: önce ilerisi, sonra geride kalan',()=>{
 });
 test('unutulan bitirme son setin saatini yazar',()=>{
   const s={0:[{t:'18:24'},{t:'19:20'}],1:[{t:'18:50'}]};assert.equal(D.bitisSaati(s,'21:43'),'19:20');assert.equal(D.bitisSaati(s,'19:30'),'19:30');assert.equal(D.bitisSaati({},'10:00'),'10:00');
+});
+test('başvuru: e-posta satırı tabloyla birleşir, ikilenmez',()=>{
+  const r=S.basvuruBirlestir([['Kuzey GmbH','Data Lead','Berlin','2026-10-01','Bekliyor'],['Mavi','Analist','','2026-10-05','Bekliyor']],
+    [{s:'Kuzey',p:'Data Lead (all genders)',gun:'2026-10-01',durum:'Ret'},{s:'Kuzey',p:'ML Engineer',gun:'2026-10-03',durum:'Bekliyor'}]);
+  assert.deepEqual(r.map(x=>[x[0],x[1],x[4],x[5]||'']),[['Kuzey GmbH','Data Lead','Ret',''],['Kuzey','ML Engineer','Bekliyor','posta'],['Mavi','Analist','Bekliyor','']]);
+  const t=[['Mavi','Analist','','2026-10-05','Ret']];
+  assert.equal(S.basvuruBirlestir(t,[{s:'Mavi',p:'Analist',durum:'Bekliyor'}])[0][4],'Ret');
+  assert.deepEqual(S.basvuruBirlestir(t,null),t);
+});
+test('otomatik harcama: elle girilen, döviz ve iade iki kez sayılmaz',()=>{
+  const f=(id,tutar,gun,ek)=>Object.assign({id,ad:'Dükkân',tutar,pb:'TRY',gun,kat:'Diğer'},ek);
+  const l=[f('a',100,'2026-12-05'),f('b',100.4,'2026-12-06'),f('c',50,'2026-12-07',{pb:'EUR'}),f('d',70,'2026-12-08',{iadeEdildi:true}),
+    f('e',30,'2026-12-09',{tur:'iade'}),f('f',20,'2026-11-30'),f('g',10,'2026-12-10')];
+  const r=S.otoHarcama(l,[{k:'out',a:'100',d:'2026-12-06'}],'2026-12',['g'],{'Dükkân':'Market'});
+  assert.deepEqual(r.map(x=>[x.oto,x.k,x.c,x.a]),[['b','out','Market',100.4],['e','in','Diğer',30]]);
+  assert.deepEqual(S.otoHarcama(null,null,'2026-12'),[]);
+});
+test('para uyarısı: kart 7 gün kala, kapatılan görünmez',()=>{
+  const f={kart:{son:'2026-12-30',borc:500},sorunlar:[{ad:'Dizi',gun:'2026-12-06'}]};
+  assert.deepEqual(S.paraUyari(f,'2026-12-27',[]).map(x=>x.tur+(x.tur==='kart'?x.gun:'')),['kart3','sorun']);
+  assert.deepEqual(S.paraUyari(f,'2026-12-20',['sorun:Dizi:2026-12-06']),[]);
+  assert.deepEqual(S.paraUyari(f,'2026-12-31',['sorun:Dizi:2026-12-06']),[]);
+  assert.deepEqual(S.paraUyari(null,'2026-12-31'),[]);
 });
