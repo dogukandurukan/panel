@@ -117,6 +117,13 @@ koşu günü ve öğün saatleri TARİHE göre okunur (`slotsFor(k)`, `schedFor(
 eski güne yeni tablo verilmez. Ayın son Salısı ofis günü (Upper A atlanır),
 Cumartesi ve Cuma akşamı serbest. `push_feed.py`'deki `V27_BAS` aynı kalmalı.
 
+**Hafta ve 2027 (V2 Aşama 2).** Projeler sekmesi: Hafta / Projeler / 2027 /
+Görevler / Düzen. İlerleme SAKLANMAZ, her çizimde kayıttan sayılır
+(`haftaHedef`, `arsivBirles`, `hedefTempo`: SAF, testli); elle tik yok.
+`d:arsiv:<id>` = `{id,tur,ad,g,sil}` (silme `sil:1` ile, yoksa senkron geri
+getirir), `d:hedefAyar` değişen yıl hedefleri. Listedeki bir eser `d:kultListe`'ye
+yazılır, `d:arsiv`'e değil. Projenin hedef tarihi mevcut `yayin` alanıdır.
+
 **Senkron sormadan yeni yedek açmaz.** `syncPush()` yedeği bilmiyorsa önce arar;
 bulamazsa yalnız `syncPush(true)` (kullanıcı onayı) yeni gist oluşturur.
 

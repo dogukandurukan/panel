@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -171,3 +171,19 @@ test('günün planı: en fazla 5, donar, serbest gün',()=>{
   assert.deepEqual(ids(S.planKur([],[],[{id:'d',e:1}],[{id:'a'},{id:'s',son:true}],K,true)),['s']);
 });
 test('seri: serbest gün bozmaz',()=>{const T={de:1,para:1,kul:1};assert.equal(S.ucSeri([{},'serbest',T,T]),2);assert.equal(S.ucSeri(['serbest',T]),1);});
+
+test('arşiv: iki kaynak birleşir, silinen ve yıl dışı sayılmaz',()=>{
+  const k={'film|A':{d:'bitti',g:'2027-02-01'},'film|B':{d:'liste',g:'2027-02-01'},'kitap|C':{d:'bitti',g:'2026-12-31'}};
+  const a=[{id:'1',tur:'film',ad:'a',g:'2027-03-01'},{id:'2',tur:'restoran',ad:'X',g:'2027-03-02'},{id:'3',tur:'gitar',ad:'Y',g:'2027-03-02',sil:1}];
+  assert.deepEqual(S.arsivBirles(k,a,'2027-01-01','2027-12-31').map(x=>x.tur+x.ad),['restoranX','filmA']);
+  assert.deepEqual(S.arsivBirles(null,null,'2027-01-01','2027-12-31'),[]);
+});
+test('hedef temposu',()=>{
+  assert.equal(S.hedefTempo(52,'2026-12-27'),0);assert.equal(S.hedefTempo(52,'2027-01-07'),0);
+  assert.equal(S.hedefTempo(52,'2027-01-08'),1);assert.equal(S.hedefTempo(26,'2027-12-31'),26);
+});
+test('hafta hedefleri: hedefi olmayan satır çıkmaz',()=>{
+  const g=[{spor:1,sporOk:1},{spor:1},{kosu:1,kosuOk:1,de:1},{},{},{},{}];
+  assert.deepEqual(S.haftaHedef(g,{n:0,ok:0},null).map(x=>[x[0],x[2],x[3]]),[['antrenman',1,2],['kosu',1,1],['de',1,5]]);
+  assert.equal(S.haftaHedef(g,{n:3,ok:1},{film:2}).length,6);
+});

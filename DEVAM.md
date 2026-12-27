@@ -26,6 +26,12 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0b. 27 ARALIK — V2, Aşama 2
+
+- Projeler sekmesi Hafta ekranıyla açılır: tarihli program, günün görevleri,
+  kayıtlardan dolan en fazla 6 hafta hedefi. Proje kartlarında görev halkası.
+- 2027: 9 sayaç, 1 Ocak'tan itibaren sayar. Sıradaki: Sağlık ve Para ekranları.
+
 ## 0a. 27 ARALIK — V2, Aşama 1
 
 - Menü: Bugün / Projeler / Sağlık / Gelişim / Diğer. Eski `antrenman` ve
