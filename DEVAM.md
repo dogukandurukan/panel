@@ -26,6 +26,17 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0a. 27 ARALIK — V2, Aşama 1
+
+- Menü: Bugün / Projeler / Sağlık / Gelişim / Diğer. Eski `antrenman` ve
+  `beslenme` adları `TAB_ESKI` ile Sağlık'ın alt sekmesine gider.
+- Bugün: selam + 3 sayı, yeşil Sıradaki kartı, 5 satırlık plan; gerisi kapalı
+  bölümlerde. Hiçbir kart silinmedi.
+- 4 Ocak 2027 programı tarihli. `push.yml`'de 18:30, 21:30 ve 23:00 cron'ları
+  4 Ocak'tan sonra boşa çalışır (sessiz çıkar), sonra silinebilir.
+- 08:30 sabah rutini bildirimi 08:15 dış tetiğiyle gelir (`DIS_ONCE_RUTIN`).
+- Sonraki aşamalar kullanıcının ayrı onayını bekliyor.
+
 ## 0. 14 ARALIK — operasyon merkezi, Phase 1
 
 - **Görev ve proje:** her kayıt kendi anahtarında — `d:g:<id>`, `d:p:<id>`,

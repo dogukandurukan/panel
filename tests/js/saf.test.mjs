@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -153,3 +153,21 @@ test('para dersleri: 36 ders, 3 farklı şık, açıklama',()=>{
   assert.equal(P.length,36);
   P.forEach(x=>{assert.ok(x.length>=6);assert.equal(new Set(x[4]).size,3);assert.ok(x[5].length>10);});
 });
+
+test('2027 takvimi: ofis günü, serbest gün, dilimler',()=>{
+  assert.deepEqual(['2026-12-29','2027-01-19','2027-01-26','2027-02-23','2027-03-30','2027-01-27'].map(S.ofisGunu),[false,false,true,true,true,false]);
+  assert.equal(S.serbestGun('2027-01-02'),false);assert.equal(S.serbestGun('2027-01-09'),true);assert.equal(S.v27Mi('2027-01-03'),false);
+  for(let d=0;d<7;d++){const l=S.V27_GUN[d];l.forEach((x,i)=>{if(i)assert.equal(x[0],l[i-1][1]);});assert.equal(l[l.length-1][1],'24:00');}
+  assert.equal(S.V27_GUN[3].find(x=>x[0]==='12:15')[2],'Interval koşu');
+  assert.ok(!S.V27_GUN[5].some(x=>x[2]==='Kişisel proje'));assert.ok(S.V27_GUN[6].every(x=>!x[2]));
+});
+test('günün planı: en fazla 5, donar, serbest gün',()=>{
+  const K=['de','para','kul'],ids=l=>l.map(x=>x.id);
+  const l=S.planKur([],[],[{id:'dun',e:1}],[{id:'a'},{id:'b'}],K,false);
+  assert.deepEqual(ids(l),['dun','a','de','para','kul']);assert.equal(l[0].e,1);
+  assert.deepEqual(ids(S.planKur(l,[],[],[{id:'z',son:true}],K,false)),ids(l));                 // sonradan gelen yer değiştirmez
+  assert.deepEqual(ids(S.planKur([{t:'k',id:'de'}],[],[],[{id:'a'}],K,false)),['a','de','para','kul']);
+  assert.deepEqual(ids(S.planKur(l.slice(1),['dun'],[{id:'dun',e:1}],[],K,false)),['a','de','para','kul']);   // çıkarılan geri gelmez
+  assert.deepEqual(ids(S.planKur([],[],[{id:'d',e:1}],[{id:'a'},{id:'s',son:true}],K,true)),['s']);
+});
+test('seri: serbest gün bozmaz',()=>{const T={de:1,para:1,kul:1};assert.equal(S.ucSeri([{},'serbest',T,T]),2);assert.equal(S.ucSeri(['serbest',T]),1);});

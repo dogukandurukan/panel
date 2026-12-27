@@ -1304,7 +1304,7 @@
   /* ===== AKTİF SET — mockup (1 Ara) ===== */
   body:not([data-sekme="bugun"]) .fab{display:none;}
   .as-panel{margin-bottom:16px;}
-  #tabAntrenman.seans .grup[aria-label="Performans"]>.bolum-bas{display:none;}
+  #tabSaglik.seans .grup[aria-label="Performans"]>.bolum-bas{display:none;}
   .as-ust{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
   .as-ust>div{flex:1;min-width:0;} .as-ust b{display:block;font-size:15px;} .as-ust span{font-size:12.5px;color:var(--text-secondary);}
   .as-dur{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--text-secondary);font:500 13px var(--sans);cursor:pointer;}
@@ -1455,8 +1455,23 @@
   .op-sag{flex:none;align-self:center;font:500 12.5px var(--mono);color:var(--text-secondary);}
   .op-a-girisim{--renk:var(--accent);} .op-a-is{--renk:var(--warning);} .op-a-kisisel{--renk:var(--water);}
   #finBox{margin-top:12px;} .posta-not{margin:8px 0 0;font-size:12.5px;color:var(--text-secondary);}
-  /* Bugünün 3'ü */
-  .uc{border-color:var(--accent);} .uc-bas{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;} .uc-bas h3{margin:0;font:700 18px/1.25 var(--sans);flex:1;} .uc-say{font:600 14px var(--mono);color:var(--accent);} .uc-bas small{font-size:12.5px;color:var(--text-secondary);}
+  /* Bugün: selam, sayılar, yeşil Sıradaki kartı, plan */
+  .selam{margin:4px 0 16px;} .selam h2{margin:0;font:600 28px/1.15 var(--serif);letter-spacing:-.01em;} .selam p{margin:5px 0 0;font-size:15px;color:var(--text-secondary);} .selam p:empty{display:none;}
+  .selam-s{display:flex;gap:8px;margin-top:14px;} .selam-s button{flex:1;min-width:0;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;}
+  .selam-s b{display:block;font:600 21px/1.15 var(--serif);font-variant-numeric:tabular-nums;} .selam-s small{display:block;margin-top:2px;font-size:12px;color:var(--text-secondary);}
+  .card.yesil{background:var(--accent);border-color:var(--accent);color:var(--on-accent);padding:16px 18px;}
+  .ys{display:flex;align-items:center;gap:14px;} .ys-m{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;} button.ys-m{cursor:pointer;}
+  .ys-m small{display:block;font-size:13px;opacity:.85;} .ys-m b{display:block;margin-top:3px;font:600 24px/1.2 var(--serif);} .ys-m span{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;opacity:.85;}
+  .ys-o{flex:none;width:56px;height:56px;border:0;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;cursor:pointer;} .ys-o svg{width:26px;height:26px;fill:currentColor;}
+  .ys-b{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--on-accent);color:var(--accent);font:600 15px var(--sans);cursor:pointer;}
+  .ys-l{display:flex;gap:18px;margin-top:4px;margin-bottom:-8px;} .ys-l button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 13.5px var(--sans);text-decoration:underline;text-underline-offset:3px;opacity:.9;cursor:pointer;}
+  .yesil button:focus-visible{outline:2px solid var(--on-accent);outline-offset:3px;}
+  .bg-iki .gunprog{margin-bottom:10px;} .gunprog>.op-kutu,.gunprog>div>.op-kutu{border:0;padding:0;margin:0;background:none;} .gunprog>.kompakt{margin:0;grid-template-columns:minmax(0,1fr);} .gunprog .bugun-ust,.gunprog .pinned{grid-template-columns:minmax(0,1fr);}
+  #paraUyari{margin-bottom:12px;}
+  @media (min-width:960px){.bg-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;} .selam-s{max-width:520px;}}
+  .uc .op-r{border-top:1px solid var(--line2);} .uc-s em{flex:none;font:500 12.5px var(--mono);color:var(--text-secondary);} .uc-sor{margin:0 0 12px;} .uc-sor p{flex-basis:100%;margin:0;font-size:13.5px;color:var(--text-secondary);}
+  .pd{border-top:1px solid var(--line2);} .pd summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font:600 14.5px var(--sans);} .pd p{margin:0 0 10px;font-size:14.5px;line-height:1.5;}
+  .uc-bas{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;} .uc-bas h3{margin:0;font:700 18px/1.25 var(--sans);flex:1;} .uc-say{font:600 14px var(--mono);color:var(--accent);} .uc-bas small{font-size:12.5px;color:var(--text-secondary);}
   .uc-r{border-top:1px solid var(--line2);}
   .uc-s{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:600 15px var(--sans);} .uc-s span{flex:1;min-width:0;} .uc-s small{display:block;font-weight:400;font-size:12.5px;color:var(--text-secondary);}
   .uc-s i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;} .uc-s i svg{width:15px;height:15px;fill:none;stroke:var(--on-accent);stroke-width:2.4;} .uc-r.ok .uc-s i{background:var(--accent);border-color:var(--accent);} .uc-r.ok .uc-s{color:var(--text-secondary);}
@@ -1515,9 +1530,9 @@
   .as-ozet{display:flex;gap:8px;margin-top:14px;} .as-ozet div{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;} .as-ozet b{display:block;font:700 20px var(--sans);} .as-ozet span{font-size:12.5px;color:var(--text-secondary);}
   @media (max-width:640px){
     .as-cubuk{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));margin:0;border-width:1px 0 0;border-radius:18px 18px 0 0;padding:10px 14px;}
-    #tabAntrenman.seans>.sayfa-bas{display:none;} #tabAntrenman.seans .ss-gb{margin-top:10px;}
-    html.seans-acik body[data-sekme="antrenman"]{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 190px);}
-    html.seans-acik body[data-sekme="antrenman"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 168px);}
+    #tabSaglik.seans>.sayfa-bas{display:none;} #tabSaglik.seans .ss-gb{margin-top:10px;}
+    html.seans-acik body[data-sekme="saglik"]{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 190px);}
+    html.seans-acik body[data-sekme="saglik"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 168px);}
   }
   @media (prefers-reduced-motion:reduce){.as-din-c i{transition:none;}}
   /* HUD -> kömür / mint / mavi (mockup yönü). Almanak değişmedi. */
@@ -1544,13 +1559,13 @@
         <div class="clock"><span id="clock">--:--:--</span><span class="cd" id="clockDate">—</span><span class="wx" id="wx">hava alınıyor…</span></div>
       </div>
     </div>
-    <div class="dateline"><span id="greeting">Günaydın</span><span class="dot"></span><span id="placeName">İstanbul, Kadıköy</span><span class="dot"></span><span id="weekno">—</span></div>
+    <div class="dateline"><span id="placeName">İstanbul, Kadıköy</span><span class="dot"></span><span id="weekno">—</span></div>
   </header>
   <nav class="tabbar" role="tablist" aria-label="Bölümler">
     <button class="tabbtn on" id="tabBtnBugun" role="tab" aria-selected="true" aria-controls="tabBugun" data-tab="bugun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Bugün</span></button>
     <button class="tabbtn" id="tabBtnProjeler" role="tab" aria-selected="false" aria-controls="tabProjeler" data-tab="projeler" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>Projeler</span></button>
-    <button class="tabbtn" id="tabBtnAntrenman" role="tab" aria-selected="false" aria-controls="tabAntrenman" data-tab="antrenman" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Antrenman</span></button>
-    <button class="tabbtn" id="tabBtnBeslenme" role="tab" aria-selected="false" aria-controls="tabBeslenme" data-tab="beslenme" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span>Beslenme</span></button>
+    <button class="tabbtn" id="tabBtnSaglik" role="tab" aria-selected="false" aria-controls="tabSaglik" data-tab="saglik" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span>Sağlık</span></button>
+    <button class="tabbtn" id="tabBtnGelisim" role="tab" aria-selected="false" aria-controls="tabGelisim" data-tab="gelisim" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg><span>Gelişim</span></button>
     <button class="tabbtn" id="tabBtnDiger" role="tab" aria-selected="false" aria-controls="tabDiger" data-tab="diger" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Diğer</span></button>
   </nav>
   <div id="syncBox" style="display:none"></div>
@@ -1570,16 +1585,20 @@
        yeni veri üretmiyor; SCHED + d:yok + d:sched'den türüyor
        (renderBugun). Altında günün tamamı: eski sabit şeridin kartları. -->
   <section class="tabpanel" id="tabBugun" role="tabpanel" aria-labelledby="tabBtnBugun" data-tab="bugun">
-  <h2 class="sayfa-bas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Bugün</h2>
-  <section class="op-kutu uc" id="ucKart" aria-label="Bugünün 3'ü"></section>
+  <div class="selam"><h2><span id="greeting">Günaydın</span>, Doğukan.</h2><p id="selamAlt"></p><div class="selam-s" id="selamSay"></div></div>
+  <div class="bg-iki"><div>
+  <section class="card adim-kart yesil" data-k="adim1" data-ad="Sıradaki" id="kAdim" aria-live="polite"><div id="adimBox1"></div></section>
+  <section class="op-kutu uc" id="ucKart" aria-label="Bugünün planı"></section>
+  </div><div>
+  <div id="paraUyari" hidden></div>
   <div id="oneriBox" class="oneri" hidden></div>
   <div class="op-gir"><textarea id="opsMetin" rows="1" maxlength="4000" placeholder="Aklındaki işleri yaz" aria-label="Yapılacakları yaz"></textarea><button id="opsAyirBtn">Ayır</button></div>
-  <section class="card adim-kart" data-k="adim1" data-ad="Sıradaki Adım" id="kAdim" aria-live="polite"><div id="adimBox1"></div></section>
-  <div id="opsGun" aria-live="polite"></div>
-  <h2 class="bolum-bas">Spor ve beslenme</h2>
-  <div class="kompakt" id="kompaktBox"></div>
-  <section class="op-kutu bk" id="bugunKisa" aria-label="Piyasa, gündem ve kültür" hidden></section>
-  <section class="op-kutu" id="opsSaat" aria-label="Günüm"></section>
+  <details class="gunprog" id="opsKat"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5l1.5 1.5L9 5.5M5 12.5l1.5 1.5L9 11.5M5 18.5l1.5 1.5L9 17.5M12.5 7H20M12.5 13H20M12.5 19H20"/></svg><span>Bütün işler</span><span class="gp-ozet" id="opsOzet"></span></summary>
+  <div id="opsGun" aria-live="polite"></div></details>
+  <details class="gunprog" id="kayitKat"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></svg><span>Spor, öğün ve su</span><span class="gp-ozet" id="kayitOzet"></span></summary>
+  <div class="kompakt" id="kompaktBox"></div></details>
+  <details class="gunprog" id="saatKat"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Saat saat gün</span></summary>
+  <section class="op-kutu" id="opsSaat" aria-label="Günüm"></section></details>
   <details class="gunprog" id="gunProg"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Günün programı</span><span class="gp-ozet" id="gpOzet"></span></summary>
   <div class="bugun-ust">
     <section class="card simdi" data-k="simdi" data-ad="Şimdi" id="kSimdi" aria-live="polite"><div id="simdiBox"></div></section>
@@ -1606,6 +1625,9 @@
       <div id="yokBody"></div></section>
   </div>
   </details>
+  <details class="gunprog" id="kisaKat"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Piyasa ve gündem</span></summary>
+  <section class="op-kutu bk" id="bugunKisa" aria-label="Piyasa, gündem ve kültür" hidden></section></details>
+  </div></div>
   </section>
 
   <!-- PROJELER (14 Ara): görev ve proje yönetimi, d:g:/d:p: kayıtları. -->
@@ -1616,9 +1638,9 @@
 
   <!-- TAKİP: kayıt tutulan her şey, mantıksal gruplar hâlinde. Gruplar
        yalnızca sunum; kartların id'leri ve render'ları değişmedi. -->
-  <!-- ANTRENMAN (30 Kas, mobil yenileme): eski Takip ▸ Performans grubu. -->
-  <section class="tabpanel" id="tabAntrenman" role="tabpanel" aria-labelledby="tabBtnAntrenman" data-tab="antrenman" hidden>
-  <h2 class="sayfa-bas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Antrenman</h2>
+  <!-- SAĞLIK (27 Ara): Antrenman + Beslenme + Vücut, alt sekmelerle. -->
+  <section class="tabpanel" id="tabSaglik" role="tabpanel" aria-labelledby="tabBtnSaglik" data-tab="saglik" hidden>
+  <h2 class="sayfa-bas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Sağlık</h2>
   <section class="as-panel" id="antAktif" aria-label="Aktif antrenman" hidden><div id="ssTamIc"></div></section>
   <section class="grup" aria-label="Performans"><h2 class="bolum-bas">Performans</h2>
   <div class="grid" id="gridPerf">
@@ -1641,11 +1663,6 @@
     <button class="katla" data-kat="ekipBox">Bar, plaka, dambıl, makine<span class="ok">▾</span></button>
     <div id="ekipBox" hidden></div></section>
   </section>
-  </section>
-
-  <!-- BESLENME: eski Sağlık grubundaki yemek + takviye kartları; su ayrı kart. -->
-  <section class="tabpanel" id="tabBeslenme" role="tabpanel" aria-labelledby="tabBtnBeslenme" data-tab="beslenme" hidden>
-  <h2 class="sayfa-bas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></svg>Yemek</h2>
   <section class="grup" aria-label="Beslenme">
   <div class="grid" id="gridBeslenme">
 <section class="card" data-k="yemek" data-ad="Bugünün Yemekleri"><div class="card-head"><div><p class="kicker">Beslenme · Bugün</p><h2 class="card-title">Bugünün Yemekleri</h2></div><div class="meta"><button class="ibtn" id="tgtAc">hedefi düzenle ↓</button></div></div>
@@ -1659,11 +1676,7 @@
       <div id="suppDuzen" hidden></div></section>
   </div>
   </section>
-  </section>
-
-  <!-- DİĞER: eski Takip (Sağlık/İlerleme/Para/Öğrenme) + Keşif grupları, alt sekmelerle. -->
-  <section class="tabpanel" id="tabDiger" role="tabpanel" aria-labelledby="tabBtnDiger" data-tab="diger" hidden>
-  <section class="grup" aria-label="Sağlık"><h2 class="bolum-bas">Sağlık</h2>
+  <section class="grup" aria-label="Vücut"><h2 class="bolum-bas">Vücut</h2>
   <div class="grid" id="gridSaglik">
 <section class="card" data-k="kilo" data-ad="Kilo Takibi"><div class="card-head"><div><p class="kicker">Vücut Ağırlığı · Bugün</p><h2 class="card-title">Kilo Takibi</h2></div><div class="meta" id="bwMeta">&mdash;</div></div>
       <div id="bwBox"></div></section>
@@ -1675,6 +1688,47 @@
       <div id="sleepBox"></div></section>
   </div>
   </section>
+  </section>
+
+  <!-- GELİŞİM (27 Ara): yalnızca bugün var olan içerik. Boş modül eklenmez. -->
+  <section class="tabpanel" id="tabGelisim" role="tabpanel" aria-labelledby="tabBtnGelisim" data-tab="gelisim" hidden>
+  <h2 class="sayfa-bas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>Gelişim</h2>
+  <section class="grup" aria-label="Öğrenme"><h2 class="bolum-bas">Öğrenme</h2>
+  <section class="card" data-k="almanca" data-ad="Almanca"><div class="card-head"><div><p class="kicker" id="deKicker">Öğrenme · A1–A2</p><h2 class="card-title">Almanca</h2></div><div class="meta"><span id="deScore">—</span><br><button class="ibtn" id="deRefresh">Yeni set</button></div></div>
+    <div class="trio">
+      <div class="tcol"><div class="wtitle">Günün 5 kelimesi</div><div id="germanList"></div></div>
+      <div class="tcol"><div class="wtitle">Quiz</div><div id="quizBox"></div></div>
+      <div class="tcol"><div class="wtitle">Gramer</div><div id="gramList"></div></div>
+    </div></section>
+  </section>
+
+  <section class="grup" aria-label="Para dersleri"><h2 class="bolum-bas">Para dersleri</h2>
+  <section class="card" data-k="paraDers" data-ad="Para Dersleri"><div class="card-head"><div><p class="kicker">Finansal okuryazarlık</p><h2 class="card-title">Para Dersleri</h2></div><div class="meta" id="pdMeta">—</div></div>
+    <div id="pdBox"></div></section>
+  </section>
+  <!-- KÜLTÜR (16 Eyl): 15 Eyl'de tek kartta beş sekmeydi; kullanıcı hepsini
+       aynı anda, ayrı ayrı görmek istedi. Bölme id'leri ve render'lar aynı. -->
+  <section class="grup" aria-label="Kültür"><h2 class="bolum-bas">Kültür</h2>
+  <div class="grid" id="gridKultur">
+<section class="card" data-k="kultListe" data-ad="Listem"><div class="card-head"><div><p class="kicker">Kültür · Film, müzik, kitap</p><h2 class="card-title">Listem</h2></div><div class="meta" id="klMeta">—</div></div>
+      <div id="klBox"></div></section>
+<section class="card" data-k="kultur" data-ad="Günün Bilgisi"><div class="card-head"><div><p class="kicker">Kültür · Bilgi</p><h2 class="card-title">Günün Bilgisi</h2></div><div class="meta"><button class="ibtn" data-kult-baska="bilgi" aria-label="Günün Bilgisi: başka">Başka</button></div></div>
+      <div id="factList"></div></section>
+<section class="card" data-k="kultTarih" data-ad="Tarihten Bir Not"><div class="card-head"><div><p class="kicker">Kültür · Tarihten</p><h2 class="card-title">Tarihten Bir Not</h2></div><div class="meta"><button class="ibtn" data-kult-baska="tarihten" aria-label="Tarihten Bir Not: başka">Başka</button></div></div>
+      <div id="histBox"></div></section>
+<section class="card" data-k="kultFilm" data-ad="Günün Filmi"><div class="card-head"><div><p class="kicker">Kültür · Film</p><h2 class="card-title">Günün Filmi</h2></div><div class="meta"><button class="ibtn" data-kult-baska="film" aria-label="Günün Filmi: başka">Başka</button></div></div>
+      <div id="filmBox"></div></section>
+<section class="card" data-k="kultSanat" data-ad="Günün Sanatçısı"><div class="card-head"><div><p class="kicker">Kültür · Sanatçı</p><h2 class="card-title">Günün Sanatçısı</h2></div><div class="meta"><button class="ibtn" data-kult-baska="sanatci" aria-label="Günün Sanatçısı: başka">Başka</button></div></div>
+      <div id="artBox"></div></section>
+<section class="card" data-k="kultKitap" data-ad="Günün Kitabı"><div class="card-head"><div><p class="kicker">Kültür · Kitap</p><h2 class="card-title">Günün Kitabı</h2></div><div class="meta"><button class="ibtn" data-kult-baska="kitap" aria-label="Günün Kitabı: başka">Başka</button></div></div>
+      <div id="bookBox"></div></section>
+  </div>
+  </section>
+  </section>
+
+  <!-- DİĞER: para, kariyer, gelen kutusu, piyasa, gündem, geçmiş, hatırlatmalar. -->
+  <section class="tabpanel" id="tabDiger" role="tabpanel" aria-labelledby="tabBtnDiger" data-tab="diger" hidden>
+  <h2 class="sayfa-bas">Diğer</h2>
   <section class="grup" aria-label="İlerleme"><h2 class="bolum-bas">Geçmiş</h2>
   <section class="card" data-k="gecmis" data-ad="Geçmiş" id="kGecmis"><div class="card-head"><div><p class="kicker">Kayıtlar</p><h2 class="card-title">Geçmiş</h2></div><div class="meta" id="gcMeta">—</div></div>
     <div id="gcBox"><div class="loading">Yükleniyor…</div></div></section>
@@ -1706,15 +1760,6 @@
     <div id="mCats"></div>
     <div id="mList"></div></div></section>
   </section>
-  <section class="grup" aria-label="Öğrenme"><h2 class="bolum-bas">Öğrenme</h2>
-  <section class="card" data-k="almanca" data-ad="Almanca"><div class="card-head"><div><p class="kicker" id="deKicker">Öğrenme · A1–A2</p><h2 class="card-title">Almanca</h2></div><div class="meta"><span id="deScore">—</span><br><button class="ibtn" id="deRefresh">Yeni set</button></div></div>
-    <div class="trio">
-      <div class="tcol"><div class="wtitle">Günün 5 kelimesi</div><div id="germanList"></div></div>
-      <div class="tcol"><div class="wtitle">Quiz</div><div id="quizBox"></div></div>
-      <div class="tcol"><div class="wtitle">Gramer</div><div id="gramList"></div></div>
-    </div></section>
-  </section>
-
   <section class="grup" aria-label="Kariyer"><h2 class="bolum-bas">Kariyer</h2>
   <section class="card" data-k="isler" data-ad="Günün İşleri"><div class="card-head"><div><p class="kicker">Kariyer · Günlük</p><h2 class="card-title">Günün İşleri</h2></div>
     <div class="meta"><span id="jobsTime">—</span><br><button class="ibtn" id="jobsCfg" style="margin-top:5px">⚙ Profil</button></div></div>
@@ -1766,24 +1811,6 @@
       <div class="tcol"><div class="wtitle">Türkiye</div><div id="trList"></div></div>
       <div class="tcol"><div class="wtitle">Piyasa &amp; Şirket</div><div id="newsList"></div></div>
     </div></div></section>
-  </section>
-  <!-- KÜLTÜR (16 Eyl): 15 Eyl'de tek kartta beş sekmeydi; kullanıcı hepsini
-       aynı anda, ayrı ayrı görmek istedi. Bölme id'leri ve render'lar aynı. -->
-  <section class="grup" aria-label="Kültür"><h2 class="bolum-bas">Kültür</h2>
-  <div class="grid" id="gridKultur">
-<section class="card" data-k="kultListe" data-ad="Listem"><div class="card-head"><div><p class="kicker">Kültür · Film, müzik, kitap</p><h2 class="card-title">Listem</h2></div><div class="meta" id="klMeta">—</div></div>
-      <div id="klBox"></div></section>
-<section class="card" data-k="kultur" data-ad="Günün Bilgisi"><div class="card-head"><div><p class="kicker">Kültür · Bilgi</p><h2 class="card-title">Günün Bilgisi</h2></div><div class="meta"><button class="ibtn" data-kult-baska="bilgi" aria-label="Günün Bilgisi: başka">Başka</button></div></div>
-      <div id="factList"></div></section>
-<section class="card" data-k="kultTarih" data-ad="Tarihten Bir Not"><div class="card-head"><div><p class="kicker">Kültür · Tarihten</p><h2 class="card-title">Tarihten Bir Not</h2></div><div class="meta"><button class="ibtn" data-kult-baska="tarihten" aria-label="Tarihten Bir Not: başka">Başka</button></div></div>
-      <div id="histBox"></div></section>
-<section class="card" data-k="kultFilm" data-ad="Günün Filmi"><div class="card-head"><div><p class="kicker">Kültür · Film</p><h2 class="card-title">Günün Filmi</h2></div><div class="meta"><button class="ibtn" data-kult-baska="film" aria-label="Günün Filmi: başka">Başka</button></div></div>
-      <div id="filmBox"></div></section>
-<section class="card" data-k="kultSanat" data-ad="Günün Sanatçısı"><div class="card-head"><div><p class="kicker">Kültür · Sanatçı</p><h2 class="card-title">Günün Sanatçısı</h2></div><div class="meta"><button class="ibtn" data-kult-baska="sanatci" aria-label="Günün Sanatçısı: başka">Başka</button></div></div>
-      <div id="artBox"></div></section>
-<section class="card" data-k="kultKitap" data-ad="Günün Kitabı"><div class="card-head"><div><p class="kicker">Kültür · Kitap</p><h2 class="card-title">Günün Kitabı</h2></div><div class="meta"><button class="ibtn" data-kult-baska="kitap" aria-label="Günün Kitabı: başka">Başka</button></div></div>
-      <div id="bookBox"></div></section>
-  </div>
   </section>
   </section>
   </main>
@@ -1994,7 +2021,7 @@ function eksikKayitlar(oz,tarih,suAn){
   const su=oz.su||[],L=x=>String(Math.round(x/10)/100).replace('.',',');
   if(su.length>1&&sf(su[1])>0&&sf(su[0])<sf(su[1]))out.push('su '+L(sf(su[0]))+' / '+L(sf(su[1]))+' L');
   const a=oz.ant||{};if(a.plan&&!a.bitti&&!a.atla)out.push('antrenman');
-  if(Array.isArray(oz.uc)&&oz.uc.length)out.push("bugünün 3'ü ("+oz.uc.join(', ')+')');
+  if(Array.isArray(oz.uc)&&oz.uc.length)out.push("günün planı ("+oz.uc.join(', ')+')');
   return out;
 }
 /* --- E-postadan gelen başvuru ve harcama (27 Ara) ---
@@ -2073,7 +2100,7 @@ function ucEksik(u){return UC_IS.filter(x=>!(u&&u[x[0]])).map(x=>x[1]);}
 /* gunler: bugünden geriye. Bugün yarımsa seri kırılmaz, sadece sayılmaz. */
 function ucSeri(gunler){
   let n=0;
-  for(let i=0;i<gunler.length;i++){if(!ucEksik(gunler[i]).length)n++;else if(i)break;}
+  for(let i=0;i<gunler.length;i++){if(!ucEksik(gunler[i]).length)n++;else if(i&&gunler[i]!=='serbest')break;}
   return n;
 }
 function ucSay(gunler){const o={de:0,para:0,kul:0};gunler.forEach(u=>UC_IS.forEach(x=>{if(u&&u[x[0]])o[x[0]]++;}));return o;}
@@ -2091,6 +2118,40 @@ function kultSec(adaylar,kayit,tohum,atla,kesif){
     return {id:a.id,puan:kesif?0:t,neden:!kesif&&t>0?en:'',h:karma(a.id)};
   }).sort((a,b)=>b.puan-a.puan||a.h-b.h);
   return l.length?l[atla%l.length]:null;
+}
+/* ===== 2027 PROGRAMI (4 Ocak Pazartesi'den itibaren) =====
+   Tarihe bağlı: önceki günler eski dilimlerle okunur. d:yok / d:sched /
+   d:schedOvr DİLİM SIRASIYLA anahtarlı; geçmiş güne yeni tabloyu vermek
+   eski tikleri yanlış işe yazardı. Saat → iş çiftleri tek yerde. */
+const V27_BAS='2027-01-04';
+const v27Mi=k=>k>=V27_BAS;
+const haftaGunu=k=>new Date(k+'T12:00:00Z').getUTCDay();
+/* Ayın son Salısı ofis günü: o günün antrenmanı atlanır, taşınmaz. */
+const ofisGunu=k=>v27Mi(k)&&haftaGunu(k)===2&&gunEkle(k,7).slice(0,7)!==k.slice(0,7);
+/* Cumartesi serbest: plan, öneri ve akşam hatırlatması yok; seriyi bozmaz. */
+const serbestGun=k=>v27Mi(k)&&haftaGunu(k)===6;
+const V27_AKSAM=[['18:30','19:00',''],['19:00','20:00','Yemek ve dinlenme'],['20:00','21:30','Kişisel proje'],['21:30','21:45',''],
+  ['21:45','22:00','Almanca'],['22:00','23:30',''],['23:30','24:00','Kitap']];
+const v27Gun=(spor,aksam)=>[['08:30','09:00','Sabah rutini'],['09:00','12:15','İş'],['12:15','13:30',spor],['13:30','18:30','İş']].concat(aksam);
+const V27_GUN={1:v27Gun('Antrenman',V27_AKSAM),2:v27Gun('Antrenman',V27_AKSAM),3:v27Gun('Interval koşu',V27_AKSAM),4:v27Gun('Antrenman',V27_AKSAM),
+  5:v27Gun('Antrenman',[['18:30','24:00','']]),
+  6:[['08:30','12:15',''],['12:15','13:30',''],['13:30','24:00','']],
+  0:[['08:30','09:00','Sabah rutini'],['09:00','10:30','Easy / Long run'],['10:30','12:00','Kahvaltı'],['12:00','18:00','Kişisel gelişim'],
+    ['18:00','19:00',''],['19:00','20:00','Yemek ve dinlenme'],['20:00','23:30',''],['23:30','24:00','Kitap']]};
+/* Günün planı (d:plan:TARİH = {l:[{t:'g'|'k',id,e}],cik:[id]}). Bir kez
+   kurulur, gün içinde yer değişmez; boş yer varsa yalnızca sona ekleme olur.
+   t:'g' görev, t:'k' kısa iş (de/para/kul). "Bitti" burada TUTULMAZ, kaynağından
+   okunur. e = işin kaç gündür plandan sarktığı. devam:[{id,e}] dünden kalanlar.
+   Serbest günde yalnızca son tarihi gelmiş görev görünür. */
+const PLAN_GOREV=2,PLAN_MAX=5,PLAN_SOR=2;
+function planKur(var_,cik,devam,gorevler,kisa,serbest){
+  const l=(var_||[]).slice(),yok=cik||[],say=()=>l.filter(x=>x.t==='g').length;
+  const g=[],ekle=(id,e)=>{if(yok.indexOf(id)<0&&!l.concat(g).some(x=>x.t==='g'&&x.id===id)&&say()+g.length<PLAN_GOREV)g.push({t:'g',id:id,e:e});};
+  (devam||[]).forEach(x=>{if(!serbest||x.son)ekle(x.id,x.e);});
+  (gorevler||[]).forEach(x=>{if(!serbest||x.son)ekle(x.id,0);});
+  const i=l.findIndex(x=>x.t==='k');l.splice(i<0?l.length:i,0,...g);
+  if(!serbest)kisa.forEach(id=>{if(l.length<PLAN_MAX&&!l.some(x=>x.t==='k'&&x.id===id))l.push({t:'k',id:id});});
+  return l;
 }
 /* SAF-SON */
 
@@ -2153,7 +2214,10 @@ function hareketTarihi(o,k){
   return Object.assign({},o,{ex:o.ex.map(e=>{const x=d.find(y=>y.yeni===e[0]);return x?x.eski:e;})});
 }
 const prog2Mi=k=>k>=PROG2_BAS;
-const wkFor=k=>prog2Mi(k)?WK:WK_ESKI;
+/* 2027: koşu Cumartesi'den Pazar'a geçti, Cumartesi dinlenme. */
+const WK_27=Object.assign({},WK,{6:WK[0],0:WK[6]});
+const wkFor=k=>v27Mi(k)?WK_27:prog2Mi(k)?WK:WK_ESKI;
+const OFIS_GUN={title:'OFİS GÜNÜ — antrenman yok',run:false,slot:'İş (ofis günü)',ex:[['Bu haftanın Upper A günü atlanır, başka güne taşınmaz','—']]};
 /* Planın kaçıncı haftası (1'den). Pazartesi başlıyor. */
 const prog2Hafta=k=>Math.floor((new Date(k+'T12:00:00')-new Date(PROG2_BAS+'T12:00:00'))/(7*864e5))+1;
 /* İlk blok hafif haftası 4. hafta; sonrası plana göre "ihtiyaca göre" —
@@ -2286,18 +2350,19 @@ const ANT_TUR_ESKI=[['upper','Upper',1],['lower','Lower',2],['pull','Pull',4],['
    d:antSec'teki eski seçim o gün varsayılana düşer. */
 const ANT_TUR=[['lowerA','Lower A',1],['upperA','Upper A',2],['interval','Interval',3],['lowerB','Lower B',4],
   ['upperB','Upper B',5],['easy','Easy run',6],['off','Dinlenme',0]];
-const antTurFor=k=>prog2Mi(k)?ANT_TUR:ANT_TUR_ESKI;
+const ANT_TUR_27=ANT_TUR.map(t=>t[0]==='easy'?['easy','Easy / Long run',0]:t[0]==='off'?['off','Dinlenme',6]:t);
+const antTurFor=k=>v27Mi(k)?ANT_TUR_27:prog2Mi(k)?ANT_TUR:ANT_TUR_ESKI;
 let antSec={};
-const antVarsayilan=k=>{const d=new Date(k+'T12:00:00').getDay();return antTurFor(k).find(t=>t[2]===d)[0];};
+const antVarsayilan=k=>{if(ofisGunu(k))return 'off';const d=new Date(k+'T12:00:00').getDay();return antTurFor(k).find(t=>t[2]===d)[0];};
 function antSecKayit(k){
   const t=antTurFor(k).find(x=>x[0]===antSec[k]);if(!t)return null;
   /* slot: ağırlık türü 'Antrenman' dilimine yazılır (Çar/Paz'da spor dilimi
      'Antrenman' olur, yoklama doğru soruyu sorar); Off 'Dinlenme' (yoklama
      sormaz); Aktivite günün dilimini olduğu gibi bırakır. */
-  const slot=t[0]==='off'?'Dinlenme':(t[0]==='aktivite'||t[0]==='interval'||t[0]==='easy'?null:'Antrenman');
+  const slot=v27Mi(k)&&t[0]==='interval'?'Interval koşu':v27Mi(k)&&t[0]==='easy'?'Easy / Long run':t[0]==='off'?'Dinlenme':(t[0]==='aktivite'||t[0]==='interval'||t[0]==='easy'?null:'Antrenman');
   const o=Object.assign({},wkFor(k)[t[2]],{secim:t[0]});if(slot)o.slot=slot;return o;
 }
-const progEzme=k=>antSecKayit(k)||EX_OVR[k];
+const progEzme=k=>antSecKayit(k)||EX_OVR[k]||(ofisGunu(k)?OFIS_GUN:undefined);
 function gunProg(k){
   if(muafMi(k))return MUAF_GUN;
   let o=progEzme(k)||wkFor(k)[new Date(k+'T12:00:00').getDay()];
@@ -2346,12 +2411,19 @@ const MP={
    40-70 dk yürüyüş (gym gidiş-dönüş + köpek) hiç hesaba katılmamıştı; o yük
    bu tabana DAHİLDİR, ayrıca telafi gerekmez. Karb güne göre kayıyor:
    kcal = 2950 + 4 × (günün karbı − 360). */
+/* 2027: koşu sonrası kahvaltı Pazar'a, dinlenme kahvaltısı Cumartesi'ye geçti;
+   Çarşamba öğlesi interval sonrasına, akşam yemeği 19:00'a. Ofis gününde
+   antrenman olmadığı için PW Shake yok. */
+const slotAdi=(m,re,y)=>[m[0].replace(re,y)].concat(m.slice(1));
+const MP_27=(()=>{const o={};for(let d=1;d<6;d++)o[d]=MP[d].map(m=>slotAdi(d===3?slotAdi(m,/^Öğle ~13:00/,'Öğle ~14:00'):m,/^Akşam ~20:[03]0/,'Akşam ~19:00'));
+  o[6]=[MP[0][0]].concat(MP[6].slice(1));o[0]=[slotAdi(MP[6][0],/~10:00/,'~10:30')].concat(MP[0].slice(1).map(m=>slotAdi(m,/^Akşam ~20:00/,'Akşam ~19:00')));return o;})();
+const mpFor=k=>{const d=new Date(k+'T12:00:00').getDay();return !v27Mi(k)?MP[d]:ofisGunu(k)?MP_27[d].filter(m=>!/^PW Shake/.test(m[0])):MP_27[d];};
 const DEFAULT_TARGETS={kcal:2950,p:185,c:360,y:85};
 const CARB_BY_DAY={1:370,2:380,3:335,4:370,5:365,6:320,0:320};
 /* v3 (14 Ara): Cumartesi bacak günü (380) → kolay koşu (320). Geçmiş günler
    eski tabloyla değerlendirilir (hdGunHedefi). */
 const CARB_BY_DAY_ESKI={1:370,2:380,3:335,4:370,5:365,6:380,0:320};
-const karbGun=(d,k)=>((k&&!prog2Mi(k))?CARB_BY_DAY_ESKI:CARB_BY_DAY)[d];
+const karbGun=(d,k)=>k&&ofisGunu(k)?335:((k&&!prog2Mi(k))?CARB_BY_DAY_ESKI:CARB_BY_DAY)[d];
 /* Haftalık karb tabanı. Günlük kcal buradan türüyor; `targets.c` taban olarak
    kullanılamaz çünkü sürüm göçünde O GÜNÜN karbıyla tohumlanıyor. */
 const CARB_BAZ=360;
@@ -2386,6 +2458,16 @@ let tasks=[],meals=[],targets={},openRec={},factOff=0,filmOff=0,artOff=0,bookOff
 /* "Hallettim ✓" denen mail konuşmalarının id'leri — o maile ait öneri bir daha çıkmaz */
 let gmailDone=[];
 const dow=new Date().getDay();
+/* Program, öğün ve dilimler açılıştaki güne göre kurulur; gece yarısını açık
+   geçen sayfa ertesi güne yazmasın diye yenilenir. Seans, açık pencere ya da
+   yazı yazılırken beklenir. */
+const ACILIS_GUN=todayKey();
+function gunDondu(){
+  if(todayKey()===ACILIS_GUN||document.hidden||sess.on)return;
+  const ae=document.activeElement,qk=document.getElementById('qk');
+  if((qk&&!qk.hidden)||(ae&&/^(?:INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))return;
+  location.reload();
+}
 
 /* clock */
 function tick(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('tr-TR');
@@ -2393,7 +2475,7 @@ function tick(){const n=new Date();document.getElementById('clock').textContent=
   const h=n.getHours();document.getElementById('greeting').textContent=h<6?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar';
   /* dilim değişince programı tazele — her saniye değil, yalnızca gerçekten değiştiğinde */
   if(activeSlot()!==schedShown&&document.getElementById('schedList')){renderSched();renderYok();}
-  restTick();mRestTick();}
+  restTick();mRestTick();gunDondu();}
 document.getElementById('weekno').textContent=weekKey();
 
 /* ===== OPERASYON MERKEZİ — Phase 1 (14 Ara) =====
@@ -2766,11 +2848,15 @@ function opsBagla(el){
   el.querySelectorAll('[data-op-det]').forEach(d=>d.ontoggle=()=>{opsAcikDet[d.dataset.opDet]=d.open;});
 }
 let opsMail=0;const opsMailSay=()=>opsMail;       // renderGmail yazar; bayat veride 0
-function opsCiz(){opsSaatCiz().catch(e=>console.error(e));try{opsBugunCiz();}catch(e){console.error(e);}try{opsProjeCiz();}catch(e){console.error(e);}}
+function opsCiz(){opsSaatCiz().catch(e=>console.error(e));try{opsBugunCiz();renderUc();}catch(e){console.error(e);}try{opsProjeCiz();}catch(e){console.error(e);}}
 function opsBugunCiz(){
   const el=document.getElementById('opsGun');if(!el)return;
   const t=todayKey(),gp=opsP[opsAyar.gunler[new Date().getDay()]],r=opsGunPlanla(opsGorevler(),t,opsAyar.kapasite,gp&&gp.durum!=='arsiv'?gp.id:'');
   const al=g=>'<button class="op-sade op-sag" data-op-al="'+esc(g.id)+'">Bugüne al</button>',top=l=>opsDk(l.reduce((a,g)=>a+g.dk,0));
+  /* Plana sığmayan iş gizlenmez: sayısı ve gecikeni kapalı başlıkta yazar. */
+  const oz=document.getElementById('opsOzet'),top_=r.plan.length+r.sigmayan.length;
+  if(oz)oz.innerHTML=(r.gecikmis?'<span class="op-gec">'+r.gecikmis+' gecikmiş</span>'+(top_>r.gecikmis?' · ':''):'')+(top_>r.gecikmis||!top_?top_+' iş':'');
+  if(Object.keys(opsGh.cak||{}).length)document.getElementById('opsKat').open=true;   // çakışma sorusu kapalı kalmasın
   let h='<div class="op-kutu"><div class="op-ust"><h3>Bugünün işleri</h3><span>'+(r.gecikmis?'<span class="op-gec">'+r.gecikmis+' gecikmiş</span> · ':'')+opsDk(r.dk+r.harcanan)+' / '+opsDk(opsAyar.kapasite)+'</span></div>';
   h+=opsGhDurumHTML();
   if(r.plan.length>3)h+='<p class="op-tar" style="margin:10px 0 0">En önemli üç</p>';
@@ -3025,7 +3111,7 @@ async function opsSaatCiz(){
     if(x){x.ok=!x.ok;await sSet('d:gun:'+k,v);}
     if(gid&&opsG[gid])await opsDurum(opsG[gid],(x?x.ok:opsG[gid].durum!=='completed')?'completed':'planned');else opsSaatCiz();});
   const sg=document.getElementById('opsSg');if(sg)sg.onclick=()=>{opsSaatGecen=true;opsSaatCiz();};
-  document.getElementById('opsSh').onclick=async()=>{const r=opsGunDoldur(v,SLOTS,gunSched(k),opsId);if(!r.eklenen){toastGoster('Eklenecek boş saat yok.');return;}
+  document.getElementById('opsSh').onclick=async()=>{const r=opsGunDoldur(v,slotsFor(k),gunSched(k),opsId);if(!r.eklenen){toastGoster('Eklenecek boş saat yok.');return;}
     const once=v.l;v.l=r.l;await yaz();toastGoster(r.eklenen+' kayıt eklendi.',{ad:'Geri al',f:()=>{v.l=once;yaz();}});};
 }
 function opsSaatAc(k,v,x,saat){
@@ -3151,7 +3237,7 @@ const opsHafta=w=>{const f=k=>new Date(k+'T12:00:00').toLocaleDateString('tr-TR'
    Etiketler Türkçeleştirildi; bobo / Kürek / DJ / Gitar gibi kendine özgü olanlar
    aynen bırakıldı. Boş hücre (Cmt/Paz sabahı) "serbest" olarak gösterilir.
    Vurgulanan dilim gerçek saatten hesaplanır — sahte gösterge yok. */
-const SLOTS=[['08:00','08:30'],['08:30','09:00'],['09:00','12:15'],['12:15','13:45'],['13:45','18:00'],
+const SLOTS_ESKI=[['08:00','08:30'],['08:30','09:00'],['09:00','12:15'],['12:15','13:45'],['13:45','18:00'],
  ['18:00','18:30'],['18:30','19:00'],['19:00','20:00'],['20:00','21:30'],['21:30','23:00'],['23:00','23:30'],['23:30','24:00']];
 const SCHED_ESKI={
  1:['Sabah rutini','bobo','İş','Antrenman','İş','bobo','Gitar','Yemek','TV','Kişisel proje','Yatış','Kitap'],
@@ -3176,7 +3262,10 @@ const SCHED={
  6:['','','Easy run + kahve + kahvaltı','Dinlenme','Dinlenme','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı','Dışarı'],
  0:['','','Bobo + kahve (isteğe bağlı yürüyüş)','Kahvaltı','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme','Dinlenme']
 };
-const schedFor=k=>prog2Mi(k)?SCHED:SCHED_ESKI;
+const slotsFor=k=>v27Mi(k)?V27_GUN[haftaGunu(k)]:SLOTS_ESKI;
+/* Bugünün dilimleri. Gün dönünce sayfa kendini yeniler (gunDondu). */
+const SLOTS=slotsFor(todayKey());
+const schedFor=k=>v27Mi(k)?{[haftaGunu(k)]:V27_GUN[haftaGunu(k)].map(x=>x[2])}:prog2Mi(k)?SCHED:SCHED_ESKI;
 const hhmm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m;};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes();};
 function activeSlot(){const d=new Date(),n=d.getHours()*60+d.getMinutes();
@@ -3206,7 +3295,7 @@ const YOK={
      değişiyor, yoklama ve bildirim yine 'spor' olarak soruyor. */
   'Koşu':'spor','Yürüyüş':'spor',
   /* v3 (14 Ara) koşu dilimleri */
-  'Interval koşu':'spor','Easy run + kahve + kahvaltı':'spor',
+  'Interval koşu':'spor','Easy run + kahve + kahvaltı':'spor','Easy / Long run':'spor',
   'Gitar':'öğrenme','DJ':'öğrenme','Kişisel proje':'üretim','Kitap':'okuma','Yatış':'uyku'
 };
 const YOK_SORU={spor:'Antrenmana başladın mı?',rutin:'Rutini yaptın mı?',
@@ -3233,7 +3322,8 @@ function gunSched(k){
      yoklama hâlâ "Bisiklet + bobo + kahve" diye sorardı ve antrenman modu o
      adla açılırdı. Spor dilimi de yoksa gün olduğu gibi kalıyor. */
   const si=taban.findIndex(is=>YOK[is]==='spor');
-  if(si<0)return taban;
+  /* 2027 Cumartesi'si boş gün: elle antrenman seçilirse öğle dilimine yazılır. */
+  if(si<0)return v27Mi(k)&&YOK[o.slot]?slotsFor(k).map((s,i)=>s[0]==='12:15'?o.slot:taban[i]):taban;
   /* Aynı iş birden çok dilime yayılıyorsa (Çar: Kürek 08:00 + 08:30) hepsi
      değişir; yoksa 'Antrenman'ın ardından 'Kürek' kalırdı (10 Kas). */
   return taban.map(is=>is===taban[si]?o.slot:is);
@@ -3302,8 +3392,8 @@ function renderHat(){
     secHap('htAksam',HAT_OZET_SAAT.map(x=>[x,x]),aksamGor,!a.aksam),anahtar('htAksamSw',!!a.aksam,'Akşam kontrolü'),
     a.aksam?'<div class="ht-alt">Yalnızca eksik kayıt varsa gider. Şu an gitseydi: '+(eks.length?esc(eks.join(' · ')):'eksik yok, gönderilmez')+'</div>':'');
   /* bugünün 3'ü */
-  const r5=satir('kitap',"Bugünün 3'ü",a.aksam?'Eksik kalırsa akşam kontrolüne eklenir':'Eksik kalırsa akşam bir kez',
-    '<span class="ht-hap sabit'+(a.uc?'':' kapali')+'">'+(a.aksam||'21:00')+'</span>',anahtar('htUcSw',!!a.uc,"Bugünün 3'ü hatırlatması"));
+  const r5=satir('kitap','Günün planı',a.aksam?'Eksik kalırsa akşam kontrolüne eklenir':'Eksik kalırsa akşam bir kez',
+    '<span class="ht-hap sabit'+(a.uc?'':' kapali')+'">'+(a.aksam||'21:00')+'</span>',anahtar('htUcSw',!!a.uc,"Günün planı hatırlatması"));
   /* sessiz */
   const sb=a.sessizBas||son.sessizBas||'23:00',ss=a.sessizSon||son.sessizSon||'07:30';
   const r3=satir('ay','Sessiz saat','Bildirim gelmez',
@@ -3323,7 +3413,7 @@ function renderHat(){
   $('htOnce').onclick=()=>hatKaydet(Object.assign({},a,{antOnceDk:onceOn?0:HAT_ONCE_DK[1]}),onceOn?'Antrenman saatinde sorulacak.':'Antrenmandan '+HAT_ONCE_DK[1]+' dk önce.');
   $('htAksamSw').onclick=()=>hatKaydet(Object.assign({},a,{aksam:a.aksam?'':aksamGor}),a.aksam?'Akşam kontrolü kapandı.':'Akşam kontrolü '+aksamGor+'.');
   $('htAksam').onchange=e=>hatKaydet(Object.assign({},a,{aksam:e.target.value}),'Akşam kontrolü '+e.target.value+'.');
-  $('htUcSw').onclick=()=>hatKaydet(Object.assign({},a,{uc:a.uc?0:1}),a.uc?"Bugünün 3'ü hatırlatması kapandı.":"Bugünün 3'ü eksik kalırsa akşam hatırlatılacak.");
+  $('htUcSw').onclick=()=>hatKaydet(Object.assign({},a,{uc:a.uc?0:1}),a.uc?"Günün planı hatırlatması kapandı.":"Kısa işler eksik kalırsa akşam hatırlatılacak.");
   $('htSessizSw').onclick=()=>{if(a.sessizBas){hatSessizAcik=false;hatKaydet(Object.assign({},a,{sessizBas:'',sessizSon:''}),'Sessiz saat kapandı.');}
     else hatKaydet(Object.assign({},a,{sessizBas:sb,sessizSon:ss}),'Sessiz saat '+sb+' – '+ss+'.');};
   $('htSessizHap').onclick=()=>{hatSessizAcik=!hatSessizAcik;renderHat();};
@@ -3345,7 +3435,7 @@ function gunOzetYaz(){
       ogun:meals.map(m=>[ogunAd(m),ogunDk(m),ogunYendi(m)?'yedi':ogunAtlandi(m)?'atla':'']),
       su:[suIcilenMl(),suHedefMl()],
       ant:{plan:ex.some(e=>setHedef(e[1]))&&!muafMi(tk)?1:0,bitti:sess.bitti?1:0,atla:si>-1&&yok[si]&&yok[si].a==='skip'?1:0}};
-    if(hatAyarNormal(hatAyar).uc)oz.uc=ucEksik(uc);
+    if(hatAyarNormal(hatAyar).uc)oz.uc=serbestGun(tk)?[]:ucEksik(uc);
     const j=JSON.stringify(oz);if(j===gunOzetSon)return;
     gunOzetSon=j;sSet('d:gunOzet',oz).then(()=>{if(hatAyarNormal(hatAyar).aksam)renderHat();});
   }catch(e){}
@@ -3387,7 +3477,8 @@ function yokPlanUret(){
      Tür (spor/rutin/...) bildirimin hangi karta götüreceğini belirliyor;
      gönderici YOK tablosunu tekrar yazmasın diye plana konuyor — program
      tek kaynakta, index.html'de kalıyor. */
-  for(let d=0;d<7;d++)p[d]=(SCHED[d]||[]).map((is,i)=>YOK[is]?[SLOTS[i][0],is,i,YOK[is]]:null).filter(Boolean);
+  const satir=(k,l)=>l.map((is,i)=>YOK[is]?[slotsFor(k)[i][0],is,i,YOK[is]]:null).filter(Boolean);
+  for(let i=0;i<7;i++){const k=dayBack(-i),d=haftaGunu(k);p[d]=satir(k,schedFor(k)[d]||[]);}
   /* Tarihe bağlı ezmeler 't:YYYY-AA-GG' anahtarıyla ekleniyor: gönderici
      önce bunlara bakıyor, yoksa haftagününe düşüyor. Ayrı önek sayesinde
      eski bir gönderici yeni planı okusa da bozulmuyor, yalnızca ezmeyi
@@ -3395,9 +3486,9 @@ function yokPlanUret(){
      ezmelerin bildirimde karşılığı yok, plan da şişmesin. */
   for(let i=0;i<21;i++){
     const k=dayBack(-i);
-    if(!progEzme(k)&&!muafMi(k))continue;
-    const g=gunSched(k);
-    p['t:'+k]=g.map((is,j)=>YOK[is]?[SLOTS[j][0],is,j,YOK[is]]:null).filter(Boolean);
+    const g=satir(k,gunSched(k));
+    /* Program sürümü 21 gün içinde değişiyorsa o günler de tarihle yazılır. */
+    if(progEzme(k)||muafMi(k)||JSON.stringify(g)!==JSON.stringify(p[haftaGunu(k)]))p['t:'+k]=g;
   }
   return p;
 }
@@ -3720,7 +3811,7 @@ function renderSched(){
   const el=document.getElementById('schedList');if(!el)return;
   bugunTazele();
   const k=schedKey(),bugunMu=schedGun===0;
-  const plan=gunSched(k),prog=gunProg(k);
+  const plan=gunSched(k),prog=gunProg(k),SL=slotsFor(k);
   const act=bugunMu?activeSlot():-1;
   schedShown=activeSlot();        /* saat dilimi değişince ticker yine tazelesin */
   const gd=new Date(k+'T12:00:00');
@@ -3730,10 +3821,10 @@ function renderSched(){
   const nowEl=document.getElementById('schedNow');
   if(nowEl)nowEl.textContent=bugunMu
     ?(act>-1?(plan[act]?('Şu an: '+plan[act]):'Şu an: serbest')
-      :(new Date().getHours()<8?'Program 08:00’de başlıyor':'Program bitti'))
+      :(nowMin()<hhmm(SLOTS[0][0])?'Program başlangıcı '+SLOTS[0][0]:'Program bitti'))
     :prog.title;
   el.innerHTML=plan.map((iş,i)=>{
-    const ov=bugunMu?(schedOvr[i]||{}):{},isim=ov.d!=null?ov.d:iş,t0=ov.t0||SLOTS[i][0],t1=ov.t1||SLOTS[i][1];
+    const ov=bugunMu?(schedOvr[i]||{}):{},isim=ov.d!=null?ov.d:iş,t0=ov.t0||SL[i][0],t1=ov.t1||SL[i][1];
     const bos=!isim,done=!!schedDone[i],gecmis=act>-1&&i<act,ovMu=bugunMu&&!!schedOvr[i];
     /* Başka gün SALT OKUNUR: tik d:sched:BUGÜN'e, düzenleme d:schedOvr:BUGÜN'e
        yazıyor — yarının satırını tiklemek bugünün kaydını bozardı. */
@@ -4424,7 +4515,7 @@ function renderEkipman(){
 }
 
 async function sessBaslat(){
-  if(aktifTab!=='antrenman')tabGec('antrenman',true,true);else window.scrollTo(0,0);
+  tabGec('antrenman',true,true);
   sess.on=true;restBip=false;delete sess.bitti;ekranAcikTut(true);
   if(!sess.bas)sess.bas=new Date().toTimeString().slice(0,5);
   if(sess.i===undefined)sess.i=0;
@@ -4737,7 +4828,7 @@ function ssTamGoster(ac){
      Seans yokken aynı yerde günün başlatma kartı durur. */
   const t=document.getElementById('antAktif');if(!t)return;
   t.hidden=false;
-  const g=document.getElementById('tabAntrenman');if(g)g.classList.toggle('seans',!!ac);document.documentElement.classList.toggle('seans-acik',!!ac);
+  const g=document.getElementById('tabSaglik');if(g)g.classList.toggle('seans',!!ac);document.documentElement.classList.toggle('seans-acik',!!ac);
   if(!ac)antHero();
 }
 function antHero(){
@@ -5105,7 +5196,7 @@ function exportCSV(){const rows=[['Tarih','Gün','Hareket','kg']];Object.keys(wt
   const a=document.createElement('a');a.href=url;a.download='antrenman-agirliklar.csv';a.click();URL.revokeObjectURL(url);}
 
 /* meals (today, day-aware) + macros */
-async function loadMeals(){ogunFav=await sGet('d:ogunFav')||[];const key='d:meals:'+todayKey();meals=await sGet(key)||MP[dow].map(m=>({slot:m[0],text:m[1],kcal:m[2],p:m[3],c:m[4],portion:0}));renderTargets();renderBars();renderMeals();}
+async function loadMeals(){ogunFav=await sGet('d:ogunFav')||[];const key='d:meals:'+todayKey();meals=await sGet(key)||mpFor(todayKey()).map(m=>({slot:m[0],text:m[1],kcal:m[2],p:m[3],c:m[4],portion:0}));renderTargets();renderBars();renderMeals();}
 async function saveMeals(){await sSet('d:meals:'+todayKey(),meals);}
 function renderTargets(){const el=document.getElementById('tgt');el.innerHTML='';const g=gunlukHedef();
   [['kcal','Kalori'],['p','Protein g'],['c','Karb g'],['y','Yağ g']].forEach(([k,l])=>{const f=document.createElement('div');f.className='f';
@@ -5172,7 +5263,7 @@ async function loadHabits(){
     const [m,x,w,q,r,s]=await Promise.all([sGet('d:morning:'+k),sGet('d:ex:'+k),sGet(K.water+':'+k),sGet('d:dequiz:'+k),sGet('d:runkm:'+k),sGet('d:supp:'+k)]);
     habPast.push({k,d,m,x,w,q,r,s});
   }
-  renderHabits();renderMorning();   // ihmal edilen hareket ancak geçmiş okununca bilinir
+  renderHabits();renderMorning();bugunTazele();   // ihmal edilen hareket ancak geçmiş okununca bilinir
 }
 const habToday=()=>({k:todayKey(),d:dow,m:morningDone,x:exDone,w:waterCount,q:deQuiz,r:runKmToday,s:suppDone});
 function habDays(){return [habToday()].concat(habPast||[]);}
@@ -5197,7 +5288,7 @@ function renderHabits(){
     for(let i=HAB_DOTS-1;i>=0;i--){const v=days[i];dots+='<i class="'+(v?h.st(v):'skip')+'" title="'+(v?v.k:'')+'"></i>';}
     return '<div class="hab"><span class="hab-n">'+h.ad+'</span><span class="hab-dots">'+dots+'</span>'+
       '<span class="hab-s'+(n?'':' zero')+'">'+(n?'🔥 '+n+' '+h.birim:'—')+'</span></div>';
-  }).join('')+'<div class="hab-foot">tik oranı %80+ sayılır · Pazar antrenmanda, koşusuz günler koşuda boş halka</div>';
+  }).join('')+'<div class="hab-foot">tik oranı %80+ sayılır · antrenman ya da koşu olmayan gün boş halka</div>';
 }
 
 /* ===== ADIMLAR (16 Eyl) =====
@@ -5574,7 +5665,7 @@ function sporBitti(){
 
 function gunlukHedef(){
   const oto=targets.cAuto!==false;
-  const bazC=oto?(CARB_BY_DAY[dow]??num(targets.c)):num(targets.c);
+  const bazC=oto?(karbGun(dow,todayKey())??num(targets.c)):num(targets.c);
   /* Protein ve yağ sabit, kalori farkı tamamen karbdan:
      kcal = taban + 4 × (günün karbı − haftalık karb tabanı). Karb kutusuna elle
      yazılırsa (cAuto=false) kaydırma yapılmaz, kullanıcının sayısı geçerlidir. */
@@ -6081,7 +6172,7 @@ function kulturUygula(d){
   FACTS=d.FACTS;FILMS=d.FILMS||[];ARTISTS=d.ARTISTS||[];BOOKS=d.BOOKS||[];HISTORY=d.HISTORY||[];PARA=d.PARA||[];
   return true;
 }
-function kulturCiz(){renderUc();renderKultListe();renderBugunKisa();renderFacts();renderFilm();renderArtist();renderBook();renderHistory();gridDizBir('gridKultur');}
+function kulturCiz(){renderUc();renderParaDers();renderKultListe();renderBugunKisa();renderFacts();renderFilm();renderArtist();renderBook();renderHistory();gridDizBir('gridKultur');}
 /* Önce cihazdaki kopya (çevrimdışı da açılsın), sonra ağdan tazesi.
    no-cache: GitHub Pages ETag ile 304 dönüyor, değişmediyse dosya yeniden inmiyor. */
 async function kulturYukle(){
@@ -6191,18 +6282,46 @@ function renderBook(){
 }
 
 /* ===== BUGÜNÜN 3'Ü (27 Ara) =====
-   Almanca quizi, sıralı para dersi, kültür önerisi. Okunacak değil BİTİRİLECEK
-   üç iş; her tik gerçek bir eylemden doğar (quiz bitti / soru cevaplandı /
+   Almanca quizi, sıralı para dersi, kültür önerisi. Günün planının (planGuncel)
+   kısa işleri; okunacak değil BİTİRİLECEK üç iş; her tik gerçek bir eylemden doğar (quiz bitti / soru cevaplandı /
    öneri listeye alındı ya da bitirildi), elle tik yok.
    d:uc:TARİH   {de:1, para:{i,p}, kul:{id,a}}
    d:paraDers   {sira, t:{dersNo:{k,g}}}     d:deTekrar {kelime:{k,g}}
    d:kultListe  {'film|Ad':{d:'liste'|'bitti'|'degil', g, p:1-3}} */
 let PARA=[],uc={},ucGun='',ucPast=[],ucAcik=null,ucKulTur=null,ucKulAtla=0,ucPuanId='',paraDers={sira:0,t:{}},kultListe={};
 const UC_GERI=90;
+/* d:plan:TARİH — günün donmuş planı (planKur). Kayıt yalnızca açılıştaki
+   senkron bitince yazılır: önce yazan cihaz diğerinin planını ezmesin. */
+let planB={l:[],cik:[]},planDevam=[],planHazir=false;
+async function planYukle(){
+  const k=todayKey();planB=await sGet('d:plan:'+k)||{l:[],cik:[]};planDevam=[];
+  for(let i=1;i<=7;i++){const o=await sGet('d:plan:'+dayBack(i));if(o&&o.l&&o.l.some(x=>x.t==='g')){planDevam=o.l.filter(x=>x.t==='g');break;}}
+}
+function planGuncel(){
+  const t=todayKey(),gp=opsP[opsAyar.gunler[new Date().getDay()]],r=opsGunPlanla(opsGorevler(),t,opsAyar.kapasite,gp&&gp.durum!=='arsiv'?gp.id:'');
+  const son=g=>!!(g.son&&g.son<=t),uygun=g=>g&&opsAcik(g)&&g.atanan==='dogukan'&&['waiting_approval','waiting_response','blocked'].indexOf(g.durum)<0&&!(g.plan>t&&!son(g));
+  const l=planKur(planB.l,planB.cik,planDevam.filter(x=>uygun(opsG[x.id])).map(x=>({id:x.id,e:(x.e||0)+1,son:son(opsG[x.id])})),
+    r.plan.concat(r.oneri).map(g=>({id:g.id,son:son(g)})),['de','para','kul'],serbestGun(t));
+  if(planHazir&&JSON.stringify(l)!==JSON.stringify(planB.l)){planB=Object.assign({},planB,{l:l});sSet('d:plan:'+t,planB);}
+  /* Bu cihazda bulunmayan ya da iptal edilen görev satır açmaz. */
+  return l.filter(x=>x.t==='k'||(opsG[x.id]&&opsG[x.id].durum!=='cancelled'));
+}
+const planBitti=x=>x.t==='k'?!!uc[x.id]:opsG[x.id].durum==='completed';
+/* İkinci kez sarkan iş için karar: bugün kalsın / haftaya / bugünden çıkar.
+   Çıkarmak görevi silmez ya da iptal etmez, yalnızca gününü kaldırır. */
+async function planKarar(id,ne){
+  const g=opsG[id],t=todayKey(),once=planB,eskiPlan=g.plan;
+  if(ne==='bugun')planB=Object.assign({},planB,{l:planB.l.map(x=>x.id===id?Object.assign({},x,{e:0}):x)});
+  else{planB=Object.assign({},planB,{l:planB.l.filter(x=>x.id!==id),cik:(planB.cik||[]).concat(id)});g.plan=ne==='hafta'?gunEkle(t,7):'';
+    opsIz(g,ne==='hafta'?'Haftaya bırakıldı':'Günü kaldırıldı');await opsGorevYaz(g);}
+  await sSet('d:plan:'+t,planB);opsCiz();
+  if(ne!=='bugun')toastGoster(ne==='hafta'?'Haftaya bırakıldı.':'Bugünden çıktı, Projeler’de duruyor.',{ad:'Geri al',f:async()=>{
+    planB=once;await sSet('d:plan:'+t,planB);g.plan=eskiPlan;await opsGorevYaz(g);opsCiz();}});
+}
 async function ucYukle(){
-  ucGun=todayKey();uc=await sGet('d:uc:'+ucGun)||{};
+  ucGun=todayKey();uc=await sGet('d:uc:'+ucGun)||{};await planYukle();
   paraDers=await sGet('d:paraDers')||{sira:0,t:{}};kultListe=await sGet('d:kultListe')||{};
-  ucPast=await Promise.all(Array.from({length:UC_GERI},(_,i)=>sGet('d:uc:'+dayBack(i+1))));
+  ucPast=await Promise.all(Array.from({length:UC_GERI},(_,i)=>sGet('d:uc:'+dayBack(i+1)).then(v=>v||(serbestGun(dayBack(i+1))?'serbest':null))));
 }
 async function ucIsaretle(k,v){
   if(ucGun!==todayKey())await ucYukle();      // sayfa gece yarısını açık geçirdiyse
@@ -6234,7 +6353,7 @@ async function kultKaydet(id,kayit,sayilir){
     kultListe=Object.assign({},kultListe);if(once)kultListe[id]=once;else delete kultListe[id];
     await sSet('d:kultListe',kultListe);if(!onceUc&&uc.kul&&uc.kul.id===id)await ucIsaretle('kul',null);ucHepsi();}});
 }
-function ucHepsi(){renderUc();renderKultListe();gunOzetYaz();}
+function ucHepsi(){renderUc();renderKultListe();renderParaDers();gunOzetYaz();}
 const ucPuanHTML=id=>'<p style="margin-top:12px">Nasıldı?</p><div class="uc-d">'+[[3,'Sevdim'],[2,'Fena değil'],[1,'Sevmedim']].map(p=>'<button class="uc-b" data-puan="'+p[0]+'" data-id="'+esc(id)+'">'+p[1]+'</button>').join('')+'</div>';
 function ucPuanBagla(el){el.querySelectorAll('[data-puan]').forEach(b=>b.onclick=()=>kultKaydet(b.dataset.id,{d:'bitti',g:todayKey(),p:+b.dataset.puan},true));}
 /* Vakti gelen yanlış soru yeni dersin önüne geçer. */
@@ -6287,19 +6406,24 @@ function ucHaftaHTML(){
 function renderUc(){
   const el=document.getElementById('ucKart');if(!el||!ucGun)return;
   if(ucGun!==todayKey()){ucYukle().then(()=>{ucAcik=null;renderUc();});return;}
-  const eks=UC_IS.filter(x=>!uc[x[0]]),n=3-eks.length,seri=ucSeri([uc].concat(ucPast));
-  const bas='<div class="uc-bas"><h3>Bugünün 3\'ü</h3>'+(seri?'<small>'+seri+' gün seri</small>':'')+'<span class="uc-say">'+n+' / 3</span></div>';
-  const acik=ucAcik||(eks[0]&&eks[0][0])||'';
+  /* Cuma akşamı serbest: biten ve son tarihi gelen dışında satır kalmaz. */
+  const cumaAksam=v27Mi(ucGun)&&dow===5&&nowMin()>=1110;
+  const P=planGuncel().filter(x=>!cumaAksam||planBitti(x)||(x.t==='g'&&opsG[x.id].son&&opsG[x.id].son<=ucGun)),n=P.filter(planBitti).length,seri=ucSeri([uc].concat(ucPast));
+  const eks=P.filter(x=>x.t==='k'&&!uc[x.id]).map(x=>[x.id]);
+  const bas='<div class="uc-bas"><h3>Bugünün planı</h3>'+(seri?'<small>'+seri+' gün seri</small>':'')+(P.length?'<span class="uc-say">'+n+' / '+P.length+'</span>':'')+'</div>';
+  const acik=ucAcik||'';
   const pi=paraBugun(),kal=deQuiz?Math.max(0,5-deQuiz.i):5;
-  const R=[['de','Almanca',uc.de?'Quiz bitti':kal<5?kal+' soru kaldı':'5 soru'],
-    ['para','Para dersi',pi>-1?PARA[pi][1]:''],
-    ['kul','Film, müzik, kitap',uc.kul?ktBul(uc.kul.id).ad:'Bir öneri seç']];
-  el.innerHTML=bas+(!eks.length&&!ucAcik?'<p class="posta-not" style="margin:6px 0 0">Bugünlük tamam. <button class="ibtn" data-uc-gor>Göster</button></p>':
-    R.map(r=>'<div class="uc-r'+(uc[r[0]]?' ok':'')+'"><button class="uc-s" data-uc="'+r[0]+'" aria-expanded="'+(acik===r[0])+'"><i>'+(uc[r[0]]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IK.tik+'</svg>':'')+'</i><span>'+r[1]+'<small>'+esc(r[2])+'</small></span></button>'+
-      (acik===r[0]?'<div class="uc-ic">'+(r[0]==='de'?'<div id="ucQuiz"></div>':r[0]==='para'?ucParaHTML():ucKulHTML())+'</div>':'')+'</div>').join(''))+ucHaftaHTML();
+  const R={de:['Almanca',uc.de?'Quiz bitti':kal<5?kal+' soru kaldı':'5 soru','5 dk'],
+    para:['Para dersi',pi>-1?PARA[pi][1]:'','3 dk'],
+    kul:['Film, müzik, kitap',uc.kul?ktBul(uc.kul.id).ad:'Bir öneri seç','2 dk']};
+  const satirG=x=>{const g=opsG[x.id];return opsSatir(g)+(x.e>=PLAN_SOR&&opsAcik(g)?'<div class="uc-d uc-sor"><p>'+x.e+' gündür sarkıyor. Ne yapalım?</p><button class="uc-b" data-pk="bugun|'+esc(x.id)+'">Bugün</button><button class="uc-b" data-pk="hafta|'+esc(x.id)+'">Haftaya</button><button class="uc-b" data-pk="cik|'+esc(x.id)+'">Vazgeç</button></div>':'');};
+  const satirK=x=>{const r=R[x.id],ok=uc[x.id];return '<div class="uc-r'+(ok?' ok':'')+'"><button class="uc-s" data-uc="'+x.id+'" aria-expanded="'+(acik===x.id)+'"><i>'+(ok?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IK.tik+'</svg>':'')+'</i><span>'+r[0]+'<small>'+esc(r[1])+'</small></span><em>'+r[2]+'</em></button>'+
+      (acik===x.id?'<div class="uc-ic">'+(x.id==='de'?'<div id="ucQuiz"></div>':x.id==='para'?ucParaHTML():ucKulHTML())+'</div>':'')+'</div>';};
+  el.innerHTML=bas+(P.length?P.map(x=>x.t==='g'?satirG(x):satirK(x)).join(''):'<p class="posta-not" style="margin:6px 0 0">'+(cumaAksam?'Bu akşam':'Bugün')+' serbest. Plan ve öneri yok.</p>')+ucHaftaHTML();
+  opsBagla(el);
   const q=(a,f)=>el.querySelectorAll('['+a+']').forEach(b=>b.onclick=()=>f(b));
-  q('data-uc',b=>{ucAcik=acik===b.dataset.uc?(eks.length?'-':null):b.dataset.uc;renderUc();});
-  q('data-uc-gor',()=>{ucAcik='-';renderUc();});
+  q('data-uc',b=>{ucAcik=acik===b.dataset.uc?null:b.dataset.uc;renderUc();});
+  q('data-pk',b=>{const [ne,id]=b.dataset.pk.split('|');planKarar(id,ne);});
   q('data-uc-ileri',()=>{ucAcik=null;renderUc();});
   q('data-uc-liste',()=>kartaGit(document.querySelector('[data-k="kultListe"]')));
   q('data-kt',b=>{ucKulTur=b.dataset.kt;ucKulAtla=0;ucPuanId='';renderUc();});
@@ -6312,6 +6436,14 @@ function renderUc(){
   ucPuanBagla(el);
   quizCiz(document.getElementById('ucQuiz'));
 }
+/* Gelişim ▸ Para dersleri: okunan dersler, yeniden okunabilsin diye. */
+function renderParaDers(){
+  const el=document.getElementById('pdBox');if(!el||!PARA.length)return;
+  const n=Math.min(paraDers.sira,PARA.length);
+  document.getElementById('pdMeta').textContent=n+' / '+PARA.length;
+  el.innerHTML=(uc.para?'':'<p class="posta-not" style="margin:0 0 8px">Bugünün dersi Bugün ekranındaki planda.</p>')+
+    PARA.slice(0,n).map((x,i)=>'<details class="pd"><summary><span>'+(i+1)+'. '+esc(x[1])+'</span></summary><p>'+esc(x[2])+'</p><p class="uc-alt">'+esc(x[5])+'</p></details>').reverse().join('');
+}
 let klPuanId='';
 function renderKultListe(){
   const el=document.getElementById('klBox');if(!el)return;
@@ -6320,7 +6452,7 @@ function renderKultListe(){
   document.getElementById('klMeta').textContent=l.length+' bekliyor';
   el.innerHTML=(l.length?l.map(o=>'<div class="kl-r"><b>'+esc(o.b.ad)+'</b><small>'+KT[o.b.t].ad+' · '+esc(KT[o.b.t].alt(o.b.x))+'</small>'+
       (klPuanId===o.id?ucPuanHTML(o.id):'<div class="uc-d"><button class="uc-b" data-klb="'+esc(o.id)+'">'+KT[o.b.t].fiil+'</button><button class="uc-b" data-kls="'+esc(o.id)+'">Çıkar</button></div>')+'</div>').join('')
-    :'<div class="empty">Liste boş. Bugün ekranındaki öneriden "Listeme al" dersen burada birikir.</div>')+
+    :'<div class="empty">Liste boş. Bugün ekranındaki plandan "Listeme al" dersen burada birikir.</div>')+
     (bt.length?'<button class="katla" data-kat="klBitti">Bitirdiklerim ('+bt.length+')<span class="ok">▾</span></button><div id="klBitti" hidden>'+bt.map(o=>'<div class="kl-r"><b>'+esc(o.b.ad)+'</b><small>'+KT[o.b.t].ad+' · '+gunAd(o.k.g)+' · '+({3:'sevdim',2:'fena değil',1:'sevmedim'}[o.k.p]||'')+'</small></div>').join('')+'</div>':'');
   el.querySelectorAll('[data-klb]').forEach(b=>b.onclick=()=>{klPuanId=b.dataset.klb;renderKultListe();});
   el.querySelectorAll('[data-kls]').forEach(b=>b.onclick=async()=>{const id=b.dataset.kls,once=kultListe[id];
@@ -7217,9 +7349,9 @@ function renderKartlar(){
   if(!kartAcik){el.innerHTML='';return;}
   /* Grup gridleri kendi başlıklarıyla; gridsiz kartlar bölümün DOM sırasıyla. */
   const gruplar=[['Bugün','#tabBugun','']];
-  document.querySelectorAll('#tabTakip .grup,#tabKesif .grup').forEach(g=>{
+  document.querySelectorAll('#tabSaglik .grup,#tabGelisim .grup,#tabDiger .grup').forEach(g=>{
     const gr=g.querySelector('.grid');
-    gruplar.push([(g.closest('#tabTakip')?'Takip · ':'Keşif · ')+g.getAttribute('aria-label'),'',gr?gr.id:'',g]);
+    gruplar.push([({saglik:'Sağlık · ',gelisim:'Gelişim · '}[g.closest('.tabpanel').dataset.tab]||'Diğer · ')+g.getAttribute('aria-label'),'',gr?gr.id:'',g]);
   });
   gruplar.push(['Sistem Durumu','#sistemBox','']);
   let html='<div class="kart-not">Tiki kaldırdığın kart sayfadan kalkar — <b>veri silinmez</b>, '+
@@ -7260,11 +7392,14 @@ function renderKartlar(){
    yapmalıyım". d:tab hâlâ yazılıyor (cihaza özel, SYNC_SKIP) ama açılışta
    okunmuyor; eski 'spor'/'dunya' değerleri zararsız kalıyor. */
 let aktifTab='bugun';
-/* 30 Kas: mobil yenileme — Bugün / Antrenman / Beslenme / Diğer. Eski
+/* 27 Ara: Bugün / Projeler / Sağlık / Gelişim / Diğer. 'antrenman' ve
+   'beslenme' Sağlık'ın alt sekmesi olarak açılır (TAB_ESKI). Eski
    takip/kesif/spor/dunya değerleri (d:tab, bildirim bağlantıları) Diğer'e düşer. */
-const BOLUMLER={bugun:['tabBugun','tabBtnBugun'],projeler:['tabProjeler','tabBtnProjeler'],antrenman:['tabAntrenman','tabBtnAntrenman'],
-  beslenme:['tabBeslenme','tabBtnBeslenme'],diger:['tabDiger','tabBtnDiger']};
+const BOLUMLER={bugun:['tabBugun','tabBtnBugun'],projeler:['tabProjeler','tabBtnProjeler'],saglik:['tabSaglik','tabBtnSaglik'],
+  gelisim:['tabGelisim','tabBtnGelisim'],diger:['tabDiger','tabBtnDiger']};
+const TAB_ESKI={antrenman:['saglik','antrenman'],beslenme:['saglik','beslenme'],kultur:['gelisim','kultur'],almanca:['gelisim','almanca']};
 function tabGec(ad,kaydet,kaydir){
+  const eski=TAB_ESKI[ad];if(eski)ad=eski[0];
   if(ad==='spor'||ad==='dunya'||ad==='takip'||ad==='kesif')ad='diger';
   if(!BOLUMLER[ad])ad='bugun';
   const degisti=aktifTab!==ad;
@@ -7278,7 +7413,8 @@ function tabGec(ad,kaydet,kaydir){
   if(p)p.querySelectorAll('.grid').forEach(g=>{if(GRIDLER.indexOf(g.id)>-1)gridDizBir(g.id);});
   if(ad==='diger'&&altSekme.diger==='gecmis')try{renderGecmis();}catch(e){}
   mealBoyHepsi();          // gizliyken olculemeyen ogun kutulari simdi boylanir
-  if(kaydir&&degisti)window.scrollTo(0,0);
+  if(eski)altSekmeGec(ad,eski[1],true);
+  if(kaydir&&(degisti||eski))window.scrollTo(0,0);
   if(kaydet)sSet('d:tab',ad);
   document.body.dataset.sekme=ad;     // mockup: Hızlı kayıt düğmesi yalnız Bugün'de
 }
@@ -7292,13 +7428,15 @@ const ALT_SEKME={
   bugun:[['kalan','Kalan',['[data-k="kalan"]']],['plan','Program',['[data-k="prog"]']],
          ['harcama','Harcama',['[data-k="harcadik"]']],
          ['yoklama','Yoklama',['[data-k="yoklama"]']]],
-  /* Piyasa, gündem, kültür başta (27 Ara): kullanıcı öne çıkarılmasını istedi. */
+  /* Piyasa ve gündem başta: kullanıcı öne çıkarılmasını istedi. */
+  saglik:[['antrenman','Antrenman',['#antAktif','.grup[aria-label="Performans"]','.grup[aria-label="Ekipman"]']],
+          ['beslenme','Beslenme',['.grup[aria-label="Beslenme"]']],['vucut','Vücut',['.grup[aria-label="Vücut"]']]],
+  gelisim:[['almanca','Almanca',['.grup[aria-label="Öğrenme"]']],['kultur','Kültür',['.grup[aria-label="Kültür"]']],
+           ['para','Para dersleri',['.grup[aria-label="Para dersleri"]']]],
   diger:[['piyasa','Piyasa',['.grup[aria-label="Piyasalar"]']],['gundem','Gündem',['.grup[aria-label="Gündem"]']],
-         ['kultur','Kültür',['.grup[aria-label="Kültür"]']],
-         ['kariyer','Kariyer',['.grup[aria-label="Kariyer"]']],['gecmis','Geçmiş',['.grup[aria-label="İlerleme"]']],
+         ['para','Para',['.grup[aria-label="Para"]']],['kariyer','Kariyer',['.grup[aria-label="Kariyer"]']],['gecmis','Geçmiş',['.grup[aria-label="İlerleme"]']],
          ['hatirlatma','Hatırlatmalar',['.grup[aria-label="Hatırlatmalar"]']],
-         ['saglik','Sağlık',['.grup[aria-label="Sağlık"]']],['para','Para',['.grup[aria-label="Para"]']],
-         ['ogrenme','Öğrenme',['.grup[aria-label="Öğrenme"]']],['gelen','Gelen',['.grup[aria-label="Gelen kutusu"]']]]
+         ['gelen','Gelen',['.grup[aria-label="Gelen kutusu"]']]]
 };
 let altSekme={};
 const altPanel=tab=>document.querySelector('.tabpanel[data-tab="'+tab+'"]');
@@ -7310,7 +7448,7 @@ function altSekmeKur(){
     nav.className='altbar';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Alt bölümler');
     nav.innerHTML=ALT_SEKME[tab].map(a=>'<button class="altbtn" role="tab" data-alt="'+a[0]+'">'+esc(a[1])+'</button>').join('');
     /* Takip/Keşif'te en üste; Bugün'de 'Günün tamamı' başlığının yerine */
-    const yer=tab==='bugun'?p.querySelector('.gunprog > .bolum-bas'):p.firstChild;
+    const yer=tab==='bugun'?p.querySelector('.gunprog > .bolum-bas'):p.querySelector('.sayfa-bas').nextSibling;
     (yer&&yer.parentNode||p).insertBefore(nav,yer);if(tab==='bugun'&&yer)yer.hidden=true;
     const btns=[...nav.querySelectorAll('.altbtn')];
     btns.forEach((b,i)=>{
@@ -7482,18 +7620,20 @@ function renderBugunKisa(){
   const bist=worldIdx.find(x=>x.code==='XU100.IS');if(bist)k.push(['BIST 100',trS(bist.price),bist.chg]);
   const hb=[world[0],trNews[0],news[0]].filter(Boolean);
   const u=paraUyari(fin,todayKey(),finGizli);
-  let h=u.map(x=>'<div class="bk-uyari"><button data-bk="para">'+(x.tur==='kart'
+  const pu=document.getElementById('paraUyari');
+  const uy=u.map(x=>'<div class="bk-uyari"><button data-bk="para">'+(x.tur==='kart'
       ?'Kart ödemesi '+(x.gun===0?'bugün son gün':x.gun+' gün kaldı')+' · '+tl(x.borc)
       :'Ödeme alınamadı: '+esc(x.ad)+' · '+gunAd(x.gun))+'</button><button class="del" data-bkx="'+esc(x.id)+'" aria-label="Kapat">×</button></div>').join('');
+  pu.hidden=!uy;pu.innerHTML=uy;let h='';
   if(k.length)h+=git('doviz','Piyasa')+'<div class="bk-kur">'+k.map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b><span class="'+yon(x[2])+'">'+esc(x[2]||'')+'</span></div>').join('')+'</div>';
   if(hb.length)h+=git('gundem','Gündem')+'<div class="bk-haber">'+hb.map(n=>{
       const t=(typeof n==='string'?n:n.t||'').replace(/^[^\p{L}\p{N}"'“‘]+/u,''),l=typeof n==='object'&&n.link||'';
       return /^https?:\/\//i.test(l)?'<a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':'<p>'+esc(t)+'</p>';}).join('')+'</div>';
   if(FACTS.length){const f=FACTS[(doy()+factOff)%FACTS.length];
     h+=git('kultur','Kültür')+'<div class="bk-kult"><p>'+esc(factMetin(f))+'</p>'+'</div>';}
-  el.hidden=!h;el.innerHTML=h;
-  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>kartaGit(document.querySelector('section.card[data-k="'+b.dataset.bk+'"]')));
-  el.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=()=>finGizle(b.dataset.bkx));
+  el.hidden=!h;el.innerHTML=h;document.getElementById('kisaKat').hidden=!h;
+  document.querySelectorAll('#paraUyari [data-bk],#bugunKisa [data-bk]').forEach(b=>b.onclick=()=>kartaGit(document.querySelector('section.card[data-k="'+b.dataset.bk+'"]')));
+  pu.querySelectorAll('[data-bkx]').forEach(b=>b.onclick=()=>finGizle(b.dataset.bkx));
 }
 function renderWorld(){const el=document.getElementById('worldList');if(!el)return;
   newsRows(world.slice(0,6),el,'Feed çalışınca (09:00/14:00) buraya düşer.');}
@@ -9477,7 +9617,7 @@ function uzakEksik(data){
    sayfa yenilenmez. */
 function uzakUygula(adlar){
   if(!adlar||!adlar.length)return;
-  if(adlar.every(k=>/^d:(?:g:|gx:|p:|gun:|opsAyar$)/.test(k))){opsYukle();return;}
+  if(adlar.every(k=>/^d:(?:g:|gx:|p:|gun:|plan:|opsAyar$)/.test(k))){planYukle().then(opsYukle);return;}
   syncReload();
 }
 async function ghApi(yol,opt){
@@ -9492,8 +9632,9 @@ async function syncFindGist(){
   /* Birden fazla panel gist'i olabilir: bir cihaz digerinden once baglanip bos bir
      yedek olusturmussa iki tane olur. En BUYUK dosyayi (en cok kayit tasiyani) sec;
      esitlikte en son guncelleneni. Ilk bulunani almak bos yedegi secebiliyordu. */
-  const list=await ghApi('/gists?per_page=100');
-  const aday=(list||[]).filter(x=>x&&x.files&&x.files[SYNC_FILE])
+  const list=[];
+  for(let n=1;n<=20;n++){const l=await ghApi('/gists?per_page=100&page='+n);list.push(...(l||[]));if(!l||l.length<100)break;}
+  const aday=list.filter(x=>x&&x.files&&x.files[SYNC_FILE])
     .sort((a,b)=>(b.files[SYNC_FILE].size||0)-(a.files[SYNC_FILE].size||0)
       ||(new Date(b.updated_at)-new Date(a.updated_at)));
   return aday.length?aday[0].id:null;
@@ -9528,7 +9669,12 @@ async function syncPull(sessiz){
   }catch(e){syncMsg=e.message;renderSyncState();return 0;}
   finally{syncBusy=false;}
 }
-async function syncPush(){
+/* 27 Ara: `yeni` verilmeden ASLA yeni yedek açılmaz. Eskiden yedeği bilmeyen
+   cihaz sormadan ikincisini oluşturuyor, iki cihaz ayrı yedeklere yazıyordu.
+   Önce aranır (hata olursa hiçbir şey yazılmaz); yoksa kullanıcıya sorulur. */
+const SYNC_YOK='Bu hesapta panel yedeği bulunamadı.';
+const syncYeniSor=()=>confirm(SYNC_YOK+' Paneli başka bir cihazda kullanıyorsan Vazgeç de ve aynı GitHub hesabının token\'ını kullan. İlk kez kuruyorsan Tamam de: yeni yedek açılır.');
+async function syncPush(yeni){
   if(!syncCfg||!syncCfg.token)return false;
   if(syncBusy){schedulePush();return false;}              // çekme sürüyor: yazma kaybolmasın
   syncBusy=true;
@@ -9541,6 +9687,8 @@ async function syncPush(){
        kalan pencerede ezilen kaydı, sahibi cihaz bir sonraki çekişte fark
        edip yeniden gönderir (uzakEksik). Uzak okunamıyorsa YAZILMAZ. */
     let uzakDegisen=[];
+    if(!syncCfg.gistId){syncCfg.gistId=await syncFindGist();if(syncCfg.gistId)await syncSaveCfg();}
+    if(!syncCfg.gistId&&yeni!==true)throw new Error(SYNC_YOK+' Senkron ▸ Şimdi gönder ile açabilirsin.');
     if(syncCfg.gistId){
       const g=await ghApi('/gists/'+syncCfg.gistId),f=g.files&&g.files[SYNC_FILE];
       if(f){if(f.truncated)throw new Error('yedek çok büyük (1 MB üstü)');
@@ -9628,14 +9776,16 @@ function openSyncBox(){
       syncCfg.gistId=await syncFindGist();await syncSaveCfg();
       if(syncCfg.gistId){const d=await syncPull(1);await syncPush();
         not('Bağlandı. Yedek bulundu, '+d+' kayıt bu cihaza indi.');if(d)setTimeout(syncReload,900);}
-      else{await syncPush();not('Bağlandı. Bu cihazın verisinden yeni bir gizli gist oluşturuldu.');}
+      else if(syncYeniSor()){const ok=await syncPush(true);not(ok?'Bağlandı. Bu cihazın verisinden yeni bir gizli gist oluşturuldu.':'<span class="sync-warn">'+esc(syncMsg||'olmadı')+'</span>');}
+      else not('Token kaydedildi, yedek açılmadı. '+SYNC_YOK);
       renderSyncState();
     }catch(e){syncCfg=null;await syncSaveCfg();not('<span class="sync-warn">Olmadı: '+esc(e.message)+'</span>');renderSyncState();}
   };
   if(bagli){
     document.getElementById('syncNow').onclick=async()=>{not('Çekiliyor…');const d=await syncPull(1);
       not(d?d+' kayıt güncellendi, sayfa yenileniyor…':(syncMsg?'<span class="sync-warn">'+esc(syncMsg)+'</span>':'Zaten güncel.'));if(d)setTimeout(syncReload,700);};
-    document.getElementById('syncUp').onclick=async()=>{not('Gönderiliyor…');const ok=await syncPush();
+    document.getElementById('syncUp').onclick=async()=>{not('Gönderiliyor…');let ok=await syncPush();
+      if(!ok&&syncCfg&&!syncCfg.gistId&&syncMsg.indexOf(SYNC_YOK)===0&&syncYeniSor())ok=await syncPush(true);
       not(ok?'Gönderildi.':'<span class="sync-warn">'+esc(syncMsg||'olmadı')+'</span>');};
     document.getElementById('syncOff').onclick=async()=>{syncCfg=null;await sSet(K.sync,null);
       renderSyncState();not('Bu cihazdan çıkarıldı. Veri silinmedi, yalnız senkron durdu.');};
@@ -9762,7 +9912,7 @@ function bugunTazele(){
 function renderBugun(){
   if(!document.getElementById('simdiBox'))return;
   renderSimdi();renderSirada();renderKalan();renderBaglam();
-  try{renderUc();renderAdim1();renderKompakt();}catch(e){console.error(e);}
+  try{renderSelam();renderUc();renderAdim1();renderKompakt();}catch(e){console.error(e);}
   gunOzetYaz();
 }
 
@@ -9798,10 +9948,10 @@ function renderSimdi(){
   }else{
     kart.classList.remove('aktif');
     const sonraki=plan.findIndex((is,i)=>is&&nowMin()<hhmm(SLOTS[i][0]));
-    const once=new Date().getHours()<8;
+    const once=nowMin()<hhmm(SLOTS[0][0]);
     html='<div class="simdi-ust"><span class="simdi-k sakin"><i></i>Şimdi</span>'+
       (slotlar.length?'<span class="simdi-say">'+cevapli.length+' / '+slotlar.length+'</span>':'')+'</div>'+
-      '<div class="simdi-ad">'+(act>-1?'Serbest':(once?'Program 08:00’de başlıyor':'Program bitti'))+'</div>'+
+      '<div class="simdi-ad">'+(act>-1?'Serbest':(once?'Program başlangıcı '+SLOTS[0][0]:'Program bitti'))+'</div>'+
       (sonraki>-1?'<div class="simdi-saat">Sıradaki: '+esc(dilimGorunum(sonraki,plan).t0)+' · '+esc(dilimGorunum(sonraki,plan).ad)+'</div>':'')+seg;
   }
   if(muaf)html+='<div class="durum-pill">'+durumRozeti('muaf')+'<span>Bugün muaf — spor ve rutin beklenmiyor</span></div>';
@@ -9988,24 +10138,60 @@ function adimAdaylari(){
     out.push({k:'bg',ik:o.ik,bas:o.m,alt:o.alt||'',d:o.d,f:o.f}));}catch(e){}
   return out;
 }
+/* Bugün yapılacak spor: ağırlık ya da koşu. Bitti/atlandı/muaf ise null. */
+function bugunAntrenman(){
+  try{
+    const tk=todayKey(),prg=gunBugun(),agir=prg.ex.some(e=>setHedef(e[1])),si=antSlotIdx();
+    if(muafMi(tk)||sess.bitti||!(agir||prg.run)||(si>-1&&yok[si]&&(yok[si].a==='skip'||!agir))||(!agir&&num(runKmToday)>0))return null;
+    const t=antTurFor(tk).find(x=>x[0]===gunTuru(tk));
+    return {ad:t?t[1]:String(prg.title||'').split(' — ')[0],alt:String(prg.title||'').split(' — ')[1]||'',n:prg.ex.length,agir:agir,si:si,saat:si>-1?SLOTS[si][0]:''};
+  }catch(e){return null;}
+}
+/* Üst satır: selam, günün tek cümlesi ve en fazla 3 sayı. Sayılar yalnızca
+   kayıtlardan: d:vol (antrenman), öğün işaretleri, su. */
+function renderSelam(){
+  const p=document.getElementById('selamAlt');if(!p)return;
+  const tk=todayKey(),a=bugunAntrenman(),pi=schedBugun().indexOf('Kişisel proje'),par=[];
+  if(muafMi(tk))par.push('Bugün muaf');else if(ofisGunu(tk))par.push('Ofis günü');else if(serbestGun(tk))par.push('Bugün serbest');
+  if(a&&!(a.si>-1&&nowMin()>=hhmm(SLOTS[a.si][1])+120))par.push((a.saat?a.saat+' ':'')+a.ad);else if(sess.bitti)par.push('Antrenman bitti');
+  if(pi>-1&&nowMin()<hhmm(SLOTS[pi][1]))par.push(SLOTS[pi][0]+' proje');
+  p.textContent=par.join(' · ');
+  const agirMi=k=>!muafMi(k)&&gunProg(k).ex.some(e=>setHedef(e[1])),bas=(dow+6)%7;
+  let hedef=0,yap=0;for(let i=-6+bas;i<=bas;i++){const k=dayBack(i);if(agirMi(k))hedef++;if(i>=0&&(num(vol[k])>0||(i===0&&sess.bitti)))yap++;}
+  const L=[];
+  if(hedef||yap)L.push(['antrenman',yap+'/'+Math.max(hedef,yap),'haftalık spor']);
+  if(meals.length)L.push(['beslenme',meals.filter(ogunYendi).length+'/'+meals.length,'öğün']);
+  const sl=ml=>(ml/1000).toLocaleString('tr-TR',{maximumFractionDigits:1});
+  L.push(['beslenme',sl(suIcilenMl())+'/'+sl(suHedefMl()),'litre su']);
+  const el=document.getElementById('selamSay');
+  el.innerHTML=L.map(x=>'<button data-ss="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('');
+  el.querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>tabGec(b.dataset.ss,true,true));
+}
 function renderAdim1(){
   const el=document.getElementById('adimBox1');if(!el)return;
-  const a=adimAdaylari()[0];
+  let a=adimAdaylari()[0];
+  /* Bugünün antrenmanı saatine kadar da burada durur; yalnız başlamış ya da
+     unutulmuş seans onun önüne geçer. */
+  const an=bugunAntrenman(),gecti=an&&an.si>-1&&nowMin()>=hhmm(SLOTS[an.si][1])+120,
+    erken=an&&an.si>-1&&nowMin()<hhmm(SLOTS[an.si][0])-30;
+  if(an&&!gecti&&!(a&&a.k==='ant'&&(sess.on||sess.bas)))a={k:'ant',ik:'oynat',saat:an.saat,bas:an.ad,alt:an.agir?(an.alt?an.alt+' · ':'')+an.n+' hareket':(gununEx().filter(e=>/^(?:Hızlı|Kolay koşu|Hafif hafta)/.test(e[0])).map(e=>e[0].replace(/ \(.*/,'')+' · '+e[1])[0]||''),
+    /* Erken dokunuş seansı başlatıp saatini yazmasın: yarım saatten önce yalnız ekranı açar. */
+    d:erken?'Aç':'Başlat',f:()=>an.agir&&!erken?sessBaslat():tabGec('antrenman',true,true),
+    d2:an.agir?'Bugün yapamadım':'Koştum',f2:()=>an.agir?exYapamadim():yokCevapla(an.si,'ok')};
+  if(a&&a.k==='ant'&&an&&!an.agir&&an.si<0)delete a.d2;
   if(!a){
-    const plan=schedBugun(),sonraki=plan.findIndex((is,i)=>is&&nowMin()<hhmm(SLOTS[i][0]));
-    el.innerHTML='<div class="adim-k"><i></i>Sıradaki adım</div><div class="adim-bas">Şu an bekleyen bir şey yok</div>'+
-      (sonraki>-1?'<div class="adim-alt">Sonra: '+esc(dilimGorunum(sonraki,plan).t0)+' · '+esc(dilimGorunum(sonraki,plan).ad)+'</div>':'');
+    const plan=schedBugun(),i=plan.findIndex((is,i)=>is&&nowMin()<hhmm(SLOTS[i][0])),g=i>-1?dilimGorunum(i,plan):null;
+    el.innerHTML='<div class="ys"><div class="ys-m"><small>Sıradaki'+(g?' · '+esc(g.t0):'')+'</small><b>'+(g?esc(g.ad):'Bekleyen bir şey yok')+'</b></div></div>';
     return;
   }
-  el.innerHTML='<div class="adim-k2">Sıradaki adım</div>'+
-    '<button class="adim-sat" id="adimSat">'+ikon(a.ik)+'<div style="min-width:0;flex:1;text-align:left"><div class="adim-bas">'+esc(a.bas)+'</div>'+
-    (a.alt?'<div class="adim-alt">'+esc(a.alt)+'</div>':'')+'</div>'+ikon('ileri','ok')+'</button>'+
-    '<div class="eylem"><button class="btn-ana" id="adimAna">'+esc(a.d)+'</button>'+
-    (a.d2?'<button class="btn-ikincil" id="adimIki">'+esc(a.d2)+'</button>':'')+
-    '</div>'+(a.d3?'<button class="adim-link" id="adimUc">'+esc(a.d3)+' →</button>':'');
+  el.innerHTML='<div class="ys"><button class="ys-m" id="adimSat"><small>Sıradaki'+(a.saat?' · '+a.saat:'')+'</small><b>'+esc(a.bas)+'</b>'+(a.alt?'<span>'+esc(a.alt)+'</span>':'')+'</button>'+
+    (a.k==='ant'&&a.ik!=='bayrak'?'<button class="ys-o" id="adimAna" aria-label="'+esc(a.d+': '+a.bas)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>'
+      :'<button class="ys-b" id="adimAna">'+esc(a.d)+'</button>')+'</div>'+
+    (a.d2||a.d3?'<div class="ys-l">'+(a.d2?'<button id="adimIki">'+esc(a.d2)+'</button>':'')+(a.d3?'<button id="adimUc">'+esc(a.d3)+'</button>':'')+'</div>':'');
   const b=(id,fn)=>{const x=document.getElementById(id);if(x&&fn)x.onclick=()=>{x.disabled=true;Promise.resolve(fn()).finally(()=>bugunTazele());};};
   b('adimAna',a.f);b('adimIki',a.f2);b('adimUc',a.f3);
-  const sat=document.getElementById('adimSat');if(sat)sat.onclick=()=>tabGec(a.k==='ant'?'antrenman':(a.k==='ogun'||a.k==='su'?'beslenme':'bugun'),true,true);
+  const sat=document.getElementById('adimSat');sat.onclick=()=>{if(a.k==='ant')tabGec('antrenman',true,true);else if(a.k==='ogun'||a.k==='su')tabGec('beslenme',true,true);
+    else if(a.k==='dilim')kartaGit(document.querySelector('[data-k="yoklama"]'));else a.f();};
 }
 function renderKompakt(){
   const el=document.getElementById('kompaktBox');if(!el)return;
@@ -10038,6 +10224,7 @@ function renderKompakt(){
   g('antBas',()=>sessBaslat());g('antSur',()=>sessBaslat());
   g('yedim',()=>ogunDurum(so.i,'yedi'));
   g('su',()=>suEkle(250));
+  const ko=document.getElementById('kayitOzet');if(ko)ko.textContent=yen+'/'+meals.length+' öğün';
   const oz=document.getElementById('gpOzet');
   if(oz){const sl=yokSlotlari(),c=sl.filter(i=>yokCevap(i)).length;oz.textContent=sl.length?c+' / '+sl.length+' iş':'';}
 }
@@ -10358,7 +10545,8 @@ function kabukBagla(){
   /* sekmeler: ok tuşlarıyla gezinme (WAI-ARIA tabs) */
   const tablar=[...document.querySelectorAll('.tabbtn')];
   tablar.forEach((b,i)=>{
-    b.onclick=()=>tabGec(b.dataset.tab,true,true);
+    /* Antrenman günü bitene kadar Sağlık doğrudan Antrenman'la açılır. */
+    b.onclick=()=>tabGec(b.dataset.tab==='saglik'&&aktifTab!=='saglik'&&bugunAntrenman()?'antrenman':b.dataset.tab,true,true);
     b.onkeydown=ev=>{
       const yon=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!yon)return;
       ev.preventDefault();const n=tablar[(i+yon+tablar.length)%tablar.length];n.focus();tabGec(n.dataset.tab,true,true);
@@ -10383,7 +10571,7 @@ function kabukBagla(){
        tabanın üzerine aynı fark tekrar bindiriliyor. */
     const ofs=num(targets.kcalOfs);
     targets={...DEFAULT_TARGETS,kcal:num(DEFAULT_TARGETS.kcal)+ofs,kcalOfs:ofs,
-      c:CARB_BY_DAY[new Date().getDay()]??DEFAULT_TARGETS.c};
+      c:karbGun(dow,todayKey())??DEFAULT_TARGETS.c};
     await sSet(K.targets,targets);await sSet(K.targetsVer,TARGETS_VERSION);
   }news=await sGet(K.news)||[];watch=await sGet('d:watch')||[];sinyal=await sGet('d:sinyal')||sinyal;world=await sGet('d:world')||[];trNews=await sGet('d:tr')||[];us=await sGet('d:us')||[];worldIdx=await sGet('d:worldIdx')||[];gold=await sGet('d:gold')||null;gmailDone=await sGet(K.gmailDone)||[];
   const de=await sGet(K.de);deExtra=(de&&de.date===todayKey())?de.extra:0;
@@ -10463,7 +10651,7 @@ function kabukBagla(){
   jobProfile=await sGet(K.jobProfile)||null;jobsApplied=await sGet(K.jobsApplied)||[];jobsHidden=await sGet('d:jobsHidden')||{};isSekme=await sGet('d:isSekme')||'tr';await linkedinYukle();myApps=await sGet(K.myApps)||[];retler=await sGet('d:retler')||[];retGizli=await sGet('d:retGizli')||[];retElle=await sGet('d:retElle')||[];postaBasvuru=await sGet('d:basvurular');await finYukle();oneriKapali=await sGet('d:oneriKapali')||{};offGunler=await sGet('d:off')||{};antSec=await sGet('d:antSec')||{};
   document.getElementById('placeName').textContent=PLACE.name;
   await opsYukle();await loadSched();await loadYok();await loadMorning();await renderRun();await loadWorkout();renderWtLog();await loadMeals();await loadWater();await takviyeYukle();await adimYukle();await loadSleep();await loadBW();await loadMoney();await renderBugunHarcama();await renderHaftalik();await renderOneri();loadHabits();await initSync();
-  gunOzetHazir=true;gunOzetYaz();renderHat();
+  gunOzetHazir=true;planHazir=true;renderUc();gunOzetYaz();renderHat();
   renderFacts();renderFilm();renderArtist();renderBook();renderHistory();kulturYukle();renderKult();renderGerman();renderNews();renderTR();renderRetler();renderWatch();renderSinyal();renderUS();renderWorldIdx();renderGold();renderWorld();renderMktSummary();renderFinNote();
   ['watchList','usList','idxList'].forEach(stkTiklaBagla);
   loadFX(false);loadBorsaJson();loadBasvuru();loadGmailJson();loadFactsJson();loadAgents(false);loadWx();loadJobsJson();

@@ -100,13 +100,25 @@ facts), 08:15/12:15'te borsa, 12:00'de gmail feed'ini başlatır; `schedule`'lar
 yalnız yedek. Boş dönen kaynağın son dolu hâli `borsa.json`'da kalır, tarihi
 `bolum` alanındadır.
 
-**Bugünün 3'ü (27 Ara).** Bugün'ün en üstünde bitirilecek üç iş: Almanca quizi,
-para dersi (`kultur.json` › `PARA`, 36 sıralı ders, DOĞRU şık hep ilk yazılır,
-panel karıştırır), kültür önerisi. Tik elle atılmaz, eylemden doğar. Anahtarlar:
-`d:uc:TARİH`, `d:paraDers`, `d:deTekrar`, `d:kultListe`. Quiz seti başlarken
-donar (`deQuiz.w`). Para dersleri genel eğitimdir; al-sat önerisi yazılmaz.
-Akşam hatırlatması `aksam.yml`: 12:00 tetiği başlatır, `aksam` ortamının 480 dk
+**Günün planı (V2 Aşama 1).** Bugün'de en fazla 5 satır: 2 görev + Almanca
+quizi, para dersi (`kultur.json` › `PARA`, 36 sıralı ders, DOĞRU şık hep ilk
+yazılır, panel karıştırır), kültür önerisi. `d:plan:TARİH` yalnız sırayı tutar;
+"bitti" kaynağından okunur (görev durumu, `d:uc:TARİH`), elle tik yok. Kurallar
+`planKur`'da (SAF, testli): gün içinde yer değişmez, dünden kalan başa gelir,
+ikinci kez sarkan için bugün/haftaya/vazgeç sorulur. Diğer anahtarlar:
+`d:paraDers`, `d:deTekrar`, `d:kultListe`. Quiz seti başlarken donar
+(`deQuiz.w`). Para dersleri genel eğitimdir; al-sat önerisi yazılmaz. Akşam
+hatırlatması `aksam.yml`: 12:00 tetiği başlatır, `aksam` ortamının 480 dk
 bekleme süresi 20:00'ye taşır.
+
+**2027 programı `V27_BAS`'tan (4 Ocak 2027) itibaren.** Dilimler, iş adları,
+koşu günü ve öğün saatleri TARİHE göre okunur (`slotsFor(k)`, `schedFor(k)`,
+`wkFor(k)`, `mpFor(k)`); `d:yok`/`d:sched` dilim sırasıyla anahtarlı olduğu için
+eski güne yeni tablo verilmez. Ayın son Salısı ofis günü (Upper A atlanır),
+Cumartesi ve Cuma akşamı serbest. `push_feed.py`'deki `V27_BAS` aynı kalmalı.
+
+**Senkron sormadan yeni yedek açmaz.** `syncPush()` yedeği bilmiyorsa önce arar;
+bulamazsa yalnız `syncPush(true)` (kullanıcı onayı) yeni gist oluşturur.
 
 `jobs_feed.py` kaynaklarının biri hariç hepsi anahtarsız (Arbeitnow, Remotive,
 Himalayas, Remote OK, WeWorkRemotely). **Jooble** Türkiye ilanları için gerekli

@@ -206,7 +206,7 @@ class AkisTest(unittest.TestCase):
         oz = {"tarih": GUN, "ogun": [["Öğle", 780, ""]], "uc": ["para dersi"]}
         g, y = self.calistir(an(21, 0), self.push(), sar({"d:gunOzet": oz}), {"AKSAM": "1"})
         self.assertEqual([(x["title"], x["body"], x["url"]) for x in g],
-                         [("Bugünün 3'ü bitmedi", "Kalan: para dersi", "./index.html#uc")])
+                         [("Günün planı bitmedi", "Kalan: para dersi", "./index.html#uc")])
         self.assertEqual(y, ["ozet-" + GUN])
         # bitmişse, kapalıysa, bugün gittiyse ve hedefe saatler varken sessiz
         for simdi, push, v in (
@@ -220,11 +220,28 @@ class AkisTest(unittest.TestCase):
         v = sar({"d:hatAyar": {"aksam": "21:30"},
                  "d:gunOzet": {"tarih": GUN, "su": [3000, 3000], "uc": ["Almanca", "kültür"]}})
         g, _ = self.calistir(an(21, 30), self.push(), v, {"AKSAM": "1"})
-        self.assertEqual([x["body"] for x in g], ["bugünün 3'ü (Almanca, kültür)"])
+        self.assertEqual([x["body"] for x in g], ["günün planı (Almanca, kültür)"])
 
     def test_uc_panel_acilmadiysa(self):
         g, _ = self.calistir(an(21, 0), self.push(), {}, {"AKSAM": "1"})
         self.assertEqual(g[0]["body"], "Kalan: Almanca, para dersi, kültür")
+
+    def test_2027_serbest_aksam(self):
+        for gun, n in (("2027-01-08", 0), ("2027-01-09", 0), ("2027-01-10", 3), ("2027-01-01", 3)):
+            self.assertEqual(len(PF.uc_eksik(None, gun)), n, gun)
+
+    def test_2027_rutin_0815_tetigi(self):
+        sim = dt.datetime(2027, 1, 4, 8, 15, tzinfo=PF.IST)
+        p = self.push(plan={"1": [["08:30", "Sabah rutini", 0, "rutin"], ["12:15", "Antrenman", 2, "spor"]]})
+        g, _ = self.calistir(sim, p, {}, {"TETIK": "workflow_dispatch"})
+        self.assertEqual([x["title"] for x in g], ["Sabah rutini"])
+        self.assertEqual(self.calistir(sim.replace(hour=12, minute=0), p, {}, {"TETIK": "workflow_dispatch"})[0], [])
+
+    def test_kalkmis_dilimin_cronu_sessiz(self):
+        sim = dt.datetime(2027, 1, 4, 19, 40, tzinfo=PF.IST)
+        p = self.push(plan={"1": [["20:00", "Kişisel proje", 6, "üretim"]]})
+        self.assertEqual(self.calistir(sim, p, {}, {"CRON": "55 14 * * *"})[0], [])
+        self.assertEqual(len(self.calistir(sim, p, {}, {"CRON": "25 16 * * *"})[0]), 1)
 
     def test_ozet_ikinci_kez_gitmez(self):
         veri = sar({"d:hatAyar": {"aksam": "21:00"}})

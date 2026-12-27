@@ -83,6 +83,7 @@ DATA_FILE = "panel-data.json"
 # Dış tetikte tahmin de uyku da yok: "şu anda başlayan dilim" aranıyor.
 # Pencere dar tutuldu — dış servis zamanında geliyor, geniş pencereye gerek yok.
 DIS_ONCE_DK = 3      # tetik dilimden bu kadar önce gelebilir
+DIS_ONCE_RUTIN = 16  # 08:30 sabah rutini: en yakın tetik 08:15, dilim saatine kadar beklenir
 DIS_GERI_DK = 8      # kuyruk + kurulum payı
 
 ONCE_DK = 35        # cron'lar dilimden bu kadar önce kuruldu (push.yml ile AYNI olmalı)
@@ -279,6 +280,7 @@ AYAR_VARSAYILAN = {"antOnceDk": 0, "aksam": "", "sessizBas": "", "sessizSon": ""
 # Akşam özeti push.yml'deki bu saatlere kurulu cron'larla gelir (dakika 1/31
 # işaret: yoklama cron'ları 25/55'te). Panel de yalnızca bunları sunar.
 OZET_SAATLERI = ("20:00", "20:30", "21:00", "21:30", "22:00", "22:30")
+V27_BAS = "2027-01-04"   # index.html ile AYNI
 UC_SAAT = "21:00"    # akşam özeti kapalıyken "Bugünün 3'ü" hatırlatma saati
 AKSAM_BEKLE_DK = 155 # aksam.yml 20:00'de başlar, en geç özet 22:30
 OZET_GEC_DK = 90     # özet bu kadar gecikirse gönderilmez (gece yarısına sarkmasın)
@@ -414,13 +416,16 @@ def eksik_kayitlar(oz, gun_anahtari, su_an, spor_var):
         out.append("antrenman")
     uc = uc_eksik(oz, gun_anahtari)
     if uc:
-        out.append(f"bugünün 3'ü ({', '.join(uc)})")
+        out.append(f"günün planı ({', '.join(uc)})")
     return out
 
 
 def uc_eksik(oz, gun_anahtari):
     """"Bugünün 3'ü"nden bitmeyenler (panel d:gunOzet.uc'a yazar). Bugüne ait
-    kayıt yoksa panel açılmamış, yani üçü de duruyor demektir."""
+    kayıt yoksa panel açılmamış, yani üçü de duruyor demektir. 2027
+    programında Cuma akşamı ve Cumartesi serbest: hatırlatma gitmez."""
+    if gun_anahtari >= V27_BAS and dt.date.fromisoformat(gun_anahtari).weekday() in (4, 5):
+        return []
     if not isinstance(oz, dict) or oz.get("tarih") != gun_anahtari:
         return ["Almanca", "para dersi", "kültür"]
     l = oz.get("uc")
@@ -478,7 +483,7 @@ def ozet_gonder(token, push, veri, subs, gizli, simdi, hedef, zorla=False):
         print("akşam özeti: eksik kayıt yok — gönderilmedi.")
         return 0
     govde = json.dumps({
-        "title": "Bugünün 3'ü bitmedi" if yalniz_uc else "Akşam özeti · eksik kayıt",
+        "title": "Günün planı bitmedi" if yalniz_uc else "Akşam özeti · eksik kayıt",
         "body": ("Kalan: " + ", ".join(satir)) if yalniz_uc else " · ".join(satir),
         "tag": etiket,
         "url": "./index.html#uc" if yalniz_uc else "./index.html#ozet",
@@ -679,7 +684,7 @@ def main():
             tur_ = x[3] if len(x) > 3 else ""
             once_ = ayar["antOnceDk"] if tur_ == "spor" else 0
             for t in ([dakika(x[0]) - once_] if once_ else []) + [dakika(x[0])]:
-                if -DIS_ONCE_DK <= su_an - t <= DIS_GERI_DK:
+                if -(DIS_ONCE_RUTIN if tur_ == "rutin" else DIS_ONCE_DK) <= su_an - t <= DIS_GERI_DK:
                     return t
             return None
         adaylar = [x for x in bugun if hedef_dk(x) is not None]
@@ -707,7 +712,7 @@ def main():
         if erken > 0:
             print(f"{simdi:%H:%M} — dış tetik {erken} dk erken geldi, "
                   f"{hedef_t // 60:02d}:{hedef_t % 60:02d}'e kadar bekleniyor.")
-            time.sleep(min(erken, DIS_ONCE_DK) * 60)
+            time.sleep(min(erken, DIS_ONCE_RUTIN) * 60)
         return gonder(saat, ad, dilim, tur, subs, gizli, gun_anahtari, oneri,
                       token, once)
 
@@ -722,7 +727,9 @@ def main():
               "yapılacak bir şey yok.")
         return 0
     if hedef == "ARIZA":
-        hedef = None                      # program ayrışmış; tahmin son çare
+        # Saati programdan kalkmış cron (18:30, 21:30, 23:00 — 2027). Tahmin
+        # başka dilimi yanlış saatte sorardı.
+        return 0
     if hedef is not None:
         # Tetikleyen cron biliniyor: tahmin yok, dilim kesin.
         if not pencerede(hedef):

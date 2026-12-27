@@ -19,6 +19,8 @@ on:
   # gecikme olmazsa betik dilim saatine kadar uyuyup tam saatinde gönderiyor.
   # Bir dilimin saati değişirse buradaki cron'u da 35 dk önden yeniden yaz.
   schedule:
+    - cron: '25 16 * * *'    # 20:00 TR — kişisel proje (4 Ocak 2027'den itibaren)
+    # Aşağıdaki üçten 18:30, 21:30 ve 23:00 yalnız 3 Ocak 2027'ye kadar iş görür.
     - cron: '55 14 * * *'    # 18:30 TR — gitar / DJ
     - cron: '55 17 * * *'    # 21:30 TR — kişisel proje
     - cron: '25 19 * * *'    # 23:00 TR — yatış
