@@ -26,12 +26,19 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0d. 27 ARALIK — V2, Aşama 4
+
+- Gelişim artık Genel ile açılır: sıradaki ders, haftanın planı, ilerleme.
+- Kültür: Keşfet / Kitap / Film / Müzik / Deneyim. Eski kartlar türüne göre
+  ilgili bölmede (`KU_KART`), hiçbiri silinmedi.
+- Dersler 6 (AI) ile 18 hafta (diğerleri) yeter; sonra yeni içerik gerekir.
+- Sıradaki: Inner World ve Doremi. Ayrı onay ister.
+
 ## 0c. 27 ARALIK — V2, Aşama 3
 
 - Sağlık artık Genel ile başlar (antrenman gününde menü yine Antrenman'ı açar):
   haftanın 3 halkası, ölçümler, bakım listesi, isteğe bağlı sayaç, yarışlar.
 - Para: Genel, Harcama (eski kart aynen), Bütçe. Tutarları kullanıcı girer.
-- Sıradaki: Kültür ve Öğrenme; sonra Inner World ve Doremi. Ayrı onay ister.
 
 ## 0b. 27 ARALIK — V2, Aşama 2
 

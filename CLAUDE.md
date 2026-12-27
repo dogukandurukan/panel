@@ -133,6 +133,16 @@ kayıtlardan okunur; hesaplar SAF (`sigaraHesap`, `olcumFark`, `giderGrup`,
 istemeden senkrona açılmaz. Gider grubunun rengi gruba bağlıdır, sıraya değil.
 Birikim ve kart borcu gidere katılmaz; tutar ve tarih koda yazılmaz.
 
+**Kültür seçkisi ve dersler (V2 Aşama 4).** Kültür: her ayın teması
+`kultur.json` › `TEMA` (ad, soru, 5 film, 3 kitap, 5 sanatçı; adlar listelerdekiyle
+birebir, test denetler). Haftanın seçkisi tarihten bulunur (`temaHafta`,
+`seckiBul`), Bugün'deki kültür önerisi de aynı eserle başlar; yalnız "Başka öner"
+`d:kultHafta:<Pzt>`'ye yazılır. Kapak görseli yok (telif), türe göre renkli kutu.
+Dersler: `dersler.json` (elle düzenlenir; AI, İngilizce, gitar, DJ, 12'şer ders;
+doğru şık ilk yazılır). Kayıt `d:ders:<alan>-<id>`; ders id'si DEĞİŞTİRİLMEZ.
+Hafta planı `dersHafta`: AI 2 ders + sırayla biri 2 ders. İlerleme biten
+ders / toplamdır, dil seviyesi yüzdesi yazılmaz.
+
 **Senkron sormadan yeni yedek açmaz.** `syncPush()` yedeği bilmiyorsa önce arar;
 bulamazsa yalnız `syncPush(true)` (kullanıcı onayı) yeni gist oluşturur.
 

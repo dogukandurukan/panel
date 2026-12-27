@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop};')();
+const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop,temaHafta,seckiBul,dersHafta,dersDurum};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -207,4 +207,28 @@ test('gider grupları, bütçe ve birikim',()=>{
   assert.deepEqual(S.butceDurum(l,{Market:200,Kira:1000,Fatura:0}).map(x=>x.ad),['Market','Kira']);
   const b={tur:'aylik',l:[{g:'2027-01-02',a:50},{g:'2026-12-02',a:70}]};
   assert.equal(S.birikimTop(b,'2027-01'),50);assert.equal(S.birikimTop(Object.assign({},b,{tur:'toplam'}),'2027-01'),120);
+});
+
+test('haftalık seçki: tema haftası, tekrar yok',()=>{
+  assert.deepEqual(S.temaHafta('2027-01-04'),{ay:0,i:0});
+  assert.deepEqual(S.temaHafta('2026-12-28'),{ay:11,i:4});
+  const L=['a','b','c'],p='2027-01-11',f=k=>S.seckiBul('film',L,1,k,p);
+  assert.equal(f({}),'b');
+  assert.equal(f({'film|b':{d:'bitti',g:'2027-01-12'}}),'b');
+  assert.equal(f({'film|b':{d:'bitti',g:'2027-01-09'}}),'c');
+  assert.equal(f({'film|b':{d:'degil'},'film|c':{d:'liste'}}),'a');
+  assert.equal(f({'film|a':{d:'degil'},'film|b':{d:'degil'},'film|c':{d:'degil'}}),'');
+});
+test('ders haftası dönüşümlü, durum kayıttan',()=>{
+  assert.deepEqual(['2026-12-28','2027-01-04','2027-01-11','2027-01-18','2027-01-25'].map(p=>S.dersHafta(p)[1][0]),['dj','en','gitar','dj','en']);
+  const D=[['x'],['y'],['z']];
+  assert.deepEqual(S.dersDurum('ai',D,{'ai-x':{g:'2027-01-05',ok:1},'ai-y':{g:'2027-01-05',ok:1,sil:1},'en-z':{g:'2027-01-05'}},'2027-01-04','2027-01-10'),{n:1,top:3,hafta:1,sira:'y'});
+  assert.equal(S.dersDurum('ai',D.slice(0,1),{'ai-x':{g:'2027-01-05',ok:0}},'2027-01-04','2027-01-10').sira,'x');
+});
+test('dersler.json ve temalar tutarlı',()=>{
+  const oku=f=>JSON.parse(readFileSync(new URL('../../'+f,import.meta.url),'utf8')),D=oku('dersler.json').DERS,K=oku('kultur.json');
+  for(const a in D){assert.ok(D[a].l.length>=8,a);assert.equal(new Set(D[a].l.map(x=>x[0])).size,D[a].l.length);
+    D[a].l.forEach(x=>{assert.equal(x.length,7,x[0]);assert.ok(/^[a-z]+$/.test(x[0]));if(x[6]){assert.equal(x[6].length,5,x[0]);assert.equal(new Set(x[6].slice(1,4)).size,3);}});}
+  assert.equal(K.TEMA.length,12);
+  K.TEMA.forEach(t=>[['FILMS',2,5],['BOOKS',3,3],['ARTISTS',4,5]].forEach(([k,i,n])=>{assert.equal(t[i].length,n);t[i].forEach(ad=>assert.ok(K[k].some(x=>x[0]===ad),ad));}));
 });
