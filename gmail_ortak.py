@@ -8,6 +8,7 @@ import base64
 import html as html_mod
 import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -73,6 +74,24 @@ def access_token():
     return r.json()["access_token"]
 
 
+def _al(url, h, par, deneme=6):
+    """GET; Gmail'in kullanıcı başına hız sınırında (403/429) ve 5xx'te
+    1-2-4-8-16 sn bekleyip yeniden dener. Kalıcı hata istisna fırlatır."""
+    import requests
+    for i in range(deneme):
+        try:
+            r = requests.get(url, headers=h, params=par, timeout=25)
+            if r.status_code not in (403, 429) and r.status_code < 500:
+                r.raise_for_status()
+                return r.json()
+            hata = requests.HTTPError(f"HTTP {r.status_code}")
+        except (requests.ConnectionError, requests.Timeout) as e:
+            hata = e
+        if i < deneme - 1:
+            time.sleep(2 ** i)
+    raise hata
+
+
 def oku(sorgu, en_cok):
     """Sorguya uyan mailler, eskiden yeniye. Dönen: (mailler, okunamayan sayısı).
     Liste ya da kimlik hatası istisna fırlatır; çağıran eski veriyi korur."""
@@ -83,26 +102,23 @@ def oku(sorgu, en_cok):
         par = {"q": sorgu, "maxResults": min(100, en_cok - len(idler))}
         if sayfa:
             par["pageToken"] = sayfa
-        r = requests.get(API + "/messages", headers=h, params=par, timeout=25)
-        r.raise_for_status()
-        d = r.json()
+        d = _al(API + "/messages", h, par)
         idler += [x["id"] for x in d.get("messages") or []]
         sayfa = d.get("nextPageToken")
         if not sayfa:
             break
 
     def getir(mid):
-        for _ in range(3):
-            try:
-                r = requests.get(f"{API}/messages/{mid}", headers=h,
-                                 params={"format": "full"}, timeout=25)
-                if r.status_code == 200:
-                    return mail_coz(r.json())
-            except requests.RequestException:
-                pass
-        return None
+        try:
+            return mail_coz(_al(f"{API}/messages/{mid}", h, {"format": "full"}))
+        except requests.RequestException:
+            return None
 
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:
         hepsi = list(ex.map(getir, idler))
     tam = sorted((m for m in hepsi if m), key=lambda m: m["ts"])
-    return tam, len(hepsi) - len(tam)
+    eksik = len(hepsi) - len(tam)
+    if eksik > max(2, len(hepsi) // 20):
+        # Yarım liste, tam listenin üstüne yazılmasın.
+        raise RuntimeError("çok sayıda mail okunamadı")
+    return tam, eksik
