@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const a=html.indexOf('/* SAF-BAŞ'),b=html.indexOf('/* SAF-SON */');
 assert.ok(a>0&&b>a,'SAF bloğu bulunamadı');
-const S=new Function(html.slice(a,b)+';return {suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop,temaHafta,seckiBul,dersHafta,dersDurum};')();
+const S=new Function(html.slice(a,b)+';return {icHafta,doremiListe,doremiDun,doremiHafta,suGoc,plakaHesap,ulasilabilir,kgYakin,kgKademe,artisIzni,oneriHesap,ogunParcala,seansHazir,basvuruBirlestir,otoHarcama,paraUyari,tekrarIsle,tekrarSirasi,ucEksik,ucSeri,ucSay,kultSec,ofisGunu,serbestGun,v27Mi,V27_GUN,planKur,arsivBirles,hedefTempo,haftaHedef,sigaraHesap,olcumFark,giderGrup,butceDurum,birikimTop,temaHafta,seckiBul,dersHafta,dersDurum};')();
 const P={25:2,20:2,15:2,10:2,5:2,2.5:2,1.25:2};
 
 test('su göçü idempotent',()=>{
@@ -231,4 +231,21 @@ test('dersler.json ve temalar tutarlı',()=>{
     D[a].l.forEach(x=>{assert.equal(x.length,7,x[0]);assert.ok(/^[a-z]+$/.test(x[0]));if(x[6]){assert.equal(x[6].length,5,x[0]);assert.equal(new Set(x[6].slice(1,4)).size,3);}});}
   assert.equal(K.TEMA.length,12);
   K.TEMA.forEach(t=>[['FILMS',2,5],['BOOKS',3,3],['ARTISTS',4,5]].forEach(([k,i,n])=>{assert.equal(t[i].length,n);t[i].forEach(ad=>assert.ok(K[k].some(x=>x[0]===ad),ad));}));
+});
+test('Inner World: 52 hafta tekrarsız soru, yazılar senkrona girmez',()=>{
+  const g=(p,n)=>new Date(Date.parse(p)+n*6048e5).toISOString().slice(0,10),L=Array.from({length:52},(_,i)=>S.icHafta(g('2027-01-04',i)));
+  assert.deepEqual(L[0],{t:0,s:0});assert.equal(new Set(L.map(x=>x.t+'.'+x.s)).size,52);assert.deepEqual(S.icHafta('2026-12-28'),{t:12,s:3});
+  const IC=JSON.parse(readFileSync(new URL('../../kultur.json',import.meta.url),'utf8')).IC;assert.equal(IC.length,13);IC.forEach(x=>assert.equal(x[1].length,4));
+  const sk=html.match(/const SYNC_SKIP=.*;/)[0],sy=html.match(/const syncable=.*;/)[0],f=new Function(sk+sy+'return syncable;')();
+  ['d:ic:2027-01-04:0.0','d:ic:2027-01-04:x','d:sigara','d:vucut'].forEach(k=>assert.ok(!f(k),k));assert.ok(f('d:uc:2027-01-04'));
+});
+test('Doremi cümleleri kayda dayanır',()=>{
+  assert.equal(S.doremiDun([]),'');assert.equal(S.doremiDun([['Almanca',false]]),'Dünden kayıt yok.');
+  assert.equal(S.doremiDun([['antrenman',true],['Almanca',false],['para dersi',false]]),'Dün antrenman tamam, Almanca ve para dersi kaldı.');
+  assert.equal(S.doremiDun([['koşu',true],['Almanca',true]]),'Dün koşu ve Almanca tamam.');
+  const H=[['antrenman','4 antrenman',4,4],['de','Almanca, 5 gün',1,5],['film','1 film',0,1]];
+  assert.equal(S.doremiHafta(H,5).metin,'Önce şuna bak: 1 film (0 / 1).');
+  assert.equal(S.doremiHafta(H,2).metin,'Önce şuna bak: 1 film (0 / 1). Almanca 5 gün bu hafta tamamlanmaz; yapabildiğin kadarı yeter.');
+  assert.equal(S.doremiHafta(H,0).metin,'1 / 3 hedef tamam. Yarım kalan: Almanca 5 gün (1 / 5). Hiç başlanmayan: 1 film.');
+  assert.ok(S.doremiHafta([['de','Almanca, 5 gün',0,5]],0).bos);
 });

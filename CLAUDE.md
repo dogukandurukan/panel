@@ -143,6 +143,13 @@ doğru şık ilk yazılır). Kayıt `d:ders:<alan>-<id>`; ders id'si DEĞİŞTİ
 Hafta planı `dersHafta`: AI 2 ders + sırayla biri 2 ders. İlerleme biten
 ders / toplamdır, dil seviyesi yüzdesi yazılmaz.
 
+**Inner World ve Doremi (V2 Aşama 5).** Sorular `kultur.json` › `IC` (13 tema x 4
+soru, `icHafta` ile 52 hafta tekrarsız). Yazılar `d:ic:<TARİH>:<soru>`: **senkrona
+girmez** (`syncable` önek ile eler, test denetler), hiçbir yere gönderilmez; Doremi
+yalnız kaydın varlığına bakar, metni okumaz. Kullanıcı açıkça istemeden değişmez.
+Doremi (`renderDoremi`, `drmAc`) kural tabanlıdır: model ve istek yok, her cümle
+kayda dayanır, en fazla bir öneri verir (`drmOneri`), spor önerisi `oneriBox`'tadır.
+
 **Senkron sormadan yeni yedek açmaz.** `syncPush()` yedeği bilmiyorsa önce arar;
 bulamazsa yalnız `syncPush(true)` (kullanıcı onayı) yeni gist oluşturur.
 

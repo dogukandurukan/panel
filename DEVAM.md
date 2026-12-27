@@ -26,13 +26,19 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0e. 27 ARALIK — V2, Aşama 5 (son aşama)
+
+- Gelişim › Inner World: haftanın sorusu, temalar, notlar, dosyaya alma.
+- Bugün › Doremi satırı: dünün özeti; dokununca günün odağı, öneri, hafta.
+- V2 planı bitti. Açık fikirler (onay ister): parolalı günlük yedeği, Doremi'ye
+  yapay zekâ, dersleri günün planına almak, yeni ders içeriği.
+
 ## 0d. 27 ARALIK — V2, Aşama 4
 
 - Gelişim artık Genel ile açılır: sıradaki ders, haftanın planı, ilerleme.
 - Kültür: Keşfet / Kitap / Film / Müzik / Deneyim. Eski kartlar türüne göre
   ilgili bölmede (`KU_KART`), hiçbiri silinmedi.
 - Dersler 6 (AI) ile 18 hafta (diğerleri) yeter; sonra yeni içerik gerekir.
-- Sıradaki: Inner World ve Doremi. Ayrı onay ister.
 
 ## 0c. 27 ARALIK — V2, Aşama 3
 
