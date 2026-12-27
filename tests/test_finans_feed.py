@@ -45,6 +45,12 @@ class Fisler(unittest.TestCase):
         self.assertEqual((k["ad"], k["tutar"], k["tur"], k["yenileme"], k["kat"]),
                          ("iCloud+", 100, "abonelik", "2027-01-19", "Fatura"))
 
+    def test_apple_ad_iki_satirda(self):
+        d = F.topla([m("Don't lose YouTube Premium. Update your payment method now", "", "YouTube <n@youtube.com>", -1),
+                     m("Apple makbuzunuz.", "Apple Hesabı:\na@b.c\nKanal\nPremium (Aylık)\n₺50,00", APPLE)])
+        self.assertEqual(d["kayitlar"][0]["ad"], "Kanal Premium")
+        self.assertEqual([s["ad"] for s in d["sorunlar"]], ["YouTube Premium"])
+
     def test_apple_iade(self):
         k = F.topla([m("Your receipt from Apple.", "Credit note\nKanal Premium (Monthly)\n-₺50,00\nSubtotal\n-₺41,67\n"
                        "Mastercard •••• 1111 (Refund)\n-₺50,00", APPLE)])["kayitlar"][0]

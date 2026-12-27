@@ -35,7 +35,7 @@ ATLA_KONU = re.compile(
     r"opportunity|finish your application|application (?:was )?viewed|"
     r"çözüm merkezi|nolu|visa application|vize|credit card|kredi|kvkk", re.I)
 ATLA_METIN = re.compile(
-    r"will not be submitted until|beyan formu|"
+    r"will not be submitted until|beyan formu|join the conversation|"
     r"flagged your application as (?:being )?incomplete", re.I)
 IS_SOZU = re.compile(
     r"\b(?:position|role|job|recruit\w*|hiring|careers?|candida\w+|talent|vacancy|interview|opportunity|applicants?|"
@@ -81,6 +81,19 @@ KOSUL = re.compile(r"\b(?:if|should|unless|in case|may|might|once|when|falls|wen
 def _temiz(s, n):
     s = re.sub(r"[*\"“”„]+", " ", s or "")
     return re.sub(r"\s+", " ", s).strip(" -–|,:;")[:n].strip()
+
+
+def _sirket_temiz(s):
+    """İki dilli konu ("X / Deine Bewerbung bei X"), borsa kodu, ATS adı ve
+    "Kişi - Şirket" gönderen kalıbını şirket adına indirir."""
+    s = re.sub(r"\*", " / ", s)
+    s = re.split(r"\s+/\s+|\s+Vielen Dank\b|\s+Deine Bewerbung\b", s.strip(" /*"))[0]
+    s = re.sub(r"\s*\((?:NASDAQ|NYSE|BIST)[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"(?i)\s+-\s+(?:personio|greenhouse|workable|lever|ashby)$", "", s)
+    e = re.match(r"^([^\W\d_]+ [^\W\d_]+) - (.{3,})$", s)
+    if e and R._kisi_adi_mi(e.group(1)):
+        s = e.group(2)
+    return _temiz(s, 60)
 
 
 def _cumleler(metin):
@@ -132,8 +145,9 @@ def coz(m):
             if e and not re.search(r"\b(?:you|your|we|our|this|time|team(?! lead)|interest)\b", e.group("p"), re.I):
                 p = e.group("p")
                 break
-    s = _temiz(s, 60)
+    s = _sirket_temiz(s)
     p = _temiz(re.sub(r"(?i)\s+(?:role|position|job)$", "", _temiz(p, 100)), 90)
+    p = re.sub(r" at [A-ZÇĞİÖŞÜ][^,]*$", "", p)
     if not s:
         return None
     # Türkçe/genel konularda iş bağlamı şart: "başvurunuz alındı" her kurumda var.

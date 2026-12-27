@@ -125,6 +125,10 @@ def apple(m):
         return None
     e = re.search(r"([^\n|(]{2,70}?)\s*\((?:Monthly|Yearly|Annual|Weekly|Aylık|Yıllık|Haftalık)\)", t)
     ad = re.sub(r"\s+", " ", e.group(1)).strip() if e else "Apple"
+    if e and " " not in ad:                # "Kanal" / "Premium (Aylık)" ayrı satırlarda
+        once = t[:e.start()].rstrip().split("\n")[-1].strip(" |")
+        if 1 < len(once) <= 30 and not re.search(r"\d|@|:", once) and once.lower() not in ad.lower():
+            ad = once + " " + ad
     ad = re.sub(r"^(\w+) (?=\1)", "", ad)               # "iCloud iCloud+ ..." -> "iCloud+ ..."
     if ad.lower().startswith("icloud+"):
         ad = "iCloud+"
@@ -271,7 +275,7 @@ def topla(mailler):
             continue
         kay.append(k)
         if k.get("tur") != "iade":
-            for ad in [a for a in sorun if a.lower() in k["ad"].lower() or k["ad"].lower() in a.lower()]:
+            for ad in [a for a in sorun if a.lower() in k["ad"].lower()]:
                 sorun.pop(ad)              # sonradan ödeme geçmiş
     iadeler.discard("")
     for k in kay:
@@ -281,7 +285,10 @@ def topla(mailler):
     sinir = _gun(mailler[-1]["ts"] - 45 * 86400000) if mailler else ""
     # Aynı aboneliğin en son fişi; yenileme günü oradan
     abone = {}
+    adlar = {k["ad"] for k in kay if k.get("tur") == "abonelik"}
     for k in kay:
+        if not k.get("tur") and k["ad"] in adlar:   # bir ay fişte abonelik yazmayabiliyor
+            k["tur"], k["kat"] = "abonelik", kategori(k["ad"], "abonelik")
         if k.get("tur") == "abonelik":
             abone[k["ad"]] = k
     return {"kayitlar": sorted(kay, key=lambda k: k["gun"], reverse=True),

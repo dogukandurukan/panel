@@ -67,6 +67,12 @@ class Coz(unittest.TestCase):
         self.dene(m("Deine Bewerbung als Data Engineer / Your application as Data Engineer", "your application position",
                     "kuzeyli <kuzeyli-jobs@m.personio.com>"), "kuzeyli", "Data Engineer", "Bekliyor")
 
+    def test_sirket_adi_temizligi(self):
+        for ham, b in (("Kuzey / Deine Bewerbung bei Kuzey", "Kuzey"), ("Kuzey * Vielen Dank für deine Bewerbung bei Kuzey", "Kuzey"),
+                       ("Kuzey - Personio", "Kuzey"), ("Kuzey (NASDAQ: KZY)", "Kuzey"), ("Ada Yılmaz - kuzey.blue Global", "kuzey.blue Global"),
+                       ("Emine – The Company", "Emine – The Company"), ("* Kuzey Analytics *", "Kuzey Analytics")):
+            self.assertEqual(B._sirket_temiz(ham), b)
+
     def test_basvuru_olmayanlar(self):
         for konu, metin, kim in (
                 ("Reminder: Complete your application to Kuzey", "it will not be submitted until you finalize it", "noreply@join.com"),
