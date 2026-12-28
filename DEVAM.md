@@ -26,6 +26,12 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 
 ---
 
+## 0g. 28 ARALIK — Antrenman çubuğu
+
+- Alt çubuğun iPhone'da yukarı kayması: seans ekranında kaydırma `.wrap`'e alındı.
+  iPhone'da doğrulanması gerekiyor (hata bilgisayarda oluşmuyor).
+- Çubukta "Sonraki" satırı; dokununca kalan hareketler listesi açılır.
+
 ## 0f. 27 ARALIK — Derin dersler ve parolalı not yedeği
 
 - AI: 17 ders (3'ü adımlı proje), derslerde örnek, sık hatalar, 4 soru. Danışmanlık

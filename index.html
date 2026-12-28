@@ -1568,6 +1568,7 @@
   .as-oner{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text-primary);text-align:left;font:15px var(--sans);cursor:pointer;} .as-oner span{flex:1;min-width:0;} .as-oner small{display:block;font-size:12.5px;line-height:1.4;color:var(--text-secondary);} .as-oner em{font-style:normal;font-weight:600;color:var(--accent);} .as-oner .ic{width:20px;height:20px;flex:none;}
   .as-cubuk{position:sticky;bottom:12px;z-index:25;margin-top:12px;background:var(--surface-1);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 -6px 24px rgba(0,0,0,.14);}
   .as-cub-d{display:flex;gap:8px;} .as-cub-d .as-kaydet{margin:0;flex:1;min-width:0;} .as-cub-d .as-kaydet span{min-width:0;line-height:1.25;} .as-cub-d small{display:block;font:500 13.5px var(--sans);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .as-son{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:-4px 0 4px;padding:0 2px;border:0;background:none;color:var(--text-primary);font:500 15px var(--sans);text-align:left;cursor:pointer;} .as-son small{flex:none;font-size:13px;color:var(--text-secondary);} .as-son b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .as-son em{flex:none;font-style:normal;font-size:13.5px;color:var(--text-secondary);} .as-son .ic{width:18px;height:18px;flex:none;color:var(--text-secondary);} .as-son:focus-visible{outline:2px solid var(--focus-ring);border-radius:10px;}
   .as-ek{flex:none;min-height:56px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--text-primary);font:600 15px var(--sans);cursor:pointer;}
   .as-din{margin-bottom:10px;} .as-din-c{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;} .as-din-c i{display:block;height:100%;width:0;background:var(--water);transition:width 1s linear;} .as-din.bitti .as-din-c i{background:var(--success);}
   .as-din-s{display:flex;align-items:center;gap:6px;margin-top:8px;} .as-din-s>div{flex:1;min-width:0;} .as-din-s small{display:block;font-size:12.5px;line-height:1.3;color:var(--text-secondary);} .as-din-s b{font:700 30px/1.05 var(--sans);font-variant-numeric:tabular-nums;} .as-din.bitti small{color:var(--success);font-weight:600;} .as-din.bitti b{display:none;}
@@ -1576,8 +1577,12 @@
   @media (max-width:640px){
     .as-cubuk{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));margin:0;border-width:1px 0 0;border-radius:18px 18px 0 0;padding:10px 14px;}
     #tabSaglik.seans>.sayfa-bas{display:none;} #tabSaglik.seans .ss-gb{margin-top:10px;}
-    html.seans-acik body[data-sekme="saglik"]{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 190px);}
-    html.seans-acik body[data-sekme="saglik"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 168px);}
+    /* 28 Ara: iPhone'da sayfa kayarken sabit çubuklar yukarıda asılı kalıyordu
+       (WebKit hatası). Seans açıkken belge hiç kaymaz, içerik .wrap'te kayar. */
+    html.seans-acik body[data-sekme="saglik"]{position:fixed;inset:0;overflow:hidden;padding:0;}
+    html.seans-acik body[data-sekme="saglik"] .wrap{box-sizing:border-box;height:100%;max-width:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+      padding:calc(env(safe-area-inset-top) + 10px) max(14px,env(safe-area-inset-right)) calc(var(--nav-h) + env(safe-area-inset-bottom) + 224px) max(14px,env(safe-area-inset-left));}
+    html.seans-acik body[data-sekme="saglik"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 212px);}
   }
   @media (prefers-reduced-motion:reduce){.as-din-c i{transition:none;}}
   /* HUD -> kömür / mint / mavi (mockup yönü). Almanak değişmedi. */
@@ -5545,9 +5550,9 @@ function sessBitirSor(){
   opsSheet('Antrenmanı bitir',eksik.length?'Eksik kalanlar var; kaydettiğin setler durur.':'Bütün hareketler tamam.','<div class="as-ozet"><div><b>'+l.length+'</b><span>set</span></div>'+(dk>0?'<div><b>'+opsDk(dk)+'</b><span>süre</span></div>':'')+(t?'<div><b>'+t.toLocaleString('tr-TR')+'</b><span>kg toplam</span></div>':'')+'</div>'+
     (eksik.length?'<div class="op-ay">Eksik</div>'+eksik.map(x=>'<div class="op-not">'+esc(x)+'</div>').join(''):'')+
     '<button class="op-ana" id="sbEvet">Antrenmanı bitir</button><button class="op-sade" id="sbHayir" style="width:100%;margin-top:10px">Devam et</button>');
-  document.getElementById('sbEvet').onclick=async()=>{qkKapat();await sessBitir();window.scrollTo(0,0);};document.getElementById('sbHayir').onclick=qkKapat;
+  document.getElementById('sbEvet').onclick=async()=>{qkKapat();await sessBitir();kayGit(0);};document.getElementById('sbHayir').onclick=qkKapat;
 }
-async function sessHareketGit(j){sess.i=j;sess.rest=sess.rest&&restKalan()>0?sess.rest:null;await saveSess();renderEx();window.scrollTo(0,0);}
+async function sessHareketGit(j){sess.i=j;sess.rest=sess.rest&&restKalan()>0?sess.rest:null;await saveSess();renderEx();kayGit(0);}
 /* Seans sürerken ekran kararmasın (destekleyen tarayıcıda; yoksa sessizce geçer). */
 let ekranKilidi=null;
 async function ekranAcikTut(ac){
@@ -5648,7 +5653,7 @@ function renderEx(){
       return '<button class="as-li'+(j===(sess.i||0)?' on':'')+(exDone[j]?' bitti':'')+'" data-asgit="'+j+'"'+(hd?'':' disabled')+'><span>'+esc((sess.v&&sess.v[j])||x[0])+
         '<small>'+esc(x[1])+'</small></span><em>'+durum+'</em></button>';}).join('')+'</div>';
     renderSess(el,ex);ssTamGoster(true);
-    el.querySelectorAll('[data-asgit]').forEach(b=>b.onclick=async()=>{sess.i=+b.dataset.asgit;sess.rest=null;restBip=false;await saveSess();renderEx();window.scrollTo(0,0);});
+    el.querySelectorAll('[data-asgit]').forEach(b=>b.onclick=async()=>{sess.i=+b.dataset.asgit;sess.rest=null;restBip=false;await saveSess();renderEx();kayGit(0);});
     exYapamadimGuncelle();bugunTazele();
     return;
   }
@@ -5723,6 +5728,15 @@ const ikon=(ad,sinif)=>'<svg class="ic'+(sinif?' '+sinif:'')+'" viewBox="0 0 24 
 
 /* ---- katman açma/kapama + odak ---- */
 let ssOncekiOdak=null;
+/* Kaydıran öğe: telefonda antrenman seansı açıkken .wrap, yoksa belge. */
+const kayKok=()=>document.documentElement.classList.contains('seans-acik')&&document.body.dataset.sekme==='saglik'&&matchMedia('(max-width:640px)').matches?document.querySelector('.wrap'):null;
+const kayY=()=>{const k=kayKok();return k?k.scrollTop:window.scrollY;};
+const kayGit=y=>{const k=kayKok();if(k)k.scrollTop=y;else window.scrollTo({top:y,behavior:'instant'});};
+/* Klavye ya da seçici kapanınca iOS görünümü kaymış bırakabiliyor; geri al. */
+function kayDuzelt(){
+  if(!kayKok()||/^(?:INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+  const v=window.visualViewport;if(window.scrollY||(v&&v.scale===1&&v.offsetTop>1))window.scrollTo(0,0);
+}
 function kilitGuncelle(){
   const acik=id=>{const e=document.getElementById(id);return !!(e&&!e.hidden);};
   document.documentElement.classList.toggle('kilit',acik('ssTam')||acik('qk'));
@@ -5920,18 +5934,22 @@ function renderSess(el,ex){
     html+='<details class="as-kart as-dinlen-ayar"'+(ssDinAcik?' open':'')+'><summary>'+ikon('saat')+'<span>Set arası dinlenme: '+dinlenYaz(sure)+'</span>'+ikon('ileri','ok')+'</summary>'+
       '<div class="ss-sure">'+REST_SEC.map(sn=>'<button data-rest="'+sn+'" aria-pressed="'+(sn===sure)+'">'+dinlenYaz(sn)+'</button>').join('')+'</div></details>';}
   html+='<div class="as-alt">'+(i>0?'<button class="btn-sade" id="ssOnceki">'+ikon('geri')+'Önceki</button>':'')+
-    (h&&!exDone[i]?'<button class="btn-sade" id="ssHAtla">'+ikon('atla')+'Bu hareketi atla</button>':'')+(i<ex.length-1?'<button class="btn-sade" id="ssSonraki">Sonraki'+ikon('ileri')+'</button>':'')+'</div>';
+    (h&&!exDone[i]?'<button class="btn-sade" id="ssHAtla" aria-label="Bu hareketi atla">'+ikon('atla')+'Atla</button>':'')+(i<ex.length-1?'<button class="btn-sade" id="ssSonraki">Sonraki'+ikon('ileri')+'</button>':'')+'</div>';
   /* --- ALT ÇUBUK (15 Ara): hep görünür, tek ana düğme = sıradaki adım.
      Dinlenme sayacı da burada; set beklemeden kaydedilebilir. */
   const sj=sonrakiHareket(ex.map((x,j)=>!!setHedef(x[1])&&!exDone[j]&&!(sess.atla&&sess.atla[j])),i),dolu=!h||setler.length>=h.set||!!exDone[i];
   const kisaAd=j=>String((sess.v&&sess.v[j])||ex[j][0]).split(/\s+(?:veya|ya da)\s+/i)[0];
   let cub='';
+  /* A1'deysen sıradaki eşidir; değilse listedeki ilk bitmemiş hareket. */
+  const gj=es&&setHedef(ex[es.j][1])&&!exDone[es.j]&&!(sess.atla&&sess.atla[es.j])?es.j:sj;
   if(sess.rest&&Date.now()-sess.rest<120000){const k=restKalan();
     cub+='<div class="as-din'+(k===0?' bitti':'')+'" id="ssRest"><div class="as-din-c"><i id="ssRestC"></i></div><div class="as-din-s"><div><small id="ssRestK">'+(k===0?'Dinlenme bitti, hazırsan başla':'Dinlen')+'</small><b id="ssRestN" role="timer">'+mmss(k)+'</b></div>'+
       '<button id="ssEksi" aria-label="15 saniye kısalt">−15</button><button id="ssArti" aria-label="30 saniye uzat">+30</button><button id="ssAtla">'+(k===0?'Kapat':'Geç')+'</button></div></div>';}
-  cub+='<div class="as-cub-d">'+(dolu?(h?'<button class="as-ek" id="ssKaydet">+1 set</button>':'')+(sj>-1?'<button class="as-kaydet" id="ssIleri"><span>Sıradaki harekete geç<small>'+esc(kisaAd(sj))+'</small></span>'+ikon('ileri')+'</button>':'<button class="as-kaydet" id="ssBitir2">'+ikon('bayrak')+'<span>Antrenmanı bitir</span></button>')
+  if(!dolu&&gj>-1)cub+='<button class="as-son" id="ssKalan" aria-haspopup="dialog"><small>Sonraki</small><b>'+esc(kisaAd(gj))+'</b><em>'+esc(ex[gj][1])+'</em>'+ikon('ileri')+'</button>';
+  cub+='<div class="as-cub-d">'+(dolu?(h?'<button class="as-ek" id="ssKaydet">+1 set</button>':'')+(sj>-1?'<button class="as-kaydet" id="ssIleri"><span>Sıradaki harekete geç<small>'+esc(kisaAd(sj)+' · '+ex[sj][1])+'</small></span>'+ikon('ileri')+'</button>':'<button class="as-kaydet" id="ssBitir2">'+ikon('bayrak')+'<span>Antrenmanı bitir</span></button>')
     :'<button class="as-kaydet" id="ssKaydet">'+ikon('tik')+'<span>'+(setler.length+1)+'. seti kaydet<small id="ssOz"></small></span></button>')+'</div>';
   html+='<div class="as-cubuk" role="region" aria-label="Sıradaki adım">'+cub+'</div>';
+  if(kok.contains(document.activeElement))document.activeElement.blur();   // odaklı seçici silinirse iOS görünümü kaymış bırakıyor
   kok.innerHTML=html;
 
   const kg=document.getElementById('ssKg'),rep=document.getElementById('ssRep');
@@ -5967,6 +5985,9 @@ function renderSess(el,ex){
   kok.querySelectorAll('[data-ektur]').forEach(b=>b.onclick=()=>{const x=ekipSecenek(ad)[b.dataset.ektur]||'';sessVaryasyon(i,x);});
   const da=kok.querySelector('.as-dinlen-ayar');if(da)da.ontoggle=()=>{ssDinAcik=da.open;};
   g('ssArti',()=>sessRestUzat(30)); g('ssEksi',()=>sessRestUzat(-15)); g('ssAtla',sessRestAtla);
+  g('ssKalan',()=>{const L=ex.map((x,j)=>j).filter(j=>j!==i&&!exDone[j]&&!(sess.atla&&sess.atla[j])).sort((a,b)=>(b===gj)-(a===gj)||(a<i)-(b<i)||a-b);
+    const y=opsSheet('Kalan hareketler',L.length+' hareket · dokununca ona geçer',L.map(j=>{const w=prevWeight(ex[j][0]);return '<button class="ku-r" data-kh="'+j+'"><i class="dr-i">'+(j+1)+'</i><span>'+esc(kisaAd(j))+'<small>'+esc(ex[j][1])+(w&&num(w.kg)?' · son '+kgY(num(w.kg))+' kg':'')+'</small></span></button>';}).join(''));
+    y.querySelectorAll('[data-kh]').forEach(b=>b.onclick=()=>{qkKapat();sessHareketGit(+b.dataset.kh);});});
   g('ssIleri',()=>sessHareketGit(sj)); g('ssBitir2',sessBitirSor);
   kok.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>sessHareketGit(+b.dataset.hs));
   const on=kok.querySelector('.as-hs .on');if(on)on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-on.parentNode.clientWidth/2);
@@ -8321,9 +8342,9 @@ function tabGec(ad,kaydet,kaydir){
   if(ad==='projeler')opsTurevCiz();if(ad==='saglik')renderSaglikOzet();if(ad==='diger')renderParaOzet();if(ad==='gelisim'){renderDersler();renderKultur();renderIc();}
   mealBoyHepsi();          // gizliyken olculemeyen ogun kutulari simdi boylanir
   if(eski)altSekmeGec(ad,eski[1],true);
-  if(kaydir&&(degisti||eski))window.scrollTo(0,0);
   if(kaydet)sSet('d:tab',ad);
   document.body.dataset.sekme=ad;     // mockup: Hızlı kayıt düğmesi yalnız Bugün'de
+  if(kaydir&&(degisti||eski))kayGit(0);
 }
 /* ===== ALT SEKMELER (10 Kas) =====
    Takip ve Keşif çok uzundu (11-12 kart alt alta). Ana menü aynı kaldı;
@@ -8361,8 +8382,8 @@ function altSekmeKur(){
     btns.forEach((b,i)=>{
       b.onclick=()=>{altSekmeGec(tab,b.dataset.alt,true);
         /* aşağıdaysan yeni alt sekmenin başına dön (şerit yapışkan, hep görünür) */
-        const y=Math.round(nav.getBoundingClientRect().top+window.scrollY);
-        if(window.scrollY>y)window.scrollTo({top:y,behavior:'instant'});};
+        const y=Math.round(nav.getBoundingClientRect().top+kayY());
+        if(kayY()>y)kayGit(y);};
       b.onkeydown=ev=>{const yon=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!yon)return;
         ev.preventDefault();const n=btns[(i+yon+btns.length)%btns.length];n.focus();n.click();};
     });
@@ -10756,14 +10777,14 @@ function bildirimeGit(hedef){
   let beklenen=-1,iptal=false;
   const git=()=>{
     if(iptal)return;
-    if(beklenen>=0&&Math.abs(window.scrollY-beklenen)>60){iptal=true;return;}
+    if(beklenen>=0&&Math.abs(kayY()-beklenen)>60){iptal=true;return;}
     /* scrollIntoView yerine MUTLAK konum: aynı hedef için tekrar tekrar
        çağrılacak (aşağıdaki düzeltmeler), o yüzden işlemin idempotent olması
        gerekiyor — aynı sayı iki kez yazılınca sayfa kıpırdamamalı.
        scrollIntoView bunu garanti etmiyor: ölçüm ortamında art arda
        çağrıldığında birikmeli davranıp sayfayı en alta attı. */
-    const y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-14));
-    window.scrollTo(0,y);
+    const y=Math.max(0,Math.round(el.getBoundingClientRect().top+kayY()-14));
+    kayGit(y);
     beklenen=y;
   };
   git();
@@ -11456,7 +11477,8 @@ function kabukBagla(){
   qk.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();qkKapat();}else odakTuzak(qk,ev);});
   const st=document.getElementById('ssTam');
   st.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();sessCik();}else odakTuzak(st,ev);});
-  if(window.visualViewport){visualViewport.addEventListener('resize',qkKlavyeAyarla);visualViewport.addEventListener('scroll',qkKlavyeAyarla);}
+  if(window.visualViewport){visualViewport.addEventListener('resize',qkKlavyeAyarla);visualViewport.addEventListener('scroll',qkKlavyeAyarla);visualViewport.addEventListener('resize',kayDuzelt);}
+  document.addEventListener('focusout',()=>setTimeout(kayDuzelt,350));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(kayDuzelt,350);});
   altSekmeKur();
   /* sekmeler: ok tuşlarıyla gezinme (WAI-ARIA tabs) */
   const tablar=[...document.querySelectorAll('.tabbtn')];

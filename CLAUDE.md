@@ -192,6 +192,9 @@ okunur), GitHub Actions API (15 dk), Open-Meteo (30 dk).
   rutini dinamikleşince 3. sıradaki hareket değişti; `d:morning:GG` artık ad ile
   anahtarlanıyor ve `__n` o günün planlanan hareket sayısını tutuyor (seri oranı
   bunu payda alıyor).
+- **Antrenman seansında telefonda belge kaymaz, `.wrap` kayar.** iPhone kayan
+  sayfada sabit çubukları yukarıda bırakıyordu. Kaydırma için `kayGit()`/`kayY()`
+  kullan; `window.scrollTo` seansta işe yaramaz.
 - **Yeni pencere/belge üretirken `background` açıkça ver** — kullanıcı koyu
   moddaysa varsayılan tuval siyah oluyor.
 - **HTML temizlerken önce unescape, sonra etiket sil.**
