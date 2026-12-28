@@ -31,6 +31,8 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 - Alt çubuğun iPhone'da yukarı kayması: seans ekranında kaydırma `.wrap`'e alındı.
   iPhone'da doğrulanması gerekiyor (hata bilgisayarda oluşmuyor).
 - Çubukta "Sonraki" satırı; dokununca kalan hareketler listesi açılır.
+- Sağlık › Genel › Bakım: satırlarda "Nasıl" (cilt sabah/akşam, çene ve boyun, ayak
+  bileği adımları, `BAKIM_NASIL`). Ada göre eşleşir, kayıt biçimi değişmedi.
 
 ## 0f. 27 ARALIK — Derin dersler ve parolalı not yedeği
 

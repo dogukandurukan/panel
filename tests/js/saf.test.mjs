@@ -266,3 +266,8 @@ test('şifreli yedek: son yazan kazanır, silinen geri gelmez',()=>{
   assert.deepEqual(f({a:{z:3,sil:1}},{a:{z:2}}),{yaz:['a'],al:[]});assert.deepEqual(f({a:{z:2}},{a:{z:2}}),{yaz:[],al:[]});
   assert.deepEqual(f({a:{z:3,sil:1}},{}),{yaz:[],al:[]});assert.deepEqual(f({},{a:{z:3,sil:1}}),{yaz:[],al:[]});
 });
+test('bakım adımları: hazır listenin her satırında, doğru kalıpla',()=>{
+  const B=new Function(html.match(/const BAKIM_VARS=\[.*?\];/)[0]+html.match(/const BAKIM_NASIL=\[[\s\S]*?\n(?=const bakimNasil)/)[0]+html.match(/const bakimNasil=.*;/)[0]+'return {V:BAKIM_VARS,N:BAKIM_NASIL,f:bakimNasil};')();
+  assert.deepEqual(B.V.map(x=>B.N.indexOf(B.f(x.ad))),[0,1,2,3]);assert.equal(B.f('Diş ipi'),null);
+  B.N.forEach(n=>{assert.equal(n.length,4);n[2].forEach(a=>assert.equal(a.length,3));});
+});

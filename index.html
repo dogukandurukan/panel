@@ -1523,6 +1523,7 @@
   .ic-q{margin:0 0 12px;padding-left:12px;border-left:3px solid var(--accent);font:500 17px/1.45 var(--sans);} .ic-m{display:block;width:100%;min-height:170px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-1);color:var(--text-primary);font:400 16px/1.6 var(--sans);resize:none;overflow:hidden;} .ic-m:focus{outline:none;border-color:var(--accent);} .ic-d{margin:8px 0 22px;font:400 13px var(--sans);color:var(--text-secondary);} .ic-d.hata{color:var(--danger);}
   .ic-s{display:block;width:100%;min-height:48px;padding:12px 0;border:0;border-bottom:1px solid var(--line2);background:none;color:inherit;font:400 15px/1.4 var(--sans);text-align:left;cursor:pointer;} .ic-t{border-bottom:1px solid var(--line2);} .ic-t summary{display:flex;align-items:center;gap:10px;min-height:52px;font:600 15px var(--sans);cursor:pointer;list-style:none;} .ic-t summary::-webkit-details-marker{display:none;} .ic-t summary span{flex:1;} .ic-t em{font:500 13px var(--sans);color:var(--accent);} .ic-t .ic-s{padding-left:14px;color:var(--text-secondary);} .ic-t .ic-s:last-child{border:0;padding-bottom:16px;}
   .doremi:focus-visible,.ic-s:focus-visible,.ic-t summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+  .bk-r{display:flex;align-items:stretch;border-top:1px solid var(--line2);} .op-ust+.bk-r{border-top:0;} .bk-r .hh{flex:1;min-width:0;border-top:0;} .bk-n{flex:none;min-width:58px;min-height:44px;padding:0 0 0 12px;border:0;background:none;color:var(--accent);font:600 14px var(--sans);text-align:right;cursor:pointer;} .bk-n:focus-visible{outline:2px solid var(--focus-ring);border-radius:8px;} .bk-a{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2);} .bk-a>div{flex:1;min-width:0;} .bk-a b{font:600 16px var(--sans);} .bk-a em{float:right;font:500 14px/24px var(--sans);color:var(--text-secondary);} .bk-a p{margin:3px 0 0;font:400 15px/1.5 var(--sans);clear:both;}
   .dr-h{margin:20px 0 0;font:600 17px/1.3 var(--sans);} .dr-h+.ku-m{margin-top:6px;} .dr-o{margin:8px 0 16px;padding:14px;border-radius:12px;background:var(--surface-2);font:400 12.5px/1.6 var(--mono);overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch;} .dr-y{margin:8px 0 18px;padding-left:20px;font:400 15px/1.55 var(--sans);} .dr-y li{margin-bottom:6px;} .dr-ad{align-items:flex-start;text-align:left;} .dr-ad small{display:block;margin-top:2px;font:400 13px/1.4 var(--sans);color:var(--text-secondary);} #drQ .qz-o{min-height:46px;padding:10px 13px;border-radius:10px;font-size:15px;} #drQ .qz-q{font-size:16px;line-height:1.4;font-weight:600;} #drQ .qz-fb{font:400 14px/1.5 var(--sans);} .op-ana:disabled{opacity:.5;}
   .gt-s{display:flex;align-items:center;gap:14px;margin-top:14px;} .gt-s b{flex:1;font:600 44px/1 var(--sans);font-variant-numeric:tabular-nums;} .gt-s .op-ana{flex:none;width:auto;margin:0;padding-left:20px;padding-right:20px;} .gt-m{white-space:pre-line;} .ak-l{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px;} .ak{width:88px;margin:0;text-align:center;} .ak svg{display:block;width:88px;height:94px;stroke:var(--text-secondary);stroke-width:1;fill:none;} .ak circle{fill:var(--accent);stroke:none;} .ak .ak-b{stroke:var(--accent);} .ak text{stroke:none;text-anchor:middle;} .ak .ak-u{fill:var(--text-secondary);font:500 10px var(--sans);} .ak .ak-p{fill:var(--on-accent);font:600 8px var(--sans);} .ak figcaption{font:600 14px var(--sans);}
   .vr{display:grid;grid-template-columns:repeat(8,1fr);margin:0 0 14px;padding:10px 6px;border-radius:12px;background:var(--surface-2);text-align:center;} .vr b{display:block;font:600 22px/1.1 var(--sans);color:var(--accent);} .vr .bos b{color:var(--text-secondary);} .vr small{font:400 12px var(--sans);color:var(--text-secondary);}
@@ -3454,6 +3455,40 @@ function opsTurevCiz(){if(!opsProjeId&&(opsGor==='hafta'||opsGor==='hedef'))try{
    d:sigara {bas,gunluk,ic} ve d:vucut {TARİH:{yag,kas}} YALNIZ BU CİHAZDA
    (SYNC_SKIP): kullanıcı açıkça istemeden yeni sağlık kaydı dışarı çıkmaz. */
 const BAKIM_VARS=[{ad:'Cilt bakımı, sabah',dk:3},{ad:'Cilt bakımı, akşam',dk:3},{ad:'Jawline egzersizi',dk:5},{ad:'Ayak bileği mobilitesi',dk:5}];
+/* "Nasıl" adımları: listedeki ada göre bulunur, kendi eklediğin işte düğme çıkmaz.
+   [kalıp, alt başlık, adımlar [ad, süre, anlatım], notlar]. Genel bilgi, tedavi değil. */
+const BAKIM_NASIL=[
+  [/cilt.*sabah|sabah.*cilt/,'Amaç korumak: temizle, nemlendir, güneşten koru',[
+    ['Yüzünü yıka','30 sn','Ilık su ve parfümsüz, nazik bir temizleyici. Cildin kuruysa sabah yalnız su yeter. Havluyu sürtme, bastırarak kurula.'],
+    ['Nemlendirici','30 sn','Cilt hafif nemliyken sür. Yağlı ciltte jel, kuru ciltte krem kıvamı daha rahat eder.'],
+    ['Güneş kremi','1 dk','SPF 30 ya da üstü, geniş spektrumlu. Yüz, kulak ve boyun için iki parmak boyu. Kışın da sür; uzun süre dışarıdaysan 2 saatte bir yenile.']],
+    ['Üçünden birini seçeceksen güneş kremini seç.','Antrenmandan sonra teri yıka, nemlendiriciyi yenile.']],
+  [/cilt.*akşam|akşam.*cilt/,'Amaç temizlemek ve onarmak',[
+    ['Yüzünü yıka','1 dk','Güneş kremi ve ter kalmasın. Aynı nazik temizleyici yeter, fırça ya da sert peeling gerekmez.'],
+    ['Retinol, isteğe bağlı','30 sn','Haftada 2 geceyle başla. Bezelye kadar miktarı kuru cilde sür, göz ve dudak kenarına sürme. 3-4 hafta rahatsa gece sayısını artır.'],
+    ['Nemlendirici','30 sn','Retinolden sonra da sür. Kuruluk olursa miktarı artır, retinole birkaç gün ara ver.']],
+    ['Tıraş olduğun gece retinol sürme. Hamilelikte kullanılmaz.','Aynı anda tek yeni ürün dene, iki hafta bekle.','Geçmeyen sivilce, kızarıklık ya da değişen bir ben varsa dermatoloğa görün.']],
+  [/jawline|çene/,'Duruş ve boyun çalışması',[
+    ['Çene geri çekme','2 × 10','Dik otur, karşıya bak. Başını eğmeden çeneni geriye çek, 3 saniye tut. Ense uzuyor gibi hissetmelisin.'],
+    ['Alna karşı direnç','3 × 10 sn','Avucunu alnına koy. Baş kıpırdamadan eline doğru hafifçe it, gücünün yarısı yeter.'],
+    ['Yana karşı direnç','Her yan 2 × 10 sn','Avucunu şakağına koy, aynı şekilde it. Nefesini tutma.'],
+    ['Sırtüstü baş kaldırma','2 × 8','Sırtüstü yat, çeneni geri çek. Başını yerden 2-3 cm kaldır, 3 saniye tut, yavaş indir.'],
+    ['Duvarda kol kaydırma','2 × 10','Sırtını duvara daya, kollarını duvardan ayırmadan yukarı kaydır. Öne düşen omuzları açar.']],
+    ['Çene hattını en çok vücut yağı ve duruş belirler. Bu hareketler boynu güçlendirir, tek başına hattı keskinleştirmez.','Sert sakız ve çene aleti kullanma: eklemi ve dişleri zorlayabilir, çiğneme kası büyüdükçe yüz genişler.','Boyun direnci haftada 3-4 gün yeter, çene çekme her gün olur. Ağrı, baş dönmesi ya da kola yayılan uyuşma olursa bırak.']],
+  [/ayak bile/,'Squat derinliği ve koşu için',[
+    ['Diz duvara','Her bacak 2 × 10','Ayağını duvardan bir karış uzağa koy. Topuk yerdeyken dizini duvara değdir, 2 saniye bekle.'],
+    ['Baldır germe','Her bacak 30 sn','Arka bacak düz, topuk yerde. Sonra dizi hafif kırıp aynısını yap.'],
+    ['Topuk kaldırma','2 × 12','Basamakta yavaş yüksel, 3 saniyede in.'],
+    ['Tek ayakta denge','Her bacak 30 sn','Kolaysa gözlerini kapat.']],
+    ['Germe rahatsız edebilir ama ağrımamalı. Ağrı olursa bırak.']]];
+const bakimNasil=ad=>{const k=String(ad).toLocaleLowerCase('tr');return BAKIM_NASIL.find(x=>x[0].test(k))||null;};
+function sgBakimNasil(i){
+  const x=bakimList[i],n=x&&bakimNasil(x.ad);if(!n)return;const ok=!!bakimB[x.ad];
+  const g=opsSheet(x.ad,n[1],n[2].map((a,j)=>'<div class="bk-a"><i class="dr-i">'+(j+1)+'</i><div><b>'+esc(a[0])+'</b><em>'+esc(a[1])+'</em><p>'+esc(a[2])+'</p></div></div>').join('')+
+    '<div class="dr-u" style="margin-top:14px"><b>Bil</b>'+n[3].map(a=>'<p>'+esc(a)+'</p>').join('')+'</div><button class="op-ana" id="bkTm" style="width:100%">'+(ok?'İşareti kaldır':'Yaptım')+'</button>');
+  g.querySelector('#bkTm').onclick=async()=>{await sgBakimTik(x.ad);qkKapat();};
+}
+async function sgBakimTik(ad){bakimB=Object.assign({},bakimB);if(bakimB[ad])delete bakimB[ad];else bakimB[ad]=1;await sSet('d:bakim:'+todayKey(),bakimB);renderSaglikOzet();}
 let bakimList=BAKIM_VARS.slice(),bakimB={},sigara=null,vucut={},yarislar=[];
 async function saglikYukle(){
   const l=await sGet('d:bakimList');if(Array.isArray(l))bakimList=l.filter(x=>x&&x.ad);
@@ -3486,7 +3521,7 @@ function renderSaglikOzet(){
       '<button data-sg="uyku">'+sgHalka(uo/480,uo?Math.floor(uo/60)+'s '+Math.round(uo%60)+'dk':'–','Uyku')+'</button></div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Vücut</h3><button class="op-sade" id="sgOl">+ Ölçüm</button></div>'+(V||'<p class="op-bos">Ölçüm yok. Kilo, yağ ya da kas; hangisini biliyorsan onu gir.</p>')+'</div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Bakım ve odak</h3><span class="uc-say">'+bn+' / '+bakimList.length+'</span></div>'+
-      bakimList.map((x,i)=>{const ok=!!bakimB[x.ad];return '<button class="hh'+(ok?' ok':'')+'" data-bk="'+i+'" aria-pressed="'+ok+'"><i>'+(ok?tik:'')+'</i><span>'+esc(x.ad)+'</span>'+(x.dk?'<em>'+x.dk+' dk</em>':'')+'</button>';}).join('')+
+      bakimList.map((x,i)=>{const ok=!!bakimB[x.ad];return '<div class="bk-r"><button class="hh'+(ok?' ok':'')+'" data-bk="'+i+'" aria-pressed="'+ok+'"><i>'+(ok?tik:'')+'</i><span>'+esc(x.ad)+'</span>'+(x.dk?'<em>'+x.dk+' dk</em>':'')+'</button>'+(bakimNasil(x.ad)?'<button class="bk-n" data-bn="'+i+'" aria-label="'+esc(x.ad)+': nasıl yapılır">Nasıl</button>':'')+'</div>';}).join('')+
       '<button class="hh'+(su>=sh?' ok':'')+'" data-sg="su"><i>'+(su>=sh?tik:'')+'</i><span>Su</span><em>'+sayiTR(su/1000)+' / '+sayiTR(sh/1000)+' L</em></button><button class="op-sade" id="sgBd" style="width:100%;margin-top:10px">Listeyi düzenle</button></div>'+
     '<div class="op-kutu"><div class="op-ust"><h3>Sigara</h3>'+(s?'<button class="op-sade" id="sgSa">Düzenle</button>':'')+'</div>'+
       (!s?'<p class="op-bos">Bırakma tarihini girersen sigarasız günlerin ve cebinde kalan para burada sayılır.</p><button class="op-sade" id="sgSa" style="width:100%;margin-top:6px">Tarihi gir</button>':
@@ -3496,7 +3531,8 @@ function renderSaglikOzet(){
     '<div class="op-kutu"><div class="op-ust"><h3>Yarışlar</h3><button class="op-sade" id="sgYr">+ Yarış</button></div>'+(Y.map(y=>'<div class="sg-r"><span>'+esc(y.ad)+'<small>'+esc(opsGunYaz(y.g))+'</small></span><b>'+(gunFarki(t,y.g)?gunFarki(t,y.g)+' gün':'bugün')+'</b><button class="del" data-ys="'+esc(y.id)+'" aria-label="'+esc('Sil: '+y.ad)+'">×</button></div>').join('')||'<p class="op-bos">Kayıtlı yarış yok.</p>')+'</div>';
   const $=id=>document.getElementById(id);
   el.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const g=b.dataset.sg;if(g==='su'){kartaGit(document.querySelector('[data-k="su"]'));return;}altSekmeGec('saglik',g==='uyku'?'vucut':'antrenman',true);window.scrollTo(0,0);});
-  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=async()=>{const x=bakimList[+b.dataset.bk];bakimB=Object.assign({},bakimB);if(bakimB[x.ad])delete bakimB[x.ad];else bakimB[x.ad]=1;await sSet('d:bakim:'+todayKey(),bakimB);renderSaglikOzet();});
+  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>sgBakimTik(bakimList[+b.dataset.bk].ad));
+  el.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>sgBakimNasil(+b.dataset.bn));
   $('sgOl').onclick=sgOlcum;$('sgBd').onclick=sgBakimDuzen;$('sgSa').onclick=sgSigara;$('sgYr').onclick=sgYaris;
   if($('sgIc'))$('sgIc').onclick=async()=>{const once=sigara;sigara=Object.assign({},sigara,{ic:(sigara.ic||[]).concat(t)});await sSet('d:sigara',sigara);sgTaze();toastGoster('Kaydedildi. Yarın yeniden 1.',{ad:'Geri al',f:async()=>{sigara=once;await sSet('d:sigara',sigara);sgTaze();}});};
   el.querySelectorAll('[data-ys]').forEach(b=>b.onclick=async()=>{const once=yarislar;yarislar=yarislar.filter(y=>y.id!==b.dataset.ys);await sSet('d:yaris',yarislar);sgTaze();toastGoster('Yarış silindi.',{ad:'Geri al',f:async()=>{yarislar=once;await sSet('d:yaris',yarislar);sgTaze();}});});
