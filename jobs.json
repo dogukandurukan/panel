@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-29 08:01",
+ "updated": "2026-12-29 16:18",
  "ok": true,
  "count": 9,
  "pool": 18,
@@ -46,7 +46,7 @@
     "business": 0
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Brief info about Vinted Our mission is to make second-hand the first choice, and we're looking for people who want to help us get there. Every day, we work together to help our members buy and sell pre-loved clothing and lifestyle items, giving each piece a se",
    "keywords": [
     "automation",
@@ -66,57 +66,67 @@
    "german": false
   },
   {
-   "id": "a5046b7d6f1e",
-   "title": "Analytics Engineer - Product (m/f/d)",
-   "company": "Voize",
-   "location": "Berlin",
+   "id": "1cc8f16054eb",
+   "title": "Senior Data Engineer - Data Platform & Analytics (m/f/x) - Based in Germany",
+   "company": "Cara Care",
+   "location": "Germany",
    "country": "DE",
    "market": "international",
    "bucket": "de",
    "label": "DE",
-   "tier": 1,
+   "tier": 2,
    "rank": 1,
    "reserve": false,
-   "is_new": false,
-   "first_seen": "2026-12-23",
-   "workplace_type": "onsite",
+   "is_new": true,
+   "first_seen": "2026-12-29",
+   "workplace_type": "remote",
    "source": "Arbeitnow",
    "also_on": [],
-   "source_url": "https://www.arbeitnow.com/jobs/companies/voize/analytics-engineer-product-berlin-109253",
-   "publication_date": "2026-12-22",
-   "fit_score": 71,
-   "fit_reason": "rol primary +30; konum +15; beceri 2×5 +10; kıdem mid +5; tazelik +4",
+   "source_url": "https://www.arbeitnow.com/jobs/companies/cara-care/remote-senior-data-engineer-data-platform-analytics-based-in-germany-222907",
+   "publication_date": "2026-12-29",
+   "fit_score": 89,
+   "fit_reason": "rol primary +30; konum +10; beceri 5×5 +25; kıdem senior +5; tazelik +10",
    "matched_skills": [
     "SQL",
+    "Python",
+    "ETL",
+    "Airflow",
     "dbt"
    ],
-   "location_reason": "Arbeitnow konumu 'Berlin'",
-   "seniority": "mid",
+   "location_reason": "Arbeitnow konumu 'Germany' · remote",
+   "seniority": "senior",
    "focus": "pipeline",
    "focus_scores": {
     "ml": 0,
-    "bi": 0,
-    "pipeline": 11,
-    "business": 4
+    "bi": 12,
+    "pipeline": 26,
+    "business": 8
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
-   "summary": "Why voize? Because we're more than just a job! voize is the voice-based agentic operating system for care. Nurses speak, and voize documents, plans and takes work off their plate, so they get time back for the people they care for . More than 200,000 nurses al",
+   "generated_at": "2026-12-29 16:18",
+   "summary": "Cara Care, a digital health company backed by Bayer AG, is on a mission to improve people’s digestive health through technology. As we expand our product portfolio and modernize our platform, we’re looking for a versatile, pragmatic, and forward-thinking Senio",
    "keywords": [
-    "experimentation",
+    "scalab",
     "pipeline",
-    "a/b",
-    "startup"
+    "data quality",
+    "stakeholder",
+    "dashboard",
+    "self-service",
+    "optimization",
+    "governance"
    ],
-   "url": "https://www.arbeitnow.com/jobs/companies/voize/analytics-engineer-product-berlin-109253",
+   "url": "https://www.arbeitnow.com/jobs/companies/cara-care/remote-senior-data-engineer-data-platform-analytics-based-in-germany-222907",
    "skills": [
     "sql",
+    "python",
+    "etl",
+    "airflow",
     "dbt"
    ],
-   "score": 71,
-   "posted": "2026-12-22",
-   "days": 7,
-   "remote": false,
+   "score": 89,
+   "posted": "2026-12-29",
+   "days": 0,
+   "remote": true,
    "german": false
   },
   {
@@ -154,7 +164,7 @@
     "business": 1
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Lever was founded eight years ago to tackle the most strategic challenge that companies face: how to recruit and hire top talent. We’re building the next generation of hiring software that companies like Netflix, Yelp, Cirque du Soleil, Shopify, and Spotify re",
    "keywords": [],
    "url": "https://www.arbeitnow.com/jobs/companies/lever-implementation-training-environment/data-scientist-berlin-germany-493436",
@@ -169,6 +179,60 @@
    "german": false
   },
   {
+   "id": "6e548b259656",
+   "title": "Data Scientist",
+   "company": "BridgeFund",
+   "location": "Amsterdam, Noord-Holland, Nederland",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 0,
+   "reserve": false,
+   "is_new": true,
+   "first_seen": "2026-12-29",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/data-scientist-amsterdam-106451",
+   "publication_date": "2026-12-29",
+   "fit_score": 67,
+   "fit_reason": "rol secondary +18; konum +12; beceri 3×5 +15; kıdem mid +5; tazelik +10",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Databricks"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam, Noord-Holland, Nederland'",
+   "seniority": "mid",
+   "focus": "ml",
+   "focus_scores": {
+    "ml": 16,
+    "bi": 0,
+    "pipeline": 1,
+    "business": 5
+   },
+   "language": "en",
+   "generated_at": "2026-12-29 16:18",
+   "summary": "Are you ready to turn complex data and signals into smarter lending decisions? As our Data Scientist, you’ll build and improve the models and decision logic that power credit acceptance and portfolio steering across BridgeFund. Your role As a Data Scientist, y",
+   "keywords": [
+    "stakeholder",
+    "automation"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/bridgefund/data-scientist-amsterdam-106451",
+   "skills": [
+    "sql",
+    "python",
+    "databricks"
+   ],
+   "score": 67,
+   "posted": "2026-12-29",
+   "days": 0,
+   "remote": false,
+   "german": false
+  },
+  {
    "id": "d31e307c5193",
    "title": "Lead Data Scientist, Vinted Go Carrier Technology",
    "company": "Vinteden",
@@ -178,7 +242,7 @@
    "bucket": "nl",
    "label": "NL",
    "tier": 1,
-   "rank": 0,
+   "rank": 1,
    "reserve": false,
    "is_new": true,
    "first_seen": "2026-12-29",
@@ -205,7 +269,7 @@
     "business": 4
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Brief info about Vinted Our mission is to make second-hand the first choice, and we're looking for people who want to help us get there. Every day, we work together to help our members buy and sell pre-loved clothing and lifestyle items, giving each piece a se",
    "keywords": [
     "optimisation",
@@ -237,7 +301,7 @@
    "bucket": "nl",
    "label": "NL",
    "tier": 1,
-   "rank": 1,
+   "rank": 2,
    "reserve": false,
    "is_new": false,
    "first_seen": "2026-12-24",
@@ -269,7 +333,7 @@
     "business": 20
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost",
    "keywords": [
     "enterprise",
@@ -296,63 +360,6 @@
    "score": 88,
    "posted": "2026-12-23",
    "days": 6,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "cf52cd83d4f7",
-   "title": "Interim - Azure Data Platform Engineer",
-   "company": "Athora Netherlands",
-   "location": "Amsterdam, Noord-Holland, Nederland",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 2,
-   "reserve": false,
-   "is_new": false,
-   "first_seen": "2026-12-26",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/athora-netherlands/interim-azure-data-platform-engineer-amsterdam-65779",
-   "publication_date": "2026-12-25",
-   "fit_score": 83,
-   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem mid +5; tazelik +4",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "Azure",
-    "Databricks",
-    "PySpark"
-   ],
-   "location_reason": "Arbeitnow konumu 'Amsterdam, Noord-Holland, Nederland'",
-   "seniority": "mid",
-   "focus": "pipeline",
-   "focus_scores": {
-    "ml": 0,
-    "bi": 1,
-    "pipeline": 14,
-    "business": 0
-   },
-   "language": "en",
-   "generated_at": "2026-12-29 08:01",
-   "summary": "Wat je over ons moet weten? Wij zijn Athora Netherlands, een verzekeringsbedrijf met de bekende merken Zwitserleven en Reaal. Wij houden ons voornamelijk bezig met pensioenen en levensverzekeringen op de Nederlandse markt. Dat doen wij als onderdeel van een Eu",
-   "keywords": [
-    "dashboard"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/athora-netherlands/interim-azure-data-platform-engineer-amsterdam-65779",
-   "skills": [
-    "sql",
-    "python",
-    "azure",
-    "databricks",
-    "pyspark"
-   ],
-   "score": 83,
-   "posted": "2026-12-25",
-   "days": 4,
    "remote": false,
    "german": false
   },
@@ -392,7 +399,7 @@
     "business": 1
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Tired of being told “that’s not your scope”? Plenty of good analysts hit the same wall: you query the data but never build the pipelines, you’re boxed into one lane, and more scope means waiting your turn. Here, it’s the opposite. Taptap Send moves billions of",
    "keywords": [
     "pipeline",
@@ -449,7 +456,7 @@
     "business": 8
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Why Faculty? For the last 12 years, we have deployed AI in mission critical settings where failure is not an option, and helped leading AI labs – including OpenAI, Anthropic and Google Deepmind – to make sure their large language models are safe. In 2026, Facu",
    "keywords": [
     "scalab",
@@ -505,7 +512,7 @@
     "business": 12
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Join our investment team as a Data Analyst as we build a next-generation AI-enabled research and decision-support platform. You'll work alongside portfolio managers, analysts, and engineering teams to develop innovative solutions that connect research, investm",
    "keywords": [
     "pipeline",
@@ -574,7 +581,7 @@
     "business": 4
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "At Agile Robots, we are bridging the gap between AI and robotics. As a Senior Data & Analytics Engineer in our Group BI Function, you will build and own the automated data foundation that powers leadership reporting, financial controlling, and enterprise AI us",
    "keywords": [
     "enterprise",
@@ -643,7 +650,7 @@
     "business": 0
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Mission Brief Our Data Platform consolidates structured and unstructured test, flight, and process data from across the company, so that engineering, analysis, and launch teams can make data-driven decisions from one place. As Application Software Engineer on ",
    "keywords": [
     "real-time",
@@ -699,7 +706,7 @@
     "business": 0
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Mission Brief The team behind our data infrastructure and analytical tools decides how quickly the company can learn from a test campaign - and whether it can trust what it learns. As Manager, Data & Analytics you lead the team responsible for the data infrast",
    "keywords": [
     "scalab",
@@ -722,6 +729,63 @@
    "german": false
   },
   {
+   "id": "cf52cd83d4f7",
+   "title": "Interim - Azure Data Platform Engineer",
+   "company": "Athora Netherlands",
+   "location": "Amsterdam, Noord-Holland, Nederland",
+   "country": "NL",
+   "market": "international",
+   "bucket": "nl",
+   "label": "NL",
+   "tier": 1,
+   "rank": 3,
+   "reserve": true,
+   "is_new": false,
+   "first_seen": "2026-12-26",
+   "workplace_type": "onsite",
+   "source": "Arbeitnow",
+   "also_on": [],
+   "source_url": "https://www.arbeitnow.nl/jobs/companies/athora-netherlands/interim-azure-data-platform-engineer-amsterdam-65779",
+   "publication_date": "2026-12-25",
+   "fit_score": 83,
+   "fit_reason": "rol primary +30; konum +12; beceri 5×5 +25; kıdem mid +5; tazelik +4",
+   "matched_skills": [
+    "SQL",
+    "Python",
+    "Azure",
+    "Databricks",
+    "PySpark"
+   ],
+   "location_reason": "Arbeitnow konumu 'Amsterdam, Noord-Holland, Nederland'",
+   "seniority": "mid",
+   "focus": "pipeline",
+   "focus_scores": {
+    "ml": 0,
+    "bi": 1,
+    "pipeline": 14,
+    "business": 0
+   },
+   "language": "en",
+   "generated_at": "2026-12-29 16:18",
+   "summary": "Wat je over ons moet weten? Wij zijn Athora Netherlands, een verzekeringsbedrijf met de bekende merken Zwitserleven en Reaal. Wij houden ons voornamelijk bezig met pensioenen en levensverzekeringen op de Nederlandse markt. Dat doen wij als onderdeel van een Eu",
+   "keywords": [
+    "dashboard"
+   ],
+   "url": "https://www.arbeitnow.nl/jobs/companies/athora-netherlands/interim-azure-data-platform-engineer-amsterdam-65779",
+   "skills": [
+    "sql",
+    "python",
+    "azure",
+    "databricks",
+    "pyspark"
+   ],
+   "score": 83,
+   "posted": "2026-12-25",
+   "days": 4,
+   "remote": false,
+   "german": false
+  },
+  {
    "id": "e7ea3b76a2ea",
    "title": "Analytics Engineer",
    "company": "Eichholtz",
@@ -731,7 +795,7 @@
    "bucket": "nl",
    "label": "NL",
    "tier": 1,
-   "rank": 3,
+   "rank": 4,
    "reserve": true,
    "is_new": false,
    "first_seen": "2026-12-24",
@@ -757,7 +821,7 @@
     "business": 2
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Eichholtz is an international luxury interior brand with a growing ambition in data, automation and artificial intelligence. We are looking for a pragmatic and ambitious Analytics Engineer who wants to help take our data and AI capabilities to the next level. ",
    "keywords": [
     "automation",
@@ -791,7 +855,7 @@
    "bucket": "nl",
    "label": "NL",
    "tier": 1,
-   "rank": 4,
+   "rank": 5,
    "reserve": true,
    "is_new": false,
    "first_seen": "2026-12-28",
@@ -816,7 +880,7 @@
     "business": 8
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost",
    "keywords": [
     "enterprise",
@@ -834,68 +898,6 @@
    "score": 59,
    "posted": "2026-12-27",
    "days": 2,
-   "remote": false,
-   "german": false
-  },
-  {
-   "id": "c140cc97867d",
-   "title": "Junior Data Analyst",
-   "company": "Careerstrengo",
-   "location": "Utrecht",
-   "country": "NL",
-   "market": "international",
-   "bucket": "nl",
-   "label": "NL",
-   "tier": 1,
-   "rank": 5,
-   "reserve": true,
-   "is_new": false,
-   "first_seen": "2026-12-16",
-   "workplace_type": "onsite",
-   "source": "Arbeitnow",
-   "also_on": [],
-   "source_url": "https://www.arbeitnow.nl/jobs/companies/careerstrengo/junior-data-analyst-utrecht-282789",
-   "publication_date": "2026-12-25",
-   "fit_score": 58,
-   "fit_reason": "rol primary +30; konum +12; beceri 4×5 +20; kıdem junior -15; tazelik +4",
-   "matched_skills": [
-    "SQL",
-    "Python",
-    "ETL",
-    "dbt"
-   ],
-   "location_reason": "Arbeitnow konumu 'Utrecht'",
-   "seniority": "junior",
-   "focus": "business",
-   "focus_scores": {
-    "ml": 2,
-    "bi": 4,
-    "pipeline": 10,
-    "business": 14
-   },
-   "language": "en",
-   "generated_at": "2026-12-29 08:01",
-   "summary": "We're looking for a junior data analyst with 1-2 years of experience who wants to learn broadly. You'll cover the full data lifecycle, from ETL and analytics engineering to analysis, reporting, automation, and AI, at a fast-moving SaaS company, working with ev",
-   "keywords": [
-    "automation",
-    "saas",
-    "pipeline",
-    "governance",
-    "data quality",
-    "self-service",
-    "experimentation",
-    "stakeholder"
-   ],
-   "url": "https://www.arbeitnow.nl/jobs/companies/careerstrengo/junior-data-analyst-utrecht-282789",
-   "skills": [
-    "sql",
-    "python",
-    "etl",
-    "dbt"
-   ],
-   "score": 58,
-   "posted": "2026-12-25",
-   "days": 4,
    "remote": false,
    "german": false
   },
@@ -938,7 +940,7 @@
     "business": 6
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "💬 Accurx is where conversations happen with and about patients. For decades, the NHS has struggled with fragmented systems that make simple tasks feel impossible. We’re changing that by building a single, system-wide platform that connects everyone through com",
    "keywords": [
     "real-time",
@@ -1000,7 +1002,7 @@
     "business": 14
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "At Kpler, we are dedicated to helping our clients navigate complex markets with ease. By simplifying global trade information and providing valuable insights, we empower organisations to make informed decisions in commodities, energy, and maritime sectors. Sin",
    "keywords": [
     "energy",
@@ -1060,7 +1062,7 @@
     "business": 18
    },
    "language": "en",
-   "generated_at": "2026-12-29 08:01",
+   "generated_at": "2026-12-29 16:18",
    "summary": "Job Summary: AvePoint is seeking a highly analytical Data Analyst to support and scale our global partner business. In this role, you will analyze data across our partner ecosystem—including sales performance, customer usage, licensing, and marketing—to provid",
    "keywords": [
     "pipeline",
@@ -1092,7 +1094,7 @@
    },
    "de": 6,
    "nl": 8,
-   "uk": 14
+   "uk": 13
   },
   "selected": {
    "tr": 0,
@@ -1107,13 +1109,13 @@
    }
   },
   "eliminated": {
-   "rol dışı (başlık)": 954,
-   "rol dışı (hedef rol yok)": 1918,
-   "Almanca ilan": 13,
-   "ML/DS rolü, beceri örtüşmesi zayıf": 8,
-   "ülke belirlenemedi": 29,
-   "Remotive candidate_required_location 'India'": 1,
-   "Remotive candidate_required_location 'United States'": 1,
+   "rol dışı (başlık)": 953,
+   "rol dışı (hedef rol yok)": 1901,
+   "ML/DS rolü, beceri örtüşmesi zayıf": 9,
+   "Almanca ilan": 11,
+   "ülke belirlenemedi": 28,
+   "Remotive candidate_required_location 'United States'": 4,
+   "Remotive candidate_required_location 'Brazil'": 1,
    "Remotive candidate_required_location 'US Only'": 2,
    "Remotive candidate_required_location 'Asia'": 1,
    "süresi doldu (daha önce gösterildi)": 2
@@ -2526,6 +2528,16 @@
    "last_seen": "2026-12-29"
   },
   "a3d39a7dbc64": {
+   "first_seen": "2026-12-29",
+   "status": "listed",
+   "last_seen": "2026-12-29"
+  },
+  "1cc8f16054eb": {
+   "first_seen": "2026-12-29",
+   "status": "listed",
+   "last_seen": "2026-12-29"
+  },
+  "6e548b259656": {
    "first_seen": "2026-12-29",
    "status": "listed",
    "last_seen": "2026-12-29"
