@@ -1580,9 +1580,12 @@
     #tabSaglik.seans>.sayfa-bas{display:none;} #tabSaglik.seans .ss-gb{margin-top:10px;}
     /* 28 Ara: iPhone'da sayfa kayarken sabit çubuklar yukarıda asılı kalıyordu
        (WebKit hatası). Seans açıkken belge hiç kaymaz, içerik .wrap'te kayar. */
-    html.seans-acik body[data-sekme="saglik"]{position:fixed;inset:0;overflow:hidden;padding:0;}
-    html.seans-acik body[data-sekme="saglik"] .wrap{box-sizing:border-box;height:100%;max-width:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
-      padding:calc(env(safe-area-inset-top) + 10px) max(14px,env(safe-area-inset-right)) calc(var(--nav-h) + env(safe-area-inset-bottom) + 224px) max(14px,env(safe-area-inset-left));}
+    html.seans-acik body[data-sekme="saglik"]{position:fixed;inset:0;overflow:hidden;padding:env(safe-area-inset-top) 0 0;box-sizing:border-box;}
+    html.seans-acik body[data-sekme="saglik"] .wrap{box-sizing:border-box;height:100%;max-width:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;
+      padding:0 max(14px,env(safe-area-inset-right)) calc(var(--nav-h) + env(safe-area-inset-bottom) + 224px) max(14px,env(safe-area-inset-left));}
+    /* Yapışkan şerit kaydıranın üst dolgusu kadar aşağıda durur, içerik üstünden
+       görünürdü: üst dolgu 0. Başlık seansta gizli, şerit baştan en üstte. */
+    html.seans-acik body[data-sekme="saglik"] .masthead{display:none;}
     html.seans-acik body[data-sekme="saglik"] .toast{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 212px);}
   }
   @media (prefers-reduced-motion:reduce){.as-din-c i{transition:none;}}

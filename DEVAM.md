@@ -29,7 +29,8 @@ yasakladığı kişisel verinin en hassas türü ve git geçmişi kalıcı.
 ## 0g. 28 ARALIK — Antrenman çubuğu
 
 - Alt çubuğun iPhone'da yukarı kayması: seans ekranında kaydırma `.wrap`'e alındı.
-  iPhone'da doğrulanması gerekiyor (hata bilgisayarda oluşmuyor).
+  29 Ara ekran görüntüsünde alt çubuk yerindeydi; üst sekme şeridi 10 px aşağı
+  yapışıyordu, üst dolgu kaldırıldı ve başlık seansta gizlendi.
 - Çubukta "Sonraki" satırı; dokununca kalan hareketler listesi açılır.
 - Sağlık › Genel › Bakım: satırlarda "Nasıl" (cilt sabah/akşam, çene ve boyun, ayak
   bileği adımları, `BAKIM_NASIL`). Ada göre eşleşir, kayıt biçimi değişmedi.
