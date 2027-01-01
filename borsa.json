@@ -1,84 +1,134 @@
 {
-  "updated": "2027-01-01 09:00",
+  "updated": "2027-01-01 14:00",
   "sinyaller": [
     {
-      "code": "TAVHL",
+      "code": "TUPRS",
       "piyasa": "BIST",
-      "price": "281.50",
-      "chg": "+0.90%",
+      "price": "374.50",
+      "chg": "+4.68%",
+      "durum": "olasi_alim",
+      "ad": "olası alım",
+      "puan": 5,
+      "olaylar": [
+        "20 günlük ortalama 50 günlüğü yukarı kesti",
+        "son 20 günün zirvesi 362.00 kırıldı (hacim ortalamanın 1.6 katı)"
+      ],
+      "kisa": [
+        "20/50 kesişim ↑",
+        "zirve kırılımı (hacimli)"
+      ],
+      "trend": "yükseliş",
+      "rsi": 66.3,
+      "destek": 362.0,
+      "direnc": 374.5,
+      "senaryo": {
+        "yukari": "374.50 üstünde kapanış yükselişi teyit eder",
+        "asagi": "362.00 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend yükseliş · 20 günlük ortalama 50 günlüğü yukarı kesti"
+    },
+    {
+      "code": "ASELS",
+      "piyasa": "BIST",
+      "price": "406.75",
+      "chg": "+3.04%",
+      "durum": "olasi_alim",
+      "ad": "olası alım",
+      "puan": 3,
+      "olaylar": [
+        "son 20 günün zirvesi 397.50 kırıldı (hacim ortalamanın 1.6 katı)",
+        "RSI 77 — aşırı alım, trend yükselişte (güç işareti)"
+      ],
+      "kisa": [
+        "zirve kırılımı (hacimli)"
+      ],
+      "trend": "yükseliş",
+      "rsi": 76.5,
+      "destek": 397.5,
+      "direnc": 406.75,
+      "senaryo": {
+        "yukari": "406.75 üstünde kapanış yükselişi teyit eder",
+        "asagi": "397.50 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 397.50 kırıldı (hacim ortalamanın 1.6 katı)"
+    },
+    {
+      "code": "KONTR",
+      "piyasa": "BIST",
+      "price": "1.54",
+      "chg": "-9.94%",
       "durum": "olasi_satis",
       "ad": "olası satış",
       "puan": -3,
       "olaylar": [
-        "20 günlük ortalama 50 günlüğü aşağı kesti"
+        "son 20 günün dibi 1.62 aşağı kırıldı (hacim ortalamanın 3.6 katı)"
       ],
       "kisa": [
-        "20/50 kesişim ↓"
+        "dip kırılımı (hacimli)"
       ],
       "trend": "düşüş",
-      "rsi": 48.1,
-      "destek": 273.75,
-      "direnc": 303.0,
+      "rsi": 34.4,
+      "destek": 1.54,
+      "direnc": 1.62,
       "senaryo": {
-        "yukari": "303.00 üstünde kapanış yükselişi teyit eder",
-        "asagi": "273.75 altında kapanış zayıflık işareti"
+        "yukari": "1.62 üstünde kapanış yükselişi teyit eder",
+        "asagi": "1.54 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend düşüş · 20 günlük ortalama 50 günlüğü aşağı kesti"
+      "ozet": "Trend düşüş · son 20 günün dibi 1.62 aşağı kırıldı (hacim ortalamanın 3.6 katı)"
     },
     {
-      "code": "THYAO",
+      "code": "BIMAS",
       "piyasa": "BIST",
-      "price": "343.00",
-      "chg": "+2.08%",
+      "price": "417.00",
+      "chg": "+2.02%",
       "durum": "olasi_alim",
       "ad": "olası alım",
       "puan": 2,
       "olaylar": [
-        "son 20 günün zirvesi 340.25 kırıldı (hacim teyidi yok)"
+        "son 20 günün zirvesi 409.00 kırıldı (hacim teyidi yok)"
       ],
       "kisa": [
         "zirve kırılımı"
       ],
       "trend": "yükseliş",
-      "rsi": 63.8,
-      "destek": 340.25,
-      "direnc": 343.0,
+      "rsi": 67.4,
+      "destek": 409.0,
+      "direnc": 417.0,
       "senaryo": {
-        "yukari": "343.00 üstünde kapanış yükselişi teyit eder",
-        "asagi": "340.25 altında kapanış zayıflık işareti"
+        "yukari": "417.00 üstünde kapanış yükselişi teyit eder",
+        "asagi": "409.00 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend yükseliş · son 20 günün zirvesi 340.25 kırıldı (hacim teyidi yok)"
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 409.00 kırıldı (hacim teyidi yok)"
     },
     {
-      "code": "TOASO",
+      "code": "SMRTG",
       "piyasa": "BIST",
-      "price": "302.50",
-      "chg": "+1.77%",
+      "price": "4.13",
+      "chg": "+4.29%",
       "durum": "olasi_alim",
       "ad": "olası alım",
       "puan": 2,
       "olaylar": [
-        "son 20 günün zirvesi 297.25 kırıldı (hacim teyidi yok)",
-        "RSI 72 — aşırı alım, trend yükselişte (güç işareti)"
+        "son 20 günün zirvesi 3.96 kırıldı (hacim ortalamanın 3.3 katı)"
       ],
       "kisa": [
-        "zirve kırılımı"
+        "zirve kırılımı (hacimli)"
       ],
-      "trend": "yükseliş",
-      "rsi": 71.8,
-      "destek": 297.25,
-      "direnc": 302.5,
+      "trend": "yatay",
+      "rsi": 63.1,
+      "destek": 3.96,
+      "direnc": 4.13,
       "senaryo": {
-        "yukari": "302.50 üstünde kapanış yükselişi teyit eder",
-        "asagi": "297.25 altında kapanış zayıflık işareti"
+        "yukari": "4.13 üstünde kapanış yükselişi teyit eder",
+        "asagi": "3.96 altında kapanış zayıflık işareti"
       },
-      "ozet": "Trend yükseliş · son 20 günün zirvesi 297.25 kırıldı (hacim teyidi yok)"
+      "ozet": "Trend yatay · son 20 günün zirvesi 3.96 kırıldı (hacim ortalamanın 3.3 katı)"
     },
     {
-      "code": "TSLA",
-      "piyasa": "ABD",
-      "price": "389.99",
-      "chg": "+0.63%",
+      "code": "TAVHL",
+      "piyasa": "BIST",
+      "price": "288.50",
+      "chg": "+2.49%",
       "durum": "olasi_satis",
       "ad": "olası satış",
       "puan": -2,
@@ -89,168 +139,157 @@
         "20/50 kesişim ↓"
       ],
       "trend": "yatay",
-      "rsi": 53.5,
-      "destek": 347.87,
-      "direnc": 424.76,
+      "rsi": 53.8,
+      "destek": 273.75,
+      "direnc": 293.0,
       "senaryo": {
-        "yukari": "424.76 üstünde kapanış yükselişi teyit eder",
-        "asagi": "347.87 altında kapanış zayıflık işareti"
+        "yukari": "293.00 üstünde kapanış yükselişi teyit eder",
+        "asagi": "273.75 altında kapanış zayıflık işareti"
       },
       "ozet": "Trend yatay · 20 günlük ortalama 50 günlüğü aşağı kesti"
+    },
+    {
+      "code": "THYAO",
+      "piyasa": "BIST",
+      "price": "344.00",
+      "chg": "+0.29%",
+      "durum": "olasi_alim",
+      "ad": "olası alım",
+      "puan": 2,
+      "olaylar": [
+        "son 20 günün zirvesi 343.00 kırıldı (hacim teyidi yok)"
+      ],
+      "kisa": [
+        "zirve kırılımı"
+      ],
+      "trend": "yükseliş",
+      "rsi": 64.4,
+      "destek": 343.0,
+      "direnc": 344.0,
+      "senaryo": {
+        "yukari": "344.00 üstünde kapanış yükselişi teyit eder",
+        "asagi": "343.00 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 343.00 kırıldı (hacim teyidi yok)"
+    },
+    {
+      "code": "TOASO",
+      "piyasa": "BIST",
+      "price": "306.75",
+      "chg": "+1.40%",
+      "durum": "olasi_alim",
+      "ad": "olası alım",
+      "puan": 2,
+      "olaylar": [
+        "son 20 günün zirvesi 302.50 kırıldı (hacim teyidi yok)",
+        "RSI 74 — aşırı alım, trend yükselişte (güç işareti)"
+      ],
+      "kisa": [
+        "zirve kırılımı"
+      ],
+      "trend": "yükseliş",
+      "rsi": 73.5,
+      "destek": 302.5,
+      "direnc": 306.75,
+      "senaryo": {
+        "yukari": "306.75 üstünde kapanış yükselişi teyit eder",
+        "asagi": "302.50 altında kapanış zayıflık işareti"
+      },
+      "ozet": "Trend yükseliş · son 20 günün zirvesi 302.50 kırıldı (hacim teyidi yok)"
     }
   ],
   "sinyalTarama": {
     "bist": 36,
     "abd": 5,
-    "bulunan": 4
+    "bulunan": 10
   },
   "watch": [
     {
-      "code": "ALARK",
-      "price": "105.40",
-      "chg": "+1.74%",
-      "avg1w": "104.82",
-      "avg1m": "105.25",
-      "hist": [108.5, 109.6, 110.2, 108.3, 107.9, 110.4, 111.7, 112.0, 113.9, 115.0, 116.3, 116.6, 117.4, 113.2, 109.0, 104.6, 109.5, 107.8, 107.4, 108.8, 109.2, 105.0, 107.0, 104.0, 100.7, 98.65, 101.9, 102.9, 106.6, 105.3, 104.0, 108.3, 109.0, 110.1, 108.4, 108.3, 109.1, 107.0, 102.6, 105.2, 104.3, 102.8, 101.3, 98.65, 97.15, 94.3, 91.8, 94.75, 94.95, 100.0, 101.3, 101.8, 98.7, 104.7, 103.4, 106.7, 109.1, 107.5, 105.8, 102.4, 103.1, 102.7, 101.5, 99.8, 99.3, 102.5, 105.2, 102.9, 109.0, 109.2, 107.8, 109.4, 107.9, 102.4, 103.8, 103.7, 100.5, 102.4, 104.6, 102.6, 105.6, 107.2, 107.3, 106.9, 104.9, 104.9, 105.2, 105.0, 103.6, 105.4],
-      "histD": ["08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30"],
-      "ind": {
-        "ma": "MA20 & MA50 üstünde (yukarı eğilim)",
-        "rsiTxt": "nötr",
-        "rsi": 51.7,
-        "volat": 1.8,
-        "volRatio": 2.5
-      },
-      "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": 1,
-        "olaylar": [],
-        "kisa": [],
-        "trend": "yükseliş",
-        "rsi": 51.7,
-        "destek": 100.5,
-        "direnc": 109.4,
-        "senaryo": {
-          "yukari": "109.40 üstünde kapanış yükselişi teyit eder",
-          "asagi": "100.50 altında kapanış zayıflık işareti"
-        },
-        "ozet": "Trend yükseliş"
-      }
-    },
-    {
-      "code": "ARCLK",
-      "price": "57.50",
-      "chg": "+1.59%",
-      "avg1w": "56.08",
-      "avg1m": "57.88",
-      "hist": [93.35, 93.95, 93.05, 90.65, 90.25, 90.25, 88.85, 91.05, 93.4, 95.0, 95.4, 94.9, 95.8, 94.35, 91.2, 86.85, 89.75, 87.15, 86.9, 88.0, 88.3, 86.45, 85.8, 86.8, 84.1, 80.7, 81.0, 81.1, 82.15, 80.8, 80.1, 80.5, 80.75, 79.7, 78.4, 76.55, 76.55, 75.05, 72.5, 76.5, 74.5, 71.4, 71.35, 69.2, 70.3, 71.0, 67.95, 66.55, 67.0, 69.4, 70.4, 70.15, 70.5, 70.55, 68.6, 69.55, 68.1, 68.15, 67.2, 66.15, 65.3, 63.75, 61.9, 61.35, 60.0, 62.45, 63.7, 62.6, 63.4, 62.55, 60.8, 60.3, 58.55, 58.35, 58.65, 59.0, 59.0, 58.85, 58.75, 57.75, 58.05, 57.25, 56.65, 55.45, 55.2, 55.4, 55.5, 55.4, 56.6, 57.5],
-      "histD": ["08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30"],
+      "code": "KONTR",
+      "price": "1.54",
+      "chg": "-9.94%",
+      "avg1w": "1.65",
+      "avg1m": "1.75",
+      "hist": [3.73, 3.68, 3.57, 3.43, 3.3, 3.22, 3.33, 3.28, 3.3, 3.3, 3.3, 3.5, 3.48, 3.35, 3.15, 3.15, 2.84, 2.56, 2.31, 2.54, 2.3, 2.28, 2.2, 2.04, 2.0, 2.2, 2.34, 2.2, 2.19, 2.07, 2.03, 2.09, 2.03, 1.98, 1.92, 1.87, 1.7, 1.62, 1.55, 1.49, 1.38, 1.27, 1.39, 1.52, 1.67, 1.83, 2.01, 2.21, 2.43, 2.67, 2.68, 2.67, 2.41, 2.17, 2.38, 2.36, 2.59, 2.6, 2.75, 2.69, 2.52, 2.37, 2.18, 2.29, 2.29, 2.2, 1.98, 1.98, 1.93, 1.93, 1.88, 1.76, 1.73, 1.73, 1.68, 1.73, 1.9, 1.99, 1.86, 1.79, 1.79, 1.76, 1.7, 1.66, 1.68, 1.68, 1.62, 1.68, 1.71, 1.54],
+      "histD": ["08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30", "12-31"],
       "ind": {
         "ma": "MA20 & MA50 altında (aşağı eğilim)",
         "rsiTxt": "nötr",
-        "rsi": 39.9,
-        "volat": 1.2,
-        "volRatio": 1.62
+        "rsi": 34.4,
+        "volat": 5.0,
+        "volRatio": 3.16
       },
       "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": -1,
-        "olaylar": [],
-        "kisa": [],
+        "durum": "olasi_satis",
+        "ad": "olası satış",
+        "puan": -3,
+        "olaylar": [
+          "son 20 günün dibi 1.62 aşağı kırıldı (hacim ortalamanın 3.6 katı)"
+        ],
+        "kisa": [
+          "dip kırılımı (hacimli)"
+        ],
         "trend": "düşüş",
-        "rsi": 39.9,
-        "destek": 55.2,
-        "direnc": 62.55,
+        "rsi": 34.4,
+        "destek": 1.54,
+        "direnc": 1.62,
         "senaryo": {
-          "yukari": "62.55 üstünde kapanış yükselişi teyit eder",
-          "asagi": "55.20 altında kapanış zayıflık işareti"
+          "yukari": "1.62 üstünde kapanış yükselişi teyit eder",
+          "asagi": "1.54 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend düşüş"
+        "ozet": "Trend düşüş · son 20 günün dibi 1.62 aşağı kırıldı (hacim ortalamanın 3.6 katı)"
       }
     },
     {
       "code": "SMRTG",
-      "price": "3.96",
-      "chg": "+10.00%",
-      "avg1w": "3.54",
-      "avg1m": "3.47",
-      "hist": [10.31, 10.06, 10.14, 10.31, 10.2, 9.99, 9.0, 8.54, 8.85, 8.45, 8.42, 8.46, 8.35, 8.0, 8.25, 7.43, 6.69, 6.03, 5.43, 5.56, 5.44, 4.9, 5.39, 5.03, 4.92, 4.72, 5.13, 5.32, 5.06, 5.01, 4.82, 4.85, 5.03, 4.81, 4.68, 4.6, 4.58, 4.3, 4.04, 4.11, 3.98, 3.9, 3.79, 4.03, 3.89, 3.83, 3.58, 3.5, 3.82, 3.8, 3.9, 4.05, 4.45, 4.16, 4.17, 4.28, 4.31, 4.39, 4.55, 4.27, 4.22, 4.06, 4.08, 3.97, 3.85, 3.99, 4.01, 3.9, 4.05, 3.91, 3.79, 3.8, 3.42, 3.33, 3.39, 3.36, 3.35, 3.38, 3.35, 3.23, 3.26, 3.32, 3.65, 3.29, 3.25, 3.33, 3.36, 3.44, 3.6, 3.96],
-      "histD": ["08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30"],
+      "price": "4.13",
+      "chg": "+4.29%",
+      "avg1w": "3.70",
+      "avg1m": "3.48",
+      "hist": [10.06, 10.14, 10.31, 10.2, 9.99, 9.0, 8.54, 8.85, 8.45, 8.42, 8.46, 8.35, 8.0, 8.25, 7.43, 6.69, 6.03, 5.43, 5.56, 5.44, 4.9, 5.39, 5.03, 4.92, 4.72, 5.13, 5.32, 5.06, 5.01, 4.82, 4.85, 5.03, 4.81, 4.68, 4.6, 4.58, 4.3, 4.04, 4.11, 3.98, 3.9, 3.79, 4.03, 3.89, 3.83, 3.58, 3.5, 3.82, 3.8, 3.9, 4.05, 4.45, 4.16, 4.17, 4.28, 4.31, 4.39, 4.55, 4.27, 4.22, 4.06, 4.08, 3.97, 3.85, 3.99, 4.01, 3.9, 4.05, 3.91, 3.79, 3.8, 3.42, 3.33, 3.39, 3.36, 3.35, 3.38, 3.35, 3.23, 3.26, 3.32, 3.65, 3.29, 3.25, 3.33, 3.36, 3.44, 3.6, 3.96, 4.13],
+      "histD": ["08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30", "12-31"],
       "ind": {
         "ma": "MA20 üstünde",
         "rsiTxt": "nötr",
-        "rsi": 59.6,
-        "volat": 5.0,
-        "volRatio": 1.22
+        "rsi": 63.1,
+        "volat": 5.1,
+        "volRatio": 2.88
       },
       "teknik": {
-        "durum": "izle",
-        "ad": "izle",
-        "puan": 1,
+        "durum": "olasi_alim",
+        "ad": "olası alım",
+        "puan": 2,
         "olaylar": [
-          "son 20 günün zirvesi 3.91 kırıldı (hacim teyidi yok)"
+          "son 20 günün zirvesi 3.96 kırıldı (hacim ortalamanın 3.3 katı)"
         ],
         "kisa": [
-          "zirve kırılımı"
+          "zirve kırılımı (hacimli)"
         ],
         "trend": "yatay",
-        "rsi": 59.6,
-        "destek": 3.91,
-        "direnc": 3.96,
+        "rsi": 63.1,
+        "destek": 3.96,
+        "direnc": 4.13,
         "senaryo": {
-          "yukari": "3.96 üstünde kapanış yükselişi teyit eder",
-          "asagi": "3.91 altında kapanış zayıflık işareti"
+          "yukari": "4.13 üstünde kapanış yükselişi teyit eder",
+          "asagi": "3.96 altında kapanış zayıflık işareti"
         },
-        "ozet": "Trend yatay · son 20 günün zirvesi 3.91 kırıldı (hacim teyidi yok)"
-      }
-    },
-    {
-      "code": "ODAS",
-      "price": "3.58",
-      "chg": "+5.92%",
-      "avg1w": "3.33",
-      "avg1m": "3.48",
-      "hist": [7.11, 7.05, 7.48, 7.32, 7.47, 7.37, 7.28, 7.24, 7.35, 7.57, 7.67, 7.48, 7.4, 7.21, 6.99, 6.88, 7.06, 6.77, 6.61, 6.65, 6.9, 6.85, 7.05, 6.61, 6.0, 5.92, 6.03, 6.08, 6.06, 5.94, 5.9, 5.92, 6.02, 5.92, 5.87, 5.74, 5.73, 5.19, 4.97, 5.02, 4.88, 4.69, 4.65, 4.62, 4.6, 4.57, 4.25, 4.27, 4.39, 4.66, 4.72, 4.84, 4.84, 4.45, 4.76, 4.8, 4.84, 4.78, 4.76, 4.49, 4.5, 4.35, 4.31, 4.16, 3.98, 4.03, 4.07, 3.89, 4.03, 3.97, 3.85, 3.72, 3.53, 3.54, 3.61, 3.6, 3.54, 3.56, 3.61, 3.43, 3.4, 3.41, 3.35, 3.2, 3.18, 3.25, 3.25, 3.21, 3.38, 3.58],
-      "histD": ["08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30"],
-      "ind": {
-        "ma": "MA20 üstünde",
-        "rsiTxt": "nötr",
-        "rsi": 46.5,
-        "volat": 3.1,
-        "volRatio": 1.31
-      },
-      "teknik": {
-        "durum": "notr",
-        "ad": "nötr",
-        "puan": -1,
-        "olaylar": [],
-        "kisa": [],
-        "trend": "düşüş",
-        "rsi": 46.5,
-        "destek": 3.18,
-        "direnc": 3.97,
-        "senaryo": {
-          "yukari": "3.97 üstünde kapanış yükselişi teyit eder",
-          "asagi": "3.18 altında kapanış zayıflık işareti"
-        },
-        "ozet": "Trend düşüş"
+        "ozet": "Trend yatay · son 20 günün zirvesi 3.96 kırıldı (hacim ortalamanın 3.3 katı)"
       }
     },
     {
       "code": "ASTOR",
-      "price": "142.60",
-      "chg": "+0.49%",
-      "avg1w": "136.42",
-      "avg1m": "149.43",
-      "hist": [338.75, 349.0, 349.25, 325.75, 316.75, 316.0, 293.5, 295.0, 301.0, 300.75, 299.75, 285.25, 294.0, 282.5, 272.25, 245.5, 255.5, 248.0, 261.75, 258.25, 266.0, 260.5, 261.25, 235.2, 211.7, 190.6, 209.6, 220.0, 198.0, 194.6, 184.9, 197.5, 204.4, 197.5, 196.0, 193.0, 183.2, 164.9, 160.6, 165.9, 156.6, 150.0, 142.6, 156.8, 172.4, 176.5, 158.9, 153.0, 155.5, 165.7, 149.3, 161.5, 155.1, 157.1, 161.1, 177.2, 163.8, 163.2, 160.0, 152.1, 152.9, 145.6, 145.9, 149.7, 152.4, 146.3, 160.9, 155.0, 162.0, 162.5, 159.6, 161.9, 155.6, 157.0, 161.4, 157.7, 155.3, 158.5, 155.2, 148.5, 157.4, 162.1, 145.9, 131.4, 125.9, 129.7, 127.6, 140.3, 141.9, 142.6],
-      "histD": ["08-26", "08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30"],
+      "price": "151.00",
+      "chg": "+5.89%",
+      "avg1w": "140.68",
+      "avg1m": "148.88",
+      "hist": [349.0, 349.25, 325.75, 316.75, 316.0, 293.5, 295.0, 301.0, 300.75, 299.75, 285.25, 294.0, 282.5, 272.25, 245.5, 255.5, 248.0, 261.75, 258.25, 266.0, 260.5, 261.25, 235.2, 211.7, 190.6, 209.6, 220.0, 198.0, 194.6, 184.9, 197.5, 204.4, 197.5, 196.0, 193.0, 183.2, 164.9, 160.6, 165.9, 156.6, 150.0, 142.6, 156.8, 172.4, 176.5, 158.9, 153.0, 155.5, 165.7, 149.3, 161.5, 155.1, 157.1, 161.1, 177.2, 163.8, 163.2, 160.0, 152.1, 152.9, 145.6, 145.9, 149.7, 152.4, 146.3, 160.9, 155.0, 162.0, 162.5, 159.6, 161.9, 155.6, 157.0, 161.4, 157.7, 155.3, 158.5, 155.2, 148.5, 157.4, 162.1, 145.9, 131.4, 125.9, 129.7, 127.6, 140.3, 141.9, 142.6, 151.0],
+      "histD": ["08-27", "08-28", "08-31", "09-01", "09-02", "09-03", "09-04", "09-07", "09-08", "09-09", "09-10", "09-11", "09-14", "09-15", "09-16", "09-17", "09-18", "09-21", "09-22", "09-23", "09-24", "09-25", "09-28", "09-29", "09-30", "10-01", "10-02", "10-05", "10-06", "10-07", "10-08", "10-09", "10-12", "10-13", "10-14", "10-15", "10-16", "10-19", "10-20", "10-21", "10-22", "10-23", "10-26", "10-27", "10-28", "10-30", "11-02", "11-03", "11-04", "11-05", "11-06", "11-09", "11-10", "11-11", "11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25", "12-28", "12-29", "12-30", "12-31"],
       "ind": {
-        "ma": "MA20 & MA50 altında (aşağı eğilim)",
+        "ma": "MA20 üstünde",
         "rsiTxt": "nötr",
-        "rsi": 45.7,
-        "volat": 5.5,
-        "volRatio": 0.67
+        "rsi": 51.1,
+        "volat": 5.8,
+        "volRatio": 1.87
       },
       "teknik": {
         "durum": "notr",
@@ -259,11 +298,11 @@
         "olaylar": [],
         "kisa": [],
         "trend": "düşüş",
-        "rsi": 45.7,
+        "rsi": 51.1,
         "destek": 125.9,
-        "direnc": 162.5,
+        "direnc": 162.1,
         "senaryo": {
-          "yukari": "162.50 üstünde kapanış yükselişi teyit eder",
+          "yukari": "162.10 üstünde kapanış yükselişi teyit eder",
           "asagi": "125.90 altında kapanış zayıflık işareti"
         },
         "ozet": "Trend düşüş"
@@ -617,128 +656,128 @@
   },
   "news": [
     {
-      "t": "🟢 Arçelik (ARCLK) için 110 TL hedef fiyat, gözler 4Ç26 kârında olacak  (Paratic Haber)",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMlVMODV4Q3U3TkVIXzRjLXVwYmVaVkdvc2NfdndUVUc5eDNQei1DSDBMeHg0WmFXTzVoT3JKaFJkNXJBZWhiSkI5ZWJadEZWUDdzOFV6T3BSU0FRaEZNcGZKRUVqZ1k4LVh3MmdKMEZvYi04VDVtSFhEZUhVckptSVhjOUNPNW9uS05IV0h3?oc=5"
+      "t": "🔴 Kontrolmatik’in (KONTR) 9 aylık zararı 11,8 milyar TL’ye ulaştı  (Paratic Haber)",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZXBNN05lLWF4b3hHVDYzWDc0VlJTZkVmRkNGc1NpTHZGenAzZXptUDlpM0FNejFRcnlub216T05YTzMtLWVIcjh5YW1SdjUyekhwelVScW4ydWZIVGhoenk1aFltTzY3QjZJMVoxSnpJQ0FTMzc1T241RHktdHB3RXBsVUE?oc=5"
     },
     {
-      "t": "🔴 Odaş Elektrik’ten 662,3 milyon TL’lik vergi davası açıklaması  (Paratic Haber)",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcmJuQ2ZUdzJUU0ZkTWo4TVFHcDhkV3FrTnNMR0szcExaRHl5MlhfSmF4Y0NuaWZRa1pfY2I4X2hYanJmVFBWT0E2Ymx5U29WcGFnbGZvS1V0Q1lITS1nTmhySGlxZktjSU5sM2pCbWlIQ2Z2dU55TkcwbDdoaG1zSkdjV3B5aG8?oc=5"
+      "t": "🟢 Kontrolmatik’ten KAP açıklaması: BOTAŞ, TEİAŞ ve Eti Maden sözleşmeleri feshedildi  (CNBC-e)",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV2hnSHNaX2FzT0NTLVJxaFpDcmc0NTgwNk80TzVvdlRUMm1XdDZVSnpUWVlubnFpT0tyX2E2UkROZ21sR19IeWN0VXhZMFdsVDJVUW1HLVpNWGxuQU1pOEJPbG5aUW80Ql8yM20wZEJacVNnTXFDeXI5T01HTTV4QnpOYjItRjFsRW5MVFZJRjBHZldnTnZWSEVrZnNqX3Vwa2pUcTBOVUl6RmhvTmloM3d4SDA?oc=5"
     },
     {
-      "t": "🔴 ODAŞ Elektrik’in vergi davasında ilk karar çıktı  (Borsa Gundem)",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTS1EcTdzdHZMeU1LTFFwN3g4VnhDd1AwYktoZ245SWxDVHRoeFJvaXZOVXJINDkyYXhLQjB0LXN4RTViMmlHXzhneXdRZWRQQ0Q1aWM2d2t0U0hFVEhweGRBX0U2bEpUR0o1RkdYanlOM2Rmam9FWWxwcWo0MHZxcWhJVWE?oc=5"
-    },
-    {
-      "t": "🔴 Odaş Elektrik (ODAS) 662,3 milyon TL'lik vergi davasında kanun yoluna gidecek  (Borsatek)",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pb3pTYU1keGx2TjgzamRwVEo3LTlta0xLNUJCUGt1cmNrYjRkOTlEc1ppOWI3VEhTX1pxOTR4TnI3bUlXdm1MaGJnN1dHT0xkeVJEYUIzS2laMnpiUmVqSE9EYnhuQUot?oc=5"
+      "t": "🔴 Kontrolmatik bilançosu açıklandı: 9 ayda ne kadar zarar etti?  (Haberci TV)",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbUI2ZllCeG1FQUx3MDJqQ1hKZ09VVENDRHl6emk1OE51cEhKcTF2UWxWd003cWxTMDJyckEzbThyZVMtU2VJY1pWSGJJcTFoejZjcnZ3VTBHTEYtZkt1WTlZR1VPTjF6WlJTd0s1VjEtOVhMSVFZck0xeHdjMVI5elp2NlRvMUJ6QjNMR2V0VjhqQQ?oc=5"
     },
     {
       "t": "⚪ Şanlıurfa’da Astor Enerji desteği sürüyor! Hedef yeniden Süper Lig  (Gazete İpekyol)",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOb3ZEVkZha2t4VldKdmV0QllYUmNKQ1dRNlpXZFUyQXNSaGZZZVEwVFVhblQwMzZINzRJaURwenVEeWlfLUlBQTQyUjdzSXdrSDlsNnhaNGYySjVldUJSRllLSnFwVW1NN1VYU3Y4dEE5bjV6Rmh3d2wzZm9LSko0M2tsbWhlMTdjZkI1ZWxR?oc=5"
     },
     {
-      "t": "📈 Patent başvurularında 2027 ücretleri belli oldu  (Bloomberg HT)",
-      "link": "https://www.bloomberght.com/patent-basvurularinda-2027-ucretleri-belli-oldu-3799411"
+      "t": "⚪ Yabancı yatırımcıdan Astor Enerji analizi: Hissede yüzde 63 düşüşü fırsat olarak görüyor  (ParaMedya)",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUE5HZHRZVTFWalk5TVJOdWdWOVBKWTZLNkJralFrRHp0dEFoTWhKT3c1WFQ2c2d6N2xlMkRWeFlrcE4yZEY3U0Y0MXFjVFFFSy1ZbmNQSTR5dHlCbllrLTFhanppc0kteVQ4QXlmbU1RemFlLUg2UjE3VTdObFVqcWd3SFFObDRVeTNTRUg1TmwzZ3lfcGVmbjhNM1I2cVp4ZC1yTDVCMHVIakZ0RUp6YndXWF84dHdfVEFEOVhfUGxLVGFjeDBR0gHMAUFVX3lxTE8yazIwMU90cjVoNnFlNlVFM2V6Mk95dXNzcVRwZmVaWm5JNmtaaTlXZ1d0Zm9ZbEJfeDVjUlZhOVJ3Um5zM1FfRlk5MnVTVTVDVkVLSzhvb2QtQ1RlUFBybmdUMkhuLXRvb0otNkhITUs2VDJpUkRUSFduVXc5b1ZwUVduWU1GOXVycjJBWTFUSk9LZmNhTm1RalB6aE00d2thRG5tYTd3ZnY0UDRTQldIRV9hVHNQWHBtMWxSaFNqSm9tYThpT2h0ZE9acA?oc=5"
     },
     {
-      "t": "📈 Taşınmaz satışlarında Güvenli Ödeme Sistemi başladı  (TRT Ekonomi)",
-      "link": "https://www.trthaber.com/haber/ekonomi/tasinmaz-satislarinda-guvenli-odeme-sistemi-basladi-968714.html"
+      "t": "📈 \"ABD, İran'ı 5 küçük ülkeye bölerek ele geçirmek istiyor\"  (Bloomberg HT)",
+      "link": "https://www.bloomberght.com/abd-iran-i-5-kucuk-ulkeye-bolerek-ele-gecirmek-istiyor-3799420"
     },
     {
-      "t": "📈 Trump'tan otomotiv sektörüne yeni tarife: Kanada'ya yüzde 35 gümrük vergisi  (Dünya)",
-      "link": "https://www.dunya.com/ekonomi/trumptan-otomotiv-sektorune-yeni-tarife-kanadaya-yuzde-35-gumruk-vergisi-haberi-852817"
+      "t": "📈 Enerjide siber güvenlik ihtiyacı artıyor  (TRT Ekonomi)",
+      "link": "https://www.trthaber.com/haber/ekonomi/enerjide-siber-guvenlik-ihtiyaci-artiyor-968770.html"
+    },
+    {
+      "t": "📈 Türk Telekom’un fiber ağı 613 bin kilometreye ulaştı: 2027’de yeni yatırımlar devreye girecek  (Dünya)",
+      "link": "https://www.dunya.com/sirketler/turk-telekomun-fiber-agi-613-bin-kilometreye-ulasti-2027de-yeni-yatirimlar-devreye-girecek-haberi-852852"
     }
   ],
   "world": [
     {
-      "t": "🌍 At least 60 dead after avalanche buries Kashmir village  (BBC World)",
+      "t": "🌍 More than 40 dead and dozens missing in Kashmir avalanche that buried village  (BBC World)",
       "link": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🌍 After 30 years, is the ANC’s domination of South African politics fading?  (Guardian World)",
-      "link": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading"
+      "t": "🌍 DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups  (Guardian World)",
+      "link": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
     },
     {
-      "t": "🌍 Tesla showcases humanoids amid growing fears over AI-related job losseds  (Al Jazeera)",
-      "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/tesla-showcases-humanoids-amid-growing-fears-over-ai-related-job-losseds?traffic_source=rss"
+      "t": "🌍 New Year protests erupt in Berlin over house evictions  (Al Jazeera)",
+      "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss"
     },
     {
       "t": "🌍 The year ahead: What the world can expect in 2027  (NPR World)",
       "link": "https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027"
     },
     {
-      "t": "🌍 'History will judge my years in office', French president Emmanuel Macron says in final New Year address  (Euronews)",
-      "link": "https://www.euronews.com/2027/01/01/history-will-judge-my-years-in-office-french-president-emmanuel-macron-says-in-final-new-y"
+      "t": "🌍 Search operation underway after avalanche buries village in Kashmir amid conflicting reports over death toll  (Euronews)",
+      "link": "https://www.euronews.com/2027/01/01/search-operation-underway-after-avalanche-buries-village-in-kashmir-amid-conflicting-repor"
     },
     {
-      "t": "🌍 Pakistan: Dozens killed as Baloch rebels target army post  (DW)",
-      "link": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-world-4025-rdf"
+      "t": "🌍 Turkey: LGBTQ+ community under pressure expects worse in 2027  (DW)",
+      "link": "https://www.dw.com/en/turkey-lgbtq-community-under-pressure-expects-worse-in-2027/a-80066324?maca=en-rss-en-world-4025-rdf"
     }
   ],
   "tr": [
     {
-      "t": "🇹🇷 İsrail yılın ilk saatlerinde Gazze'ye saldırdı: 6 Filistinli hayatını kaybetti  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/dunya/israil-yilin-ilk-saatlerinde-gazzeye-saldirdi-6-filistinli-hayatini-kaybetti-968729.html"
+      "t": "🇹🇷 Cumhurbaşkanı Erdoğan memleketi Rize'de  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-memleketi-rizede-968778.html"
     },
     {
-      "t": "🇹🇷 Dünyada yeni yıl: Avrupa 2027'ye merhaba dedi  (BBC Türkçe)",
-      "link": "https://www.bbc.com/turkce/articles/cmgrrgdx8vqno?at_medium=RSS&at_campaign=rss"
+      "t": "🇹🇷 Enflasyon, büyüme, faiz ve kur: Türkiye ekonomisini 2027'de neler bekliyor?  (BBC Türkçe)",
+      "link": "https://www.bbc.com/turkce/articles/c6899gdk1zx8o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "t": "🇹🇷 Can kaybı 3'e çıktı! 5 yaralının durumu ağır  (Habertürk)",
-      "link": "https://www.haberturk.com/gundem/zincirleme-kazada-can-kaybi-3-e-cikti-5-yaralinin-durumu-agir-3939315"
+      "t": "🇹🇷 Cuma namazını Rize Sahil Camii'nde kıldı  (Habertürk)",
+      "link": "https://www.haberturk.com/gundem/cumhurbaskani-erdogan-cuma-namazini-rize-sahil-camii-nde-kildi-3939404"
     },
     {
-      "t": "🇹🇷 Oğlunu kurtarmak isterken can verdi  (NTV)",
-      "link": "https://www.ntv.com.tr/turkiye/oglunu-kurtarmak-isterken-can-verdi-1758204"
+      "t": "🇹🇷 2026'da en yoğun hat Marmaray oldu  (NTV)",
+      "link": "https://www.ntv.com.tr/turkiye/2026da-en-yogun-hat-marmaray-oldu-1758262"
     },
     {
-      "t": "🇹🇷 Bakan Kacır, Gazze yürüyüşünde CNN TÜRK'e konuştu: Bütün dünya uyuyor, Türkiye uyumuyor  (CNN Türk)",
-      "link": "https://www.cnnturk.com/video/turkiye/bakan-kacir-gazze-yuruyusunde-cnn-turke-konustu-butun-dunya-uyuyor-turkiye-uyumuyor-3519271"
+      "t": "🇹🇷 1 milyar TL'lik büyük ikramiye hangi ile, hangi bilete çıktı? Büyük ikramiye çeyrek bilete mi tam bilete mi çıktı? Büyük ikramiyenin çıktığı bayi ve talihliler  (CNN Türk)",
+      "link": "https://www.cnnturk.com/turkiye/1-milyar-tllik-buyuk-ikramiye-hangi-ile-hangi-bilete-cikti-buyuk-ikramiye-ceyrek-bilete-mi-tam-bilete-mi-cikti-buyuk-ikramiyenin-3518496"
     },
     {
-      "t": "🇹🇷 Türkiye Gazze'nin sesi oluyor: Binlerce kişi Galata Köprüsü'nde  (TRT Haber)",
-      "link": "https://www.trthaber.com/haber/gundem/turkiye-gazzenin-sesi-oluyor-binlerce-kisi-galata-koprusunde-968728.html"
+      "t": "🇹🇷 Gazze'deki Eğitim Bakanlığı: İsrail, Gazzeli çocukları yaşam ve eğitim haklarından mahrum bırakmayı sürdürüyor  (TRT Haber)",
+      "link": "https://www.trthaber.com/haber/dunya/gazzedeki-egitim-bakanligi-israil-gazzeli-cocuklari-yasam-ve-egitim-haklarindan-mahrum-birakmayi-surduruyor-968777.html"
     }
   ],
   "_teshis": {
     "dunya": [
-      "BBC World: 37 öğe / 2 alındı / 0 elendi | ilk: At least 60 dead after avalanche buries Kashmir village",
-      "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: After 30 years, is the ANC’s domination of South African pol",
-      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: Tesla showcases humanoids amid growing fears over AI-related",
+      "BBC World: 37 öğe / 2 alındı / 0 elendi | ilk: More than 40 dead and dozens missing in Kashmir avalanche th",
+      "Guardian World: 45 öğe / 2 alındı / 0 elendi | ilk: DR Congo agrees one-month ‘humanitarian’ ceasefire with rebe",
+      "Al Jazeera: 25 öğe / 2 alındı / 0 elendi | ilk: New Year protests erupt in Berlin over house evictions",
       "NPR World: 10 öğe / 2 alındı / 0 elendi | ilk: The year ahead: What the world can expect in 2027",
-      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: 'History will judge my years in office', French president Em",
-      "DW: 12 öğe / 2 alındı / 0 elendi | ilk: Pakistan: Dozens killed as Baloch rebels target army post",
+      "Euronews: 50 öğe / 2 alındı / 0 elendi | ilk: Search operation underway after avalanche buries village in ",
+      "DW: 12 öğe / 2 alındı / 0 elendi | ilk: Turkey: LGBTQ+ community under pressure expects worse in 202",
       "SONUÇ: 6 haber · veren: Al Jazeera, BBC World, DW, Euronews, Guardian World, NPR World",
-      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: İsrail yılın ilk saatlerinde Gazze'ye saldırdı: 6 Filistinli",
-      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Dünyada yeni yıl: Avrupa 2027'ye merhaba dedi",
-      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Can kaybı 3'e çıktı! 5 yaralının durumu ağır",
-      "NTV: 20 öğe / 2 alındı / 1 elendi | ilk: Milli Piyango bilet sorgulama ekranı 2027: Piyango yılbaşı ç",
-      "CNN Türk: 35 öğe / 2 alındı / 2 elendi | ilk: Bakan Kacır, Gazze yürüyüşünde CNN TÜRK'e konuştu: Bütün dün",
+      "TRT Haber: 50 öğe / 2 alındı / 0 elendi | ilk: Cumhurbaşkanı Erdoğan memleketi Rize'de",
+      "BBC Türkçe: 16 öğe / 2 alındı / 0 elendi | ilk: Enflasyon, büyüme, faiz ve kur: Türkiye ekonomisini 2027'de ",
+      "Habertürk: 30 öğe / 2 alındı / 0 elendi | ilk: Cuma namazını Rize Sahil Camii'nde kıldı",
+      "NTV: 20 öğe / 2 alındı / 0 elendi | ilk: 2026'da en yoğun hat Marmaray oldu",
+      "CNN Türk: 35 öğe / 2 alındı / 0 elendi | ilk: 1 milyar TL'lik büyük ikramiye hangi ile, hangi bilete çıktı",
       "SONUÇ: 6 haber · veren: BBC Türkçe, CNN Türk, Habertürk, NTV, TRT Haber",
-      "Bloomberg HT: 50 öğe / 2 alındı / 0 elendi | ilk: Patent başvurularında 2027 ücretleri belli oldu",
-      "TRT Ekonomi: 60 öğe / 2 alındı / 0 elendi | ilk: Taşınmaz satışlarında Güvenli Ödeme Sistemi başladı",
-      "Dünya: 25 öğe / 2 alındı / 0 elendi | ilk: Trump'tan otomotiv sektörüne yeni tarife: Kanada'ya yüzde 35",
+      "Bloomberg HT: 50 öğe / 2 alındı / 0 elendi | ilk: \"ABD, İran'ı 5 küçük ülkeye bölerek ele geçirmek istiyor\"",
+      "TRT Ekonomi: 60 öğe / 2 alındı / 0 elendi | ilk: Enerjide siber güvenlik ihtiyacı artıyor",
+      "Dünya: 25 öğe / 2 alındı / 0 elendi | ilk: Türk Telekom’un fiber ağı 613 bin kilometreye ulaştı: 2027’d",
       "NTV Ekonomi: 20 öğe / 2 alındı / 0 elendi | ilk: TÜBADEF Yılın Ekonomi Yazarı Ödülü Abdullah Tolu'ya layık gö",
       "SONUÇ: 8 haber · veren: Bloomberg HT, Dünya, NTV Ekonomi, TRT Ekonomi"
     ],
-    "hisse": "9 başlık geldi, 1 elendi",
+    "hisse": "8 başlık geldi, 1 elendi",
     "hisse_ham": [
-      "Arçelik (ARCLK) için 110 TL hedef fiyat, gözler 4Ç26 kârında olacak",
-      "***SMRTG*** (*Smart Güneş/Demirdağ: Geçen yıl yoğun yağış olması sayes",
-      "Odaş Elektrik’ten 662,3 milyon TL’lik vergi davası açıklaması",
-      "ODAŞ Elektrik’in vergi davasında ilk karar çıktı",
-      "Odaş Elektrik (ODAS) 662,3 milyon TL'lik vergi davasında kanun yoluna ",
-      "Şanlıurfa’da Astor Enerji desteği sürüyor! Hedef yeniden Süper Lig"
+      "Kontrolmatik’in (KONTR) 9 aylık zararı 11,8 milyar TL’ye ulaştı",
+      "Kontrolmatik’ten KAP açıklaması: BOTAŞ, TEİAŞ ve Eti Maden sözleşmeler",
+      "Kontrolmatik bilançosu açıklandı: 9 ayda ne kadar zarar etti?",
+      "***SMRTG*** (*Smart Güneş/ Demirdağ: 2027'de ABD özelinde ciddi ihraca",
+      "Şanlıurfa’da Astor Enerji desteği sürüyor! Hedef yeniden Süper Lig",
+      "Yabancı yatırımcıdan Astor Enerji analizi: Hissede yüzde 63 düşüşü fır"
     ]
   },
   "bolum": {
-    "watch": "2027-01-01 09:00",
-    "us": "2027-01-01 09:00",
-    "world_idx": "2027-01-01 09:00",
-    "gold": "2027-01-01 09:00",
-    "news": "2027-01-01 09:00",
-    "world": "2027-01-01 09:00",
-    "tr": "2027-01-01 09:00"
+    "watch": "2027-01-01 14:00",
+    "us": "2027-01-01 14:00",
+    "world_idx": "2027-01-01 14:00",
+    "gold": "2027-01-01 14:00",
+    "news": "2027-01-01 14:00",
+    "world": "2027-01-01 14:00",
+    "tr": "2027-01-01 14:00"
   }
 }
